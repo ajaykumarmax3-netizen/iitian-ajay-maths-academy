@@ -1520,3 +1520,141 @@ footer p {
     font-size: 13px;
   }
 }
+
+/* =========================================
+   NEW HERO IMAGE DESIGN
+   IITIAN AJAY MATHS ACADEMY
+========================================= */
+
+.home-hero {
+  min-height: 430px;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 45px 6%;
+  overflow: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 5;
+  text-align: left;
+  max-width: 650px;
+}
+
+.hero-symbol {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 span {
+  display: block;
+  color: var(--cyan);
+  font-size: 0.62em;
+  margin-top: 8px;
+}
+
+.hero-tagline {
+  color: #dceeff;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.hero-copy .hero-points {
+  color: #dceeff;
+  font-size: 15px;
+  margin: 12px 0 20px;
+}
+
+.hero-copy .hero-search {
+  width: 100%;
+  max-width: 580px;
+}
+
+.hero-image {
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.30);
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+/* Remove old hero decorations */
+
+.hero-side-text,
+.math-art {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 22px;
+    padding: 40px 4%;
+  }
+
+  .hero-copy h1 {
+    font-size: 38px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 38px 20px;
+    gap: 28px;
+  }
+
+  .hero-copy {
+    text-align: center;
+    margin: auto;
+  }
+
+  .hero-copy h1 {
+    font-size: 39px;
+  }
+
+  .hero-copy .hero-points {
+    font-size: 13px;
+  }
+
+  .hero-copy .hero-search {
+    width: 100%;
+  }
+
+  .hero-image {
+    max-width: 500px;
+    margin: auto;
+  }
+
+  .hero-image img {
+    border-radius: 16px;
+  }
+}
