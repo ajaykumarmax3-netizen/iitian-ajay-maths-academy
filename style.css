@@ -1841,3 +1841,126 @@ footer p {
     }
 }
 
+
+/* =========================================
+   IITIAN AJAY - COMPACT HERO BANNER
+========================================= */
+
+.home-hero {
+    width: 90% !important;
+    max-width: 1250px !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 22px auto !important;
+    padding: 25px 35px !important;
+
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 30px;
+
+    border-radius: 22px;
+    box-sizing: border-box;
+}
+
+/* LEFT CONTENT */
+
+.hero-center {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    text-align: left !important;
+    z-index: 5;
+}
+
+.hero-symbol {
+    font-size: 32px !important;
+    margin-bottom: 5px;
+}
+
+.hero-center h1 {
+    font-size: clamp(32px, 3.5vw, 45px) !important;
+    margin-bottom: 8px;
+}
+
+.hero-points {
+    font-size: 14px !important;
+    margin: 10px 0 14px;
+}
+
+.hero-search {
+    width: 100% !important;
+    max-width: 520px;
+    height: 48px !important;
+}
+
+/* RIGHT IMAGE */
+
+.math-art {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    justify-self: end;
+    z-index: 2;
+}
+
+.math-art img {
+    display: block;
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 17px;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+/* REMOVE OLD DECORATIVE ELEMENTS */
+
+.math-books,
+.math-symbol,
+.math-equation,
+.graph {
+    display: none !important;
+}
+
+/* REMOVE SIDE QUOTE */
+
+.hero-side-text {
+    display: none !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .home-hero {
+        width: 94% !important;
+        padding: 22px 18px !important;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero-center {
+        text-align: center !important;
+        margin: auto;
+    }
+
+    .hero-center h1 {
+        font-size: 34px !important;
+    }
+
+    .hero-search {
+        width: 100% !important;
+    }
+
+    .math-art {
+        max-width: 100%;
+        justify-self: center;
+    }
+
+    .math-art img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
