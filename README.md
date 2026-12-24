@@ -17,6 +17,6 @@ Independent, static Mathematics education site for Class 11, Class 12, JEE Main 
 GitHub Pages can serve these static files from the root of main. No backend, API key or paid dependency is needed. Keep the existing Google verification file.
 
 ## Update content
-Edit chapters.js to enrich chapter content. Each chapter entry contains title, category, symbol, overview, key concept, practice question, worked explanation. Course and resource card HTML is static for discoverability; keep it in sync when adding new chapters. The quiz questions are maintained in app.js. All quiz questions are original practice, not official PYQs. Add links to real PDFs or YouTube videos only after publication. Student accounts, AI assistance, a full PYQ library and admin dashboard are not implemented yet.
+Edit chapters.js to enrich chapter content. Each chapter entry contains title, category, symbol, overview, key concept, practice question, worked explanation. Course and resource card HTML is static for discoverability; keep it in sync when adding new chapters. The quiz questions are maintained in app.js. All quiz questions are original practice, not official PYQs. Add links to real PDFs or YouTube videos only after publication. Student authentication and the dashboard are prepared in this branch. Follow STUDENT-PORTAL-SETUP.md before launch. AI assistance, a full PYQ library and admin dashboard are not implemented yet.
 
 Previous website backed up in branch backup-before-redesign-2026-12-24.

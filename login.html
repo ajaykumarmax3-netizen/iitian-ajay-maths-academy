@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student login | IITian Ajay Maths Academy</title><meta name="description" content="Sign in or create your academy student account."><meta name="theme-color" content="#10223b"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="academy-v2.css"><link rel="stylesheet" href="student-portal.css"><meta name="robots" content="noindex,follow"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo.webp" alt="" width="48" height="48"><span>IITian Ajay <span>Maths Academy</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button" aria-label="Toggle navigation">☰</button><nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="class11.html">Class 11</a><a href="class12.html">Class 12</a><a href="jee.html">JEE</a><a href="resources.html">Resources</a><a href="practice.html">Practice</a><a href="about.html">About</a><a href="login.html" class="student-link" aria-current="page">Student login</a></nav><a class="nav-yt" href="https://www.youtube.com/@iitianajaymaths" target="_blank" rel="noopener"><span class="play">▶</span> YouTube <span aria-hidden="true">↗</span></a></div></header><main id="main"><section class="auth-page">
+  <div class="container">
+    <div class="auth-grid">
+      <aside class="auth-cover">
+        <div>
+          <a class="brand" href="index.html"><img src="academy-logo.webp" alt="" width="68" height="68"><span>IITian Ajay <span>Maths Academy</span></span></a>
+          <h2>Learn at your own pace.</h2>
+          <p>Make a study plan, mark chapters complete and review your practice results in one place.</p>
+          <ul class="auth-cover-list"><li><span>✓</span> Class 11, Class 12 &amp; JEE pathways</li><li><span>✓</span> Personal chapter progress</li><li><span>✓</span> Saved practice results</li></ul>
+        </div>
+        <a class="text-link" href="index.html">← Back to the academy</a>
+      </aside>
+      <section class="auth-card">
+        <div class="auth-switch" aria-label="Account action"><button type="button" data-auth-mode="login">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div>
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-description">Sign in to your personal learning dashboard.</p>
+        <div id="auth-status" class="portal-status" role="status" aria-live="polite" hidden></div>
+        <form id="auth-form" class="student-form">
+          <label id="name-field" hidden>Display name<input type="text" id="auth-name" maxlength="60" autocomplete="nickname" placeholder="Your name"></label>
+          <label id="course-field" hidden>Your course<select id="auth-course"><option value="class11">Class 11 Mathematics</option><option value="class12">Class 12 Mathematics</option><option value="jee">JEE Main &amp; Advanced</option></select></label>
+          <label id="email-field">Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label id="password-field">Password<input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+          <button class="auth-utility" type="button" id="forgot-btn">Forgot password?</button>
+          <button class="auth-utility" type="button" id="back-btn" hidden>Back to sign in</button>
+          <p class="auth-terms" id="auth-terms" hidden>Accounts save your display name, email, course and learning progress. If you are under 18, register only with your parent or guardian's permission. Read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>
+          <button class="btn navy" id="auth-submit" type="submit">Sign in</button>
+        </form>
+        <noscript><p>Enable JavaScript to sign in to your student account.</p></noscript>
+      </section>
+    </div>
+  </div>
+</section>
+</main><footer class="footer"><div class="container footer-grid"><div><a class="brand" href="index.html"><img src="academy-logo.webp" alt="" width="48" height="48"><span>IITian Ajay<span>Maths Academy</span></span></a><p>Learn mathematics through clarity, practice and curiosity.</p></div><div><h3>Explore</h3><a href="class11.html">Class 11</a><a href="class12.html">Class 12</a><a href="jee.html">JEE Main &amp; Advanced</a></div><div><h3>Learn</h3><a href="resources.html">Chapter resources</a><a href="practice.html">Practice quizzes</a><a href="https://www.youtube.com/@iitianajaymaths" target="_blank" rel="noopener">YouTube channel ↗</a></div><div><h3>Connect</h3><a href="about.html">About the academy</a><a href="mailto:iitianajaymaths@gmail.com">iitianajaymaths@gmail.com</a></div></div><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><span>Independent education platform. Not affiliated with any IIT.</span></div></footer><script src="app.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="student-client.js" defer></script><script src="student-auth.js" defer></script></body></html>

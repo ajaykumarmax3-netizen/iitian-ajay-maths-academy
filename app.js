@@ -70,7 +70,7 @@ if(quiz){
       const score=answers.filter((a,i)=>a===list[i][2]).length;
       quiz.append(make("div",score+" / "+list.length,"quiz-score"),make("h2","Practice complete"),make("p","Review your answers and practise any concepts that need attention."));
       list.forEach((q,i)=>{const row=make("div",null,"review-row");row.append(make("strong",(i+1)+". "+q[0]),make("small","Your answer: "+q[1][answers[i]]+" • Correct: "+q[1][q[2]]),make("p",q[3]));quiz.append(row)});
-      const retry=make("button","Try again","btn navy");retry.type="button";retry.onclick=reset;quiz.append(retry);return;
+      const retry=make("button","Try again","btn navy");retry.type="button";retry.onclick=reset;quiz.append(retry);window.dispatchEvent(new CustomEvent("academy:quiz-complete",{detail:{course:sel.value,score,total:list.length}}));return;
     }
     const q=list[idx];quiz.append(make("div","Question "+(idx+1)+" of "+list.length,"small-label"));
     const progress=make("div",null,"quiz-progress");progress.setAttribute("aria-label","Quiz progress");progress.setAttribute("role","progressbar");progress.setAttribute("aria-valuemin","0");progress.setAttribute("aria-valuemax",String(list.length));progress.setAttribute("aria-valuenow",String(idx));const bar=make("div");bar.style.width=(idx/list.length*100)+"%";progress.append(bar);quiz.append(progress,make("h2",q[0],"quiz-question"));
