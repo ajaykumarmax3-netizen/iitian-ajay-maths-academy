@@ -9,7 +9,7 @@ Independent, static Mathematics education site for Class 11, Class 12, JEE Main 
 - article.html + chapters.js: starter concepts and worked examples
 - practice.html: original interactive practice quizzes
 - about.html: academy information and contact
-- style.css + app.js: shared interface and client-side interactions
+- academy-v2.css + app.js: shared interface and client-side interactions
 - ug.html and pg.html: legacy URLs now offer current courses
 - sitemap.xml: current public page URLs
 
