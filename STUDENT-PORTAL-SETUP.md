@@ -19,3 +19,6 @@ This branch contains the academy student portal, linked to the authorised Supaba
 - Database migration: student-setup.sql
 - Practice scores are browser-submitted personal study results, not authoritative grading.
 - No service-role credentials or passwords belong in the repository.
+
+## Pilot deployment
+Student sign-in only. Public signup controls are hidden and signup mode is disabled until email delivery, access tests and founder privacy review are complete. Prepare a confirmed test account in Authentication > Users. The full signup implementation remains on student-portal-setup.

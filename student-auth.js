@@ -10,6 +10,7 @@
   const recovery=query.get("mode")==="reset";
   const msg=(text,type="info")=>{status.textContent=text;status.dataset.kind=type;status.hidden=!text;};
   const setMode=m=>{
+    if(m==="signup")m="login";
     mode=m;
     const signup=m==="signup",forgot=m==="forgot",reset=m==="reset";
     title.textContent=signup?"Create your student account":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
