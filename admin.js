@@ -1,19 +1,28 @@
 "use strict";
 (() => {
-  const A=window.AcademyStudent, api=A?.api, chapters=window.ACADEMY_CHAPTERS;
+  const A=window.AcademyStudent, api=A?.api, chapters=window.ACADEMY_CHAPTERS, PDF=window.AcademyPDF;
   const $=s=>document.querySelector(s), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
   const kinds={video:"Video lecture",notes:"Notes",pdf:"PDF",pyq:"PYQ",question:"Practice question"};
-  const form=$("#material-form"), status=$("#admin-status"), list=$("#material-list");
-  let items=[], editing=null, busy=false;
+  const form=$("#material-form"), status=$("#admin-status"), list=$("#material-list"), fileInput=$("#material-pdf");
+  const legacyFields="id,course,topic,kind,title,body,url,published,created_at";
+  let items=[], editing=null, retainedPDF=null, busy=false, pdfReady=false;
   const message=(text,kind="info")=>{status.hidden=!text;status.dataset.kind=kind;status.textContent=text};
   function options(select, values){select.replaceChildren(...values.map(([v,t])=>{const o=el("option",t);o.value=v;return o}));}
   function topics(){options($("#material-topic"),chapters[$("#material-course").value].map(x=>[x[0],x[0]]));}
-  function reset(){editing=null;form.reset();topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;}
+  function syncPDF(){
+    const picked=fileInput.files?.[0], attached=$("#attached-pdf");
+    $("#pdf-upload-field").hidden=!pdfReady;
+    $("#pdf-setup-needed").hidden=pdfReady;
+    attached.hidden=!retainedPDF;$("#clear-pdf").hidden=!retainedPDF&&!picked;
+    attached.textContent=retainedPDF?"Attached: "+retainedPDF.pdf_name+" ("+PDF.formatSize(retainedPDF.pdf_bytes)+")":"";
+    $("#pdf-upload-hint").textContent=picked?"Selected: "+picked.name+" ("+PDF.formatSize(picked.size)+")"+(retainedPDF?" — replaces current PDF when saved.":""):"";
+  }
+  function reset(){editing=null;retainedPDF=null;form.reset();topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;syncPDF();}
   function url(value){if(!value)return null;let u;try{u=new URL(value)}catch{throw Error("Enter a valid HTTPS link.");}if(u.protocol!=="https:"||!u.hostname||u.username||u.password)throw Error("Use a valid HTTPS link without credentials.");return u.href;}
   function button(text,cls,handler){const b=el("button",text,"btn "+cls);b.type="button";b.onclick=handler;return b;}
   function render(){
     const q=$("#material-search").value.trim().toLowerCase(), course=$("#filter-course").value;
-    const rows=items.filter(x=>(!course||course===x.course)&&(!q||[x.title,x.topic,x.body,kinds[x.kind]].join(" ").toLowerCase().includes(q)));
+    const rows=items.filter(x=>(!course||course===x.course)&&(!q||[x.title,x.topic,x.body,kinds[x.kind],x.pdf_name].join(" ").toLowerCase().includes(q)));
     $("#resource-count").textContent=items.length+" total · "+items.filter(x=>x.published).length+" published";
     list.replaceChildren();
     if(!rows.length){list.append(el("p",items.length?"No matching materials.":"No materials yet. Add a lecture, notes or PYQ to get started.","admin-empty"));return;}
@@ -21,6 +30,11 @@
       const card=el("article",null,"admin-item"), badge=el("span",x.published?"Published":"Draft","material-status"+(x.published?" live":""));
       card.append(badge,el("h3",x.title),el("small",A.courseNames[x.course]+" • "+x.topic+" • "+kinds[x.kind]));
       if(x.body)card.append(el("p",x.body.length>180?x.body.slice(0,180)+"…":x.body));
+      if(x.pdf_path&&PDF){
+        const fileStatus=el("span","","pdf-download-status");fileStatus.setAttribute("role","status");
+        const download=button("Download PDF","navy pdf-download-btn",()=>PDF.download(api,x.pdf_path,x.pdf_name,download,fileStatus));
+        card.append(el("div",x.pdf_name+" • "+PDF.formatSize(x.pdf_bytes),"pdf-file-meta"),download,fileStatus);
+      }
       const actions=el("div",null,"admin-actions");
       actions.append(button("Edit","navy",()=>edit(x)),button(x.published?"Unpublish":"Publish","gold",()=>changePublished(x)),button("Delete","admin-danger",()=>remove(x)));
       card.append(actions);
@@ -28,11 +42,61 @@
       list.append(card);
     });
   }
-  async function load(){const r=await api.from("academy_materials").select("id,course,topic,kind,title,body,url,published,created_at").order("created_at",{ascending:false});if(r.error)throw r.error;items=r.data||[];render();}
-  function edit(x){if(busy)return;editing=x.id;$("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;$("#material-title").focus();}
-  async function write(action,success){if(busy)return;busy=true;$("#save-material").disabled=true;try{message("Saving…");const result=await action();if(result.error)throw result.error;reset();await load();message(success,"success");}catch(e){message("Could not save. "+String(e.message||"Please try again."),"error");}finally{busy=false;$("#save-material").disabled=false;}}
-  function changePublished(x){write(()=>api.from("academy_materials").update({published:!x.published}).eq("id",x.id).select("id").single(),x.published?"Material unpublished.":"Material published to the chapter page.");}
-  function remove(x){if(busy||!confirm("Delete this material permanently?"))return;write(()=>api.from("academy_materials").delete().eq("id",x.id).select("id").single(),"Material deleted.");}
+  async function load(){
+    let r=await api.from("academy_materials").select(legacyFields+",pdf_path,pdf_name,pdf_bytes").order("created_at",{ascending:false});
+    if(r.error&&(/pdf_path|pdf_name|pdf_bytes/i.test(r.error.message||"")||["42703","PGRST204"].includes(r.error.code))){
+      r=await api.from("academy_materials").select(legacyFields).order("created_at",{ascending:false});pdfReady=false;
+    }else pdfReady=!r.error&&!!PDF;
+    if(r.error)throw r.error;items=r.data||[];render();syncPDF();
+  }
+  function edit(x){
+    if(busy)return;editing=x.id;retainedPDF=x.pdf_path?{pdf_path:x.pdf_path,pdf_name:x.pdf_name,pdf_bytes:x.pdf_bytes}:null;fileInput.value="";
+    $("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;syncPDF();$("#material-title").focus();
+  }
+  async function cleanup(path){if(!path)return "";try{const r=await api.storage.from(PDF.bucket).remove([path]);return r.error?" The previous file may remain in private storage; check Storage.":"";}catch{return " The previous file may remain in private storage; check Storage.";}}
+  async function write(action,success){
+    if(busy)return;busy=true;$("#save-material").disabled=true;
+    try{
+      message("Saving…");const warning=await action();reset();
+      try{await load();message(success+(warning||""),"success");}
+      catch{message(success+" Refresh to reload your materials."+(warning||""),"success");}
+    }catch(e){message("Could not save. "+String(e.message||"Please try again."),"error");}
+    finally{busy=false;$("#save-material").disabled=false;}
+  }
+  function changePublished(x){write(async()=>{const r=await api.from("academy_materials").update({published:!x.published}).eq("id",x.id).select("id").single();if(r.error)throw r.error;},x.published?"Material unpublished.":"Material published to the chapter page.");}
+  function remove(x){
+    if(busy||!confirm("Delete this material permanently"+(x.pdf_path?" and remove its uploaded PDF":"")+"?"))return;
+    write(async()=>{const r=await api.from("academy_materials").delete().eq("id",x.id).select("id").single();if(r.error)throw r.error;return x.pdf_path?cleanup(x.pdf_path):"";},"Material deleted.");
+  }
+  async function validateFile(file){
+    if(!file)return;
+    if(!PDF||!pdfReady)throw Error("Complete the PDF storage setup first.");
+    if(!/\.pdf$/i.test(file.name)||file.type&&file.type!=="application/pdf")throw Error("Choose a PDF file.");
+    if(file.size<=0||file.size>PDF.maxBytes)throw Error("Choose a PDF between 1 byte and 20 MB.");
+    const h=new Uint8Array(await file.slice(0,5).arrayBuffer());
+    if(String.fromCharCode(...h)!=="%PDF-")throw Error("This file does not appear to be a valid PDF.");
+  }
+  function filename(file){const n=PDF.safeName(file.name);return n.length<=180?n:n.slice(0,176)+".pdf";}
+  async function saveMaterial(data,id,file,existing,oldPath){
+    let newPath=null, saved=false, warning="";
+    try{
+      if(file){
+        newPath=crypto.randomUUID()+".pdf";message("Uploading PDF…");
+        const uploaded=await api.storage.from(PDF.bucket).upload(newPath,file,{contentType:"application/pdf",cacheControl:"0",upsert:false});
+        if(uploaded.error)throw uploaded.error;
+        existing={pdf_path:newPath,pdf_name:filename(file),pdf_bytes:file.size};
+      }
+      if(pdfReady)Object.assign(data,existing||{pdf_path:null,pdf_name:null,pdf_bytes:null});
+      message("Saving material…");
+      const r=await (id?api.from("academy_materials").update(data).eq("id",id).select("id").single():api.from("academy_materials").insert(data).select("id").single());
+      if(r.error)throw r.error;saved=true;
+      if(oldPath&&oldPath!==data.pdf_path)warning=await cleanup(oldPath);
+      return warning;
+    }catch(e){
+      if(newPath&&!saved){const note=await cleanup(newPath);if(note)throw Error(String(e.message||"Upload failed.")+note);}
+      throw e;
+    }
+  }
   async function init(){
     if(!api||!chapters){$("#admin-loading").hidden=true;message("The admin service could not load. Refresh the page.","error");return;}
     try{
@@ -53,17 +117,23 @@
   $("#material-search").addEventListener("input",render);
   $("#filter-course").addEventListener("change",render);
   $("#cancel-edit").addEventListener("click",()=>{if(!busy)reset()});
-  $("#sign-out-admin").addEventListener("click",async()=>{if(!api)return;const result=await api.auth.signOut();if(result.error)message("Could not sign out. Try again.","error");else location.replace("login.html")});
+  fileInput.addEventListener("change",()=>{if(busy)return;syncPDF();});
+  $("#clear-pdf").addEventListener("click",()=>{if(busy)return;retainedPDF=null;fileInput.value="";syncPDF();});
+  $("#sign-out-admin").addEventListener("click",async()=>{if(!api||busy)return;const result=await api.auth.signOut();if(result.error)message("Could not sign out. Try again.","error");else location.replace("login.html")});
   form.addEventListener("submit",e=>{
     e.preventDefault();if(busy)return;
     try{
       const course=$("#material-course").value,topic=$("#material-topic").value,kind=$("#material-kind").value;
       const title=$("#material-title").value.trim(),body=$("#material-body").value.trim(),resourceUrl=url($("#material-url").value.trim());
+      const file=fileInput.files?.[0], existing=retainedPDF?{...retainedPDF}:null, hasPDF=!!file||!!existing;
       if(!chapters[course]?.some(x=>x[0]===topic)||!Object.hasOwn(kinds,kind)||!title)throw Error("Choose a chapter, content type and title.");
-      if(!body&&!resourceUrl)throw Error("Enter notes, a question or a resource link.");
-      if(["video","pdf"].includes(kind)&&!resourceUrl)throw Error("Video and PDF resources need an HTTPS link.");
+      if(hasPDF&&resourceUrl)throw Error("Use either a PDF file or an HTTPS link, not both. Clear the resource link to upload.");
+      if(kind==="video"&&hasPDF)throw Error("Choose PDF, Notes, PYQ or Practice question for a PDF attachment.");
+      if(!body&&!resourceUrl&&!hasPDF)throw Error("Enter notes, a question, a link or upload a PDF.");
+      if(kind==="video"&&!resourceUrl||kind==="pdf"&&!resourceUrl&&!hasPDF)throw Error("Video needs a link; PDF needs a file or link.");
       const data={course,topic,kind,title,body,url:resourceUrl,published:$("#material-published").checked};
-      const id=editing;write(()=>id?api.from("academy_materials").update(data).eq("id",id).select("id").single():api.from("academy_materials").insert(data).select("id").single(),data.published?"Material saved and published.":"Draft saved. It is not visible to students.");
+      const id=editing, oldPath=items.find(x=>x.id===id)?.pdf_path||null;
+      write(async()=>{await validateFile(file);return saveMaterial(data,id,file,existing,oldPath);},data.published?"Material saved and published.":"Draft saved. It is not visible to students.");
     }catch(e){message(e.message,"error");}
   });
   init();
