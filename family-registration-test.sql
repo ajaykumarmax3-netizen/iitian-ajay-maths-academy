@@ -15,9 +15,9 @@ values ('learner-smoke-test@example.invalid',null,'live_verified_review',
 do $$
 declare
   ev jsonb;
-  adult jsonb := '{"registration_path":"adult","adult_attested":true,"privacy_notice_version":"2026-12-25-v2"}';
-  guardian jsonb := jsonb_build_object('registration_path','learner','guardian_approval_ack',true,
-    'privacy_notice_version','2026-12-26-v4',
+  adult jsonb := '{"registration_path":"email","privacy_ack":true,"privacy_notice_version":"2026-12-26-v5","display_name":"Adult tester","course":"class11"}';
+  guardian jsonb := jsonb_build_object('registration_path','email','privacy_ack',true,
+    'privacy_notice_version','2026-12-26-v5',
     'display_name','Learner','course','class11');
 begin
   ev := jsonb_build_object('user',jsonb_build_object('id',gen_random_uuid(),'email','adult-smoke-test@example.invalid',
@@ -31,8 +31,8 @@ begin
     'app_metadata',jsonb_build_object('provider','email'),'user_metadata',guardian));
   if not(public.hook_academy_before_user_created(jsonb_set(ev,'{user,email}','"different-learner@example.invalid"')) ? 'error')
     then raise exception 'Approval used for the wrong email'; end if;
-  if not(public.hook_academy_before_user_created(jsonb_set(ev,'{user,user_metadata,guardian_approval_ack}','false'::jsonb)) ? 'error')
-    then raise exception 'Missing approval acknowledgement accepted'; end if;
+  if not(public.hook_academy_before_user_created(jsonb_set(ev,'{user,user_metadata,privacy_ack}','false'::jsonb)) ? 'error')
+    then raise exception 'Missing privacy acknowledgement accepted'; end if;
   if public.hook_academy_before_user_created(ev) <> '{}'::jsonb then raise exception 'Valid learner approval failed'; end if;
   if not(public.hook_academy_before_user_created(ev) ? 'error') then raise exception 'Consumed approval reused'; end if;
 end $$;
