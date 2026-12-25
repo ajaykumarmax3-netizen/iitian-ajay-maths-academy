@@ -44,12 +44,13 @@ alter table public.academy_guardian_approvals add column if not exists review_re
 alter table public.academy_guardian_approvals drop constraint if exists academy_guardian_approvals_consent_version_check;
 alter table public.academy_guardian_approvals drop constraint if exists academy_guardian_approvals_review_reference_check;
 alter table public.academy_guardian_approvals add constraint academy_guardian_approvals_consent_version_check
-  check (consent_version in ('2026-12-25-v2','2026-12-26-v3'));
+  check (consent_version in ('2026-12-25-v2','2026-12-26-v3','2026-12-26-v4'));
 alter table public.academy_guardian_approvals add constraint academy_guardian_approvals_review_reference_check
   check (consent_version = '2026-12-25-v2' or
        (review_reference is not null and review_reference ~ '^[A-Za-z0-9_-]{8,120}$'));
 -- Remove the obsolete code-issuance RPC, if the earlier migration ran.
 drop function if exists public.academy_issue_guardian_code(text,text,boolean);
+drop function if exists public.academy_issue_learner_code(text,text,text,boolean);
 alter table public.academy_guardian_approvals enable row level security;
 revoke all on public.academy_guardian_approvals from public, anon, authenticated, supabase_auth_admin;
 grant select, update on public.academy_guardian_approvals to supabase_auth_admin;
@@ -60,14 +61,13 @@ drop policy if exists "Auth hook consumes guardian approvals" on public.academy_
 create policy "Auth hook consumes guardian approvals" on public.academy_guardian_approvals
   for update to supabase_auth_admin using (true) with check (true);
 
--- This RPC is callable only by a signed-in academy admin. Code expires after 7 days;
--- reissuing replaces any unused code. The code itself is returned once, not stored.
-create or replace function public.academy_issue_learner_code(
+-- This RPC is callable only by a signed-in academy admin after verified consent.
+-- It approves one email for seven days. The student receives no approval code.
+create or replace function public.academy_approve_learner_email(
   p_email text, p_review_method text, p_review_reference text, p_consent_confirmed boolean)
-returns text language plpgsql security definer set search_path = '' as $$
+returns boolean language plpgsql security definer set search_path = '' as $$
 declare
   address text := lower(trim(coalesce(p_email,'')));
-  code text := replace(gen_random_uuid()::text,'-','');
   reviewer uuid := auth.uid();
 begin
   if reviewer is null or not exists (
@@ -90,8 +90,8 @@ begin
   end if;
   insert into public.academy_guardian_approvals
     (account_email, proof_hash, review_method, consent_version, review_reference, reviewed_by, reviewed_at, expires_at)
-  values (address, encode(sha256(convert_to(code,'UTF8')),'hex'), p_review_method,
-          '2026-12-26-v3', trim(p_review_reference), reviewer, now(), now() + interval '7 days')
+  values (address, null, p_review_method,
+          '2026-12-26-v4', trim(p_review_reference), reviewer, now(), now() + interval '7 days')
   on conflict (account_email) do update set
     proof_hash = excluded.proof_hash, review_method = excluded.review_method,
     consent_version = excluded.consent_version, review_reference = excluded.review_reference, reviewed_by = excluded.reviewed_by,
@@ -101,10 +101,10 @@ begin
   if not found then
     raise exception 'This approval has already been used';
   end if;
-  return code;
+  return true;
 end $$;
-revoke all on function public.academy_issue_learner_code(text,text,text,boolean) from public, anon, authenticated;
-grant execute on function public.academy_issue_learner_code(text,text,text,boolean) to authenticated;
+revoke all on function public.academy_approve_learner_email(text,text,text,boolean) from public, anon, authenticated;
+grant execute on function public.academy_approve_learner_email(text,text,text,boolean) to authenticated;
 
 create or replace function public.academy_revoke_guardian_code(p_email text)
 returns boolean language plpgsql security definer set search_path = '' as $$
@@ -155,6 +155,19 @@ begin
        metadata->'adult_attested' is distinct from 'true'::jsonb or
        (mode = 'family_test' and not exists(select 1 from public.academy_registration_test_emails where email = address))
     then return denied; end if;
+    return '{}'::jsonb;
+  elsif path = 'learner' and metadata->>'privacy_notice_version' = '2026-12-26-v4' then
+    -- Code-free account creation on an already verified, approved email.
+    if metadata->'guardian_approval_ack' is distinct from 'true'::jsonb or
+       metadata->>'display_name' is distinct from 'Learner' or
+       coalesce(metadata->>'course','') not in ('class11','class12','jee') or
+       coalesce(event->'user'->>'id','') = ''
+    then return denied; end if;
+    update public.academy_guardian_approvals
+       set used_at = now(), account_id = (event->'user'->>'id')::uuid, proof_hash = null
+       where account_email = address and revoked_at is null and used_at is null and expires_at > now()
+         and consent_version = '2026-12-26-v4' and review_reference is not null;
+    if not found then return denied; end if;
     return '{}'::jsonb;
   elsif path in ('learner','guardian') then
     -- New learner accounts may use their own or a guardian-controlled email.
