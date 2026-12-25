@@ -139,6 +139,32 @@ begin
     return jsonb_build_object('error',jsonb_build_object('http_code',403,'message','Register and verify your academy email before using Google sign-in.'));
   end if;
 
+  -- Common signup form: the browser does not ask for age or assert adulthood.
+  -- Eligibility is established off-form by the existing adult tester list or
+  -- a recorded, verified guardian consent approval; do not infer age from email.
+  if path = 'email' then
+    if mode not in ('test','adult','family_test','family') or
+       metadata->>'privacy_notice_version' is distinct from '2026-12-26-v5' or
+       metadata->'privacy_ack' is distinct from 'true'::jsonb or
+       length(trim(coalesce(metadata->>'display_name',''))) not between 1 and 60 or
+       coalesce(metadata->>'course','') not in ('class11','class12','jee') or
+       coalesce(event->'user'->>'id','') = ''
+    then return denied; end if;
+    if mode in ('family_test','family') then
+      -- An existing guardian approval takes priority over any adult tester record.
+      update public.academy_guardian_approvals
+         set used_at = now(), account_id = (event->'user'->>'id')::uuid, proof_hash = null
+         where account_email = address and revoked_at is null and used_at is null and expires_at > now()
+           and consent_version = '2026-12-26-v4' and review_reference is not null;
+      if found then return '{}'::jsonb; end if;
+      if exists(select 1 from public.academy_guardian_approvals where account_email=address)
+      then return denied; end if;
+    end if;
+    if exists(select 1 from public.academy_registration_test_emails where email=address)
+    then return '{}'::jsonb; end if;
+    return denied;
+  end if;
+
   if mode in ('test','adult') then
     -- Backwards compatible with current adult-only pilot and existing cached clients.
     if metadata->'adult_attested' is distinct from 'true'::jsonb or
