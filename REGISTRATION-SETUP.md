@@ -45,3 +45,6 @@ After the hook is active, enable Allow new users to sign up. Verify sign-up with
 Do not set registration_mode to adult until the owner has reviewed the privacy notice, age eligibility and abuse controls, tested email delivery and the auth hook, and explicitly approved the adult-only release. This implementation captures a self-declaration, not verified age or parental consent. Under-18 account registration stays out of scope until an appropriate verified guardian consent process and data protection review are in place. Public learning resources remain available without an account.
 
 Rollback: set registration_mode to closed and google_login_ready to false, disable new signups / Google provider if required. Existing email accounts remain usable.
+
+## Family registration upgrade
+See [FAMILY-REGISTRATION-SETUP.md](FAMILY-REGISTRATION-SETUP.md) for the staged manual verified guardian route. Use the new `family-registration.sql` migration; do not rerun the initial registration setup over the new hook. Public family registration remains gated until the owner completes the pilot and CAPTCHA configuration.
