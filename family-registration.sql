@@ -19,10 +19,11 @@ alter table public.academy_auth_settings
 
 -- Private guardian review records. No child identifying information or document copies.
 create table if not exists public.academy_guardian_approvals (
-  guardian_email text primary key check (guardian_email = lower(trim(guardian_email))),
+  account_email text primary key check (account_email = lower(trim(account_email))),
   proof_hash text check (proof_hash is null or proof_hash ~ '^[a-f0-9]{64}$'),
   review_method text not null check (review_method in ('live_verified_review','existing_verified_record')),
-  consent_version text not null check (consent_version = '2026-12-25-v2'),
+  consent_version text not null,
+  review_reference text,
   reviewed_by uuid not null,
   reviewed_at timestamptz not null default now(),
   expires_at timestamptz not null,
@@ -30,6 +31,24 @@ create table if not exists public.academy_guardian_approvals (
   account_id uuid,
   revoked_at timestamptz
 );
+-- Upgrade an earlier family migration safely; existing approvals remain valid.
+do $$
+begin
+  if exists (select 1 from information_schema.columns where table_schema='public'
+             and table_name='academy_guardian_approvals' and column_name='guardian_email') then
+    alter table public.academy_guardian_approvals rename column guardian_email to account_email;
+  end if;
+end $$;
+alter table public.academy_guardian_approvals add column if not exists review_reference text;
+alter table public.academy_guardian_approvals drop constraint if exists academy_guardian_approvals_consent_version_check;
+alter table public.academy_guardian_approvals drop constraint if exists academy_guardian_approvals_review_reference_check;
+alter table public.academy_guardian_approvals add constraint academy_guardian_approvals_consent_version_check
+  check (consent_version in ('2026-12-25-v2','2026-12-26-v3'));
+alter table public.academy_guardian_approvals add constraint academy_guardian_approvals_review_reference_check
+  check (consent_version = '2026-12-25-v2' or
+       (review_reference is not null and review_reference ~ '^[A-Za-z0-9_-]{8,120}$'));
+-- Remove the obsolete code-issuance RPC, if the earlier migration ran.
+drop function if exists public.academy_issue_guardian_code(text,text,boolean);
 alter table public.academy_guardian_approvals enable row level security;
 revoke all on public.academy_guardian_approvals from public, anon, authenticated, supabase_auth_admin;
 grant select, update on public.academy_guardian_approvals to supabase_auth_admin;
@@ -42,8 +61,8 @@ create policy "Auth hook consumes guardian approvals" on public.academy_guardian
 
 -- This RPC is callable only by a signed-in academy admin. Code expires after 7 days;
 -- reissuing replaces any unused code. The code itself is returned once, not stored.
-create or replace function public.academy_issue_guardian_code(
-  p_email text, p_review_method text, p_consent_confirmed boolean)
+create or replace function public.academy_issue_learner_code(
+  p_email text, p_review_method text, p_review_reference text, p_consent_confirmed boolean)
 returns text language plpgsql security definer set search_path = '' as $$
 declare
   address text := lower(trim(coalesce(p_email,'')));
@@ -59,19 +78,22 @@ begin
      p_review_method is null or p_review_method not in ('live_verified_review','existing_verified_record') then
     raise exception 'Complete the verified guardian review and informed consent first';
   end if;
+  if coalesce(trim(p_review_reference),'') !~ '^[A-Za-z0-9_-]{8,120}$' then
+    raise exception 'Enter the private consent record reference (not an identity number)';
+  end if;
   if length(address) > 254 or address !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then
-    raise exception 'Enter the verified guardian email';
+    raise exception 'Enter the approved account email';
   end if;
   if exists(select 1 from auth.users where lower(email) = address) then
     raise exception 'This email already has an account; contact the academy owner for assistance';
   end if;
   insert into public.academy_guardian_approvals
-    (guardian_email, proof_hash, review_method, consent_version, reviewed_by, reviewed_at, expires_at)
+    (account_email, proof_hash, review_method, consent_version, review_reference, reviewed_by, reviewed_at, expires_at)
   values (address, encode(sha256(convert_to(code,'UTF8')),'hex'), p_review_method,
-          '2026-12-25-v2', reviewer, now(), now() + interval '7 days')
-  on conflict (guardian_email) do update set
+          '2026-12-26-v3', trim(p_review_reference), reviewer, now(), now() + interval '7 days')
+  on conflict (account_email) do update set
     proof_hash = excluded.proof_hash, review_method = excluded.review_method,
-    consent_version = excluded.consent_version, reviewed_by = excluded.reviewed_by,
+    consent_version = excluded.consent_version, review_reference = excluded.review_reference, reviewed_by = excluded.reviewed_by,
     reviewed_at = excluded.reviewed_at, expires_at = excluded.expires_at,
     revoked_at = null
   where academy_guardian_approvals.used_at is null;
@@ -80,8 +102,8 @@ begin
   end if;
   return code;
 end $$;
-revoke all on function public.academy_issue_guardian_code(text,text,boolean) from public, anon, authenticated;
-grant execute on function public.academy_issue_guardian_code(text,text,boolean) to authenticated;
+revoke all on function public.academy_issue_learner_code(text,text,text,boolean) from public, anon, authenticated;
+grant execute on function public.academy_issue_learner_code(text,text,text,boolean) to authenticated;
 
 create or replace function public.academy_revoke_guardian_code(p_email text)
 returns boolean language plpgsql security definer set search_path = '' as $$
@@ -93,7 +115,7 @@ begin
   end if;
   update public.academy_guardian_approvals
     set revoked_at = now(), proof_hash = null
-    where guardian_email = lower(trim(coalesce(p_email,''))) and used_at is null;
+    where account_email = lower(trim(coalesce(p_email,''))) and used_at is null;
   return found;
 end $$;
 revoke all on function public.academy_revoke_guardian_code(text) from public, anon, authenticated;
@@ -125,17 +147,23 @@ begin
     return '{}'::jsonb;
   end if;
 
-  if mode not in ('family_test','family') or
-     metadata->>'privacy_notice_version' is distinct from '2026-12-25-v2'
-  then return denied; end if;
+  if mode not in ('family_test','family') then return denied; end if;
 
   if path = 'adult' then
-    if metadata->'adult_attested' is distinct from 'true'::jsonb or
+    if metadata->>'privacy_notice_version' is distinct from '2026-12-25-v2' or
+       metadata->'adult_attested' is distinct from 'true'::jsonb or
        (mode = 'family_test' and not exists(select 1 from public.academy_registration_test_emails where email = address))
     then return denied; end if;
     return '{}'::jsonb;
-  elsif path = 'guardian' then
-    if metadata->'guardian_attested' is distinct from 'true'::jsonb or
+  elsif path in ('learner','guardian') then
+    -- New learner accounts may use their own or a guardian-controlled email.
+    -- Legacy guardian approvals remain valid; no new legacy approvals are issued.
+    if (path = 'learner' and (
+          metadata->>'privacy_notice_version' is distinct from '2026-12-26-v3' or
+          metadata->'guardian_approval_ack' is distinct from 'true'::jsonb)) or
+       (path = 'guardian' and (
+          metadata->>'privacy_notice_version' is distinct from '2026-12-25-v2' or
+          metadata->'guardian_attested' is distinct from 'true'::jsonb)) or
        metadata->>'display_name' is distinct from 'Learner' or
        coalesce(metadata->>'course','') not in ('class11','class12','jee') or
        coalesce(event->'user'->>'id','') = '' or
@@ -144,9 +172,9 @@ begin
     -- Atomic one-time consumption; a concurrent attempt cannot reuse an approval.
     update public.academy_guardian_approvals
        set used_at = now(), account_id = (event->'user'->>'id')::uuid, proof_hash = null
-       where guardian_email = address and proof_hash = metadata->>'guardian_proof'
+       where account_email = address and proof_hash = metadata->>'guardian_proof'
          and revoked_at is null and used_at is null and expires_at > now()
-         and consent_version = '2026-12-25-v2';
+         and consent_version = case when path = 'learner' then '2026-12-26-v3' else '2026-12-25-v2' end;
     if not found then return denied; end if;
     return '{}'::jsonb;
   end if;
