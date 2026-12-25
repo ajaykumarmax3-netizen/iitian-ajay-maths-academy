@@ -2,60 +2,85 @@
 (() => {
   const A=window.AcademyStudent,api=A?.api;
   const $=s=>document.querySelector(s);
-  const status=$("#auth-status"), form=$("#auth-form"), title=$("#auth-title"), description=$("#auth-description");
-  const email=$("#auth-email"), password=$("#auth-password"), name=$("#auth-name"), course=$("#auth-course");
+  const status=$("#auth-status"),form=$("#auth-form"),title=$("#auth-title"),description=$("#auth-description");
+  const email=$("#auth-email"),password=$("#auth-password"),name=$("#auth-name"),course=$("#auth-course"),adult=$("#adult-attested");
   const modeButtons=Array.from(document.querySelectorAll("[data-auth-mode]"));
-  let mode="login",busy=false;
-  const query=new URLSearchParams(location.search);
-  const recovery=query.get("mode")==="reset";
+  const query=new URLSearchParams(location.search),fragment=new URLSearchParams(location.hash.slice(1));
+  const recovery=query.get("mode")==="reset",requestedSignup=query.get("mode")==="signup";
+  const isOAuthReturn=query.get("oauth")==="google";
+  let mode="login",busy=false,registrationMode="closed",googleReady=false,availabilityLoaded=false;
   const msg=(text,type="info")=>{status.textContent=text;status.dataset.kind=type;status.hidden=!text;};
+  const canSignup=()=>registrationMode==="test"||registrationMode==="adult";
+  const updateAvailability=()=>{
+    $("#registration-availability").hidden=mode!=="login"&&mode!=="signup";
+    $("#registration-availability").textContent=!availabilityLoaded?"Checking registration availability…":registrationMode==="test"?"Registration pilot for approved adult testers. Under 18? Use the public study materials without an account.":registrationMode==="adult"?"Account registration is for learners aged 18 or older. Public resources are available to everyone.":"New student registration is not open yet. Existing academy accounts can sign in.";
+    $("#signup-tab").disabled=busy||!canSignup();
+    $("#google-section").hidden=mode!=="login";
+    $("#google-signin").disabled=busy||!googleReady;
+    $("#google-hint").textContent=googleReady?"Use Google with the same verified email as your existing academy account. New learners should register by email first.":"Google sign-in will be available after the academy completes provider configuration.";
+    $("#auth-submit").disabled=busy;
+  };
   const setMode=m=>{
-    if(m==="signup")m="login";
-    mode=m;
-    const signup=m==="signup",forgot=m==="forgot",reset=m==="reset";
+    if(m==="signup"&&!canSignup()){mode="login";m="login";}
+    mode=m;const signup=m==="signup",forgot=m==="forgot",reset=m==="reset";
     title.textContent=signup?"Create your student account":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
-    description.textContent=signup?"Choose your class and get a personal study dashboard.":forgot?"Enter your email to request a password reset link.":reset?"Set a new password for your academy account.":"Sign in to your personal learning dashboard.";
+    description.textContent=signup?"Choose your class and create your personal study dashboard.":forgot?"Enter your email to request a password reset link.":reset?"Set a new password for your academy account.":"Sign in to your personal learning dashboard.";
+    $("#adult-field").hidden=!signup;adult.required=signup;adult.checked=false;
     $("#name-field").hidden=!signup;name.required=signup;
     $("#course-field").hidden=!signup;course.required=signup;
     $("#email-field").hidden=reset;email.required=!reset;
     $("#password-field").hidden=forgot;password.required=!forgot;
     password.autocomplete=m==="login"?"current-password":"new-password";
-    password.minLength=m==="login"?1:8;
+    password.minLength=m==="login"?1:12;
     $("#auth-submit").textContent=signup?"Create account":forgot?"Send reset link":reset?"Update password":"Sign in";
-    $("#auth-submit").disabled=busy;
     modeButtons.forEach(b=>{b.classList.toggle("active",b.dataset.authMode===m);b.setAttribute("aria-pressed",String(b.dataset.authMode===m));b.hidden=reset});
     $("#forgot-btn").hidden=m!=="login";$("#back-btn").hidden=m!=="forgot"&&m!=="reset";$("#auth-terms").hidden=!signup;
     if(!signup){name.value="";course.value="class11";}
-    password.value="";msg("");
+    password.value="";msg("");updateAvailability();
   };
   const fail=e=>{
     const message=String(e?.message||"Something went wrong.");
     if(/invalid login credentials/i.test(message))return "Email or password is incorrect. Check your details and try again.";
     if(/email not confirmed/i.test(message))return "Please verify your email address before signing in.";
-    if(/email address not authorized|email rate limit|error sending|over_email/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
+    if(/email address not authorized|email_address_not_authorized|email rate limit|error sending|over_email/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
+    if(/register and verify|signup.*not allowed|provider.*not enabled|unsupported provider|403/i.test(message))return "Please create and verify your academy email account first, or contact the academy about registration.";
+    if(/registration.*closed|approved adult|adult registration/i.test(message))return "Registration is restricted to eligible adult learners in the current release.";
     if(/fetch|network/i.test(message))return "Cannot reach the login service. Check your connection and try again.";
     return message;
   };
-  if(!api){msg("Authentication service could not load. Refresh the page and try again.","error");form.hidden=true;return;}
+  if(!api){msg("Authentication service could not load. Refresh the page and try again.","error");form.hidden=true;$("#registration-availability").hidden=true;$("#google-section").hidden=true;return;}
   modeButtons.forEach(b=>b.addEventListener("click",()=>{if(!busy)setMode(b.dataset.authMode)}));
   $("#forgot-btn").addEventListener("click",()=>{if(!busy)setMode("forgot")});
   $("#back-btn").addEventListener("click",()=>{if(!busy){setMode("login");history.replaceState(null,"",A.config.base+"login.html")}});
+  $("#google-signin").addEventListener("click",async()=>{
+    if(busy||!googleReady||mode!=="login")return;
+    busy=true;updateAvailability();msg("Opening Google sign-in…");
+    try{
+      const {error,data}=await api.auth.signInWithOAuth({provider:"google",options:{redirectTo:A.config.base+"login.html?oauth=google",queryParams:{prompt:"select_account"}}});
+      if(error)throw error;if(!data?.url)throw Error("Google sign-in could not start.");
+      // Supabase handles the browser redirect; the returned page resumes session detection.
+    }catch(e){busy=false;updateAvailability();msg(fail(e),"error")}
+  });
   form.addEventListener("submit",async e=>{
-    e.preventDefault();if(busy)return;
-    if(!form.reportValidity())return;
-    busy=true;$("#auth-submit").disabled=true;msg("Please wait…");
+    e.preventDefault();if(busy||!form.reportValidity())return;
+    busy=true;updateAvailability();msg("Please wait…");
     try{
       if(mode==="signup"){
-        const {data,error}=await api.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",data:{display_name:name.value.trim(),course:course.value}}});
+        if(!canSignup()||!adult.checked)throw Error("Adult registration requires the 18+ acknowledgement.");
+        if(password.value.length<12)throw Error("Choose a password of at least 12 characters.");
+        const nickname=name.value.trim();
+        if(!nickname||nickname.length>60||!Object.hasOwn(A.courseNames,course.value))throw Error("Enter a study nickname and select a course.");
+        const {data,error}=await api.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",data:{display_name:nickname,course:course.value,adult_attested:true,privacy_notice_version:"2026-12-25-v1"}}});
         if(error)throw error;
-        password.value="";
-        if(data.session){location.replace("dashboard.html");return;}
-        setMode("login");msg("Check your inbox for a verification link. Once verified, sign in here.","success");
+        // Account creation must not skip verified email. Sign out if the provider is misconfigured.
+        if(data.session){await api.auth.signOut();setMode("login");msg("Registration needs verified email. Please contact the academy before continuing.","error");return;}
+        setMode("login");msg("If your registration is eligible, check your inbox for a verification link. Once verified, sign in here.","success");
       }else if(mode==="forgot"){
         const {error}=await api.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:A.config.base+"login.html?mode=reset"});
         if(error)throw error;
         msg("If this address has an account and email delivery is configured, a reset link will arrive shortly.","success");
       }else if(mode==="reset"){
+        if(password.value.length<12)throw Error("Choose a password of at least 12 characters.");
         const {error}=await api.auth.updateUser({password:password.value});if(error)throw error;
         await api.auth.signOut();history.replaceState(null,"",A.config.base+"login.html");setMode("login");msg("Password updated. Sign in with your new password.","success");
       }else{
@@ -63,15 +88,23 @@
         password.value="";location.replace("dashboard.html");return;
       }
     }catch(e){password.value="";msg(fail(e),"error");}
-    finally{busy=false;$("#auth-submit").disabled=false;}
+    finally{busy=false;updateAvailability();}
   });
-  setMode(recovery?"reset":query.get("mode")==="signup"?"signup":"login");
-  (async()=>{try{
-    const {data,error}=await api.auth.getSession();
-    if(error)throw error;
-    if(recovery){
-      if(!data.session){setMode("forgot");msg("Your recovery link is invalid or expired. Request a fresh link.","error");}
-    }else if(data.session){location.replace("dashboard.html");}
-    else if(query.has("confirmed")){msg("If your email has been verified, sign in to continue.","success");}
-  }catch(e){msg(fail(e),"error")}})();
+  setMode(recovery?"reset":"login");
+  (async()=>{
+    try{
+      const {data,error}=await api.auth.getSession();
+      if(error)throw error;
+      if(recovery){if(!data.session){setMode("forgot");msg("Your recovery link is invalid or expired. Request a fresh link.","error");}}
+      else if(data.session){location.replace("dashboard.html");return;}
+      else if(query.has("confirmed")){msg("If your email has been verified, sign in to continue.","success");}
+      else if(isOAuthReturn&&(query.has("error")||fragment.has("error"))){msg("Google sign-in did not complete. Use the same verified email as your academy account, or register by email first.","error");}
+    }catch(e){msg(fail(e),"error")}
+    try{
+      const r=await api.from("academy_auth_settings").select("registration_mode,google_login_ready").eq("id",1).maybeSingle();
+      if(!r.error&&r.data){registrationMode=["test","adult"].includes(r.data.registration_mode)?r.data.registration_mode:"closed";googleReady=r.data.google_login_ready===true;}
+    }catch{/* Keep existing email sign-in and password recovery available. */}
+    availabilityLoaded=true;
+    if(requestedSignup&&mode==="login"&&canSignup()&&!isOAuthReturn&&!busy)setMode("signup");else updateAvailability();
+  })();
 })();
