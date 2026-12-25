@@ -18,30 +18,30 @@
     $("#google-section").hidden=mode!=="login";
     $("#google-signin").disabled=busy||!googleReady;
     $("#google-hint").textContent=googleReady?"Use Google with the same verified email as your existing academy account. New learners should register by email first.":"Google sign-in will be available after the academy completes provider configuration.";
-    $("#auth-submit").disabled=busy;
+    $("#auth-submit").disabled=busy;$("#resend-btn").disabled=busy;
   };
   const setMode=m=>{
     if(m==="signup"&&!canSignup()){mode="login";m="login";}
-    mode=m;const signup=m==="signup",forgot=m==="forgot",reset=m==="reset";
-    title.textContent=signup?"Create your student account":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
-    description.textContent=signup?"Choose your class and create your personal study dashboard.":forgot?"Enter your email to request a password reset link.":reset?"Set a new password for your academy account.":"Sign in to your personal learning dashboard.";
+    mode=m;const signup=m==="signup",forgot=m==="forgot",reset=m==="reset",resend=m==="resend";
+    title.textContent=signup?"Create your student account":resend?"Verify your email":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
+    description.textContent=signup?"Choose your class and create your personal study dashboard.":resend?"Enter the email you used to register to request a fresh verification link.":forgot?"Enter your email to request a password reset link.":reset?"Set a new password for your academy account.":"Sign in to your personal learning dashboard.";
     $("#adult-field").hidden=!signup;adult.required=signup;adult.checked=false;
     $("#name-field").hidden=!signup;name.required=signup;
     $("#course-field").hidden=!signup;course.required=signup;
     $("#email-field").hidden=reset;email.required=!reset;
-    $("#password-field").hidden=forgot;password.required=!forgot;
+    $("#password-field").hidden=forgot||resend;password.required=!forgot&&!resend;
     password.autocomplete=m==="login"?"current-password":"new-password";
     password.minLength=m==="login"?1:12;
-    $("#auth-submit").textContent=signup?"Create account":forgot?"Send reset link":reset?"Update password":"Sign in";
+    $("#auth-submit").textContent=signup?"Create account":resend?"Send verification email":forgot?"Send reset link":reset?"Update password":"Sign in";
     modeButtons.forEach(b=>{b.classList.toggle("active",b.dataset.authMode===m);b.setAttribute("aria-pressed",String(b.dataset.authMode===m));b.hidden=reset});
-    $("#forgot-btn").hidden=m!=="login";$("#back-btn").hidden=m!=="forgot"&&m!=="reset";$("#auth-terms").hidden=!signup;
+    $("#forgot-btn").hidden=m!=="login";$("#resend-btn").hidden=m!=="login";$("#back-btn").hidden=m!=="forgot"&&m!=="reset"&&m!=="resend";$("#auth-terms").hidden=!signup;
     if(!signup){name.value="";course.value="class11";}
     password.value="";msg("");updateAvailability();
   };
   const fail=e=>{
     const message=String(e?.message||"Something went wrong.");
     if(/invalid login credentials/i.test(message))return "Email or password is incorrect. Check your details and try again.";
-    if(/email not confirmed/i.test(message))return "Please verify your email address before signing in.";
+    if(/email not confirmed/i.test(message))return "Please verify your email address before signing in. If the email is missing, select Resend verification email.";
     if(/email address not authorized|email_address_not_authorized|email rate limit|error sending|over_email/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
     if(/register and verify|signup.*not allowed|provider.*not enabled|unsupported provider|403/i.test(message))return "Please create and verify your academy email account first, or contact the academy about registration.";
     if(/registration.*closed|approved adult|adult registration/i.test(message))return "Registration is restricted to eligible adult learners in the current release.";
@@ -51,6 +51,7 @@
   if(!api){msg("Authentication service could not load. Refresh the page and try again.","error");form.hidden=true;$("#registration-availability").hidden=true;$("#google-section").hidden=true;return;}
   modeButtons.forEach(b=>b.addEventListener("click",()=>{if(!busy)setMode(b.dataset.authMode)}));
   $("#forgot-btn").addEventListener("click",()=>{if(!busy)setMode("forgot")});
+  $("#resend-btn").addEventListener("click",()=>{if(!busy)setMode("resend")});
   $("#back-btn").addEventListener("click",()=>{if(!busy){setMode("login");history.replaceState(null,"",A.config.base+"login.html")}});
   $("#google-signin").addEventListener("click",async()=>{
     if(busy||!googleReady||mode!=="login")return;
@@ -74,7 +75,11 @@
         if(error)throw error;
         // Account creation must not skip verified email. Sign out if the provider is misconfigured.
         if(data.session){await api.auth.signOut();setMode("login");msg("Registration needs verified email. Please contact the academy before continuing.","error");return;}
-        setMode("login");msg("If your registration is eligible, check your inbox for a verification link. Once verified, sign in here.","success");
+        setMode("login");msg("If your registration is eligible, check your inbox and spam folder for a verification link. If it does not arrive, select Resend verification email.","success");
+      }else if(mode==="resend"){
+        const {error}=await api.auth.resend({type:"signup",email:email.value.trim(),options:{emailRedirectTo:A.config.base+"login.html?confirmed=1"}});
+        if(error)throw error;
+        setMode("login");msg("If this email has an eligible unconfirmed account, a fresh verification link will arrive shortly. Check inbox and spam.","success");
       }else if(mode==="forgot"){
         const {error}=await api.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:A.config.base+"login.html?mode=reset"});
         if(error)throw error;
