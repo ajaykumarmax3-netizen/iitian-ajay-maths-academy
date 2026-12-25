@@ -17,7 +17,8 @@ alter table public.academy_auth_settings
   check (registration_mode <> 'family' or
     (turnstile_site_key is not null and length(trim(turnstile_site_key)) between 10 and 200));
 
--- Private guardian review records. No child identifying information or document copies.
+-- Private consent records: account email only after verified consent; no document copies
+-- or other child identifiers. Review references link to protected consent records.
 create table if not exists public.academy_guardian_approvals (
   account_email text primary key check (account_email = lower(trim(account_email))),
   proof_hash text check (proof_hash is null or proof_hash ~ '^[a-f0-9]{64}$'),
