@@ -11,6 +11,8 @@ select registration_mode, google_login_ready, turnstile_site_key
 from public.academy_auth_settings where id = 1;
 ```
 
+If family-registration.sql was already applied before the age-free form update, run the separate `unified-registration.sql` once.
+
 ## 2. Pilot (not public)
 First run the separate `family-registration-test.sql` synthetic smoke test. All fixtures are rolled back; no emails or real accounts are created. Stop on a failed check.
 
@@ -21,7 +23,7 @@ Existing approved adult test emails still work. Do not use a real child's data t
 
 The owner can open Admin Dashboard → Manage guardian approvals. With an actual verified parent/guardian, review their adult identity, age, relationship/authority and informed consent using reliable existing verified records or a private appropriate review. Do not collect a child's data before consent or request identity document copies by email; do not merely rely on a claim, a checkbox, or email verification alone. If reliable verification is not possible, keep public resources available and do not approve the email. The appropriate verification evidence, retention and applicable Indian privacy obligations need owner review; this is a manual gate, not a certified identity/age verification service.
 
-After the guardian's identity, age, authority and consent have actually been verified, obtain the email approved by the guardian for the learning account: the learner’s own email or a guardian-managed email. No separate parent email is mandatory. Maintain a protected consent record and use a non-identifying reference (e.g. consent-001) in the admin form; do not store ID numbers, document copies or details in that reference. Enter the approved account email, record the actual review method and reference, and confirm review. Click Approve account email. The learner or guardian opens Student login → Create account, selects “Use an email already approved through guardian consent,” enters exactly the approved email, chooses the course and creates a password. No approval code is needed. Confirm the account email. One dashboard per email, with a generic nickname initially. No DOB, real name or phone is required. Adult learners register with their own email and study nickname and confirm the adult privacy acknowledgement. There is no age-group dropdown. Any unused legacy code-based approval should be reissued through the current admin form after confirming the applicable consent and reference.
+After the guardian's identity, age, authority and consent have actually been verified, obtain the email approved by the guardian for the learning account: the learner’s own email or a guardian-managed email. No separate parent email is mandatory. Maintain a protected consent record and use a non-identifying reference (e.g. consent-001) in the admin form; do not store ID numbers, document copies or details in that reference. Enter the approved account email, record the actual review method and reference, and confirm review. Click Approve account email. The learner or guardian opens Student login → Create account, enters exactly the approved email, chooses the course, a non-identifying nickname and a password, and acknowledges the privacy notice. No approval code is needed. Confirm the account email. One dashboard per email; choose a non-identifying nickname, such as Learner. No DOB, real name or phone is required. The common form accepts pre-approved adult tester emails without age acknowledgement. New approvals for learners still require verified consent before account creation. There is no age/guardian checkbox, and the backend does not assume adulthood. Any unused legacy code-based approval should be reissued through the current admin form after confirming the applicable consent and reference.
 
 Email approval records are private, expire in seven days, and can be used for one signup. Admin can revoke unused approvals; the owner must handle activated-account consent withdrawal, correction and deletion requests (including student records, using Supabase's account management tools). Periodically review and remove expired/unused approval records when no longer needed. Do not export approval records publicly. The existing adult self-declaration is not independent age verification.
 
@@ -42,7 +44,7 @@ Only after the updated site is deployed, the staged migration is live, the owner
 ```sql
 update public.academy_auth_settings set registration_mode = 'family' where id = 1;
 ```
-New email registrations are open to self-declared adults, and to learners using their own or guardian-managed email after verified guardian consent and admin email approval (no code). New Google-only registrations remain blocked; Google OAuth publishing is separate. Existing accounts continue unchanged. Free study materials remain open for all ages without registration.
+The common form accepts only previously approved adult tester emails and verified learner approvals, even in family mode. Unrestricted public age-free signup is not enabled by this migration. Review a scalable eligibility/consent process before public expansion. New Google-only registrations remain blocked; Google OAuth publishing is separate. Existing accounts continue unchanged. Free study materials remain open for all ages without registration.
 
 Rollback immediately if needed:
 ```sql
