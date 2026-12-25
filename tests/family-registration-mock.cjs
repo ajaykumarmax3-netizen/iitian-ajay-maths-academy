@@ -1,5 +1,5 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert'),crypto=require('crypto'),path=require('path');
-const file=name=>fs.readFileSync(path.join(__dirname,"..",name),'utf8');
+const file=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 class Element{
   constructor(){Object.assign(this,{value:'',checked:false,hidden:false,required:false,disabled:false,handlers:{},dataset:{},textContent:'',classList:{toggle(){}}});}
   setAttribute(){} addEventListener(k,v){this.handlers[k]=v;}
@@ -29,11 +29,11 @@ const pause=()=>new Promise(r=>setImmediate(r));
   t.click('resend-btn');await t.submit('auth-form');assert.equal(t.calls[1][0],'resend');
   t.click('google-signin');await pause();assert.equal(t.calls[2][0],'oauth');
 
-  t=setup({mode:'family_test'});await pause();t.click('signup-tab');t.change('registration-path','guardian');assert(!t.e['guardian-field'].hidden);assert(t.e['name-field'].hidden);
-  t.e['auth-email'].value='parent@example.test';t.e['auth-password'].value='ExamplePassword123';t.e['guardian-attested'].checked=true;
+  t=setup({mode:'family_test'});await pause();t.click('signup-tab');t.change('registration-path','learner');assert(!t.e['guardian-field'].hidden);assert(t.e['name-field'].hidden);
+  t.e['auth-email'].value='learner@example.test';t.e['auth-password'].value='ExamplePassword123';t.e['guardian-attested'].checked=true;
   await t.submit('auth-form');assert.equal(t.calls.length,0);
   const code='abcdef0123456789abcdef0123456789';t.e['guardian-code'].value=code;t.e['auth-password'].value='ExamplePassword123';
-  await t.submit('auth-form');let data=t.calls[0][1];assert.equal(data.email,'parent@example.test');assert.equal(data.options.data.display_name,'Learner');assert.equal(data.options.data.guardian_proof,crypto.createHash('sha256').update(code).digest('hex'));assert.equal(data.options.data.registration_path,'guardian');assert(!JSON.stringify(data).includes(code));
+  await t.submit('auth-form');let data=t.calls[0][1];assert.equal(data.email,'learner@example.test');assert.equal(data.options.data.display_name,'Learner');assert.equal(data.options.data.guardian_proof,crypto.createHash('sha256').update(code).digest('hex'));assert.equal(data.options.data.registration_path,'learner');assert.equal(data.options.data.privacy_notice_version,'2026-12-26-v3');assert.equal(data.options.data.guardian_approval_ack,true);assert(!('guardian_attested' in data.options.data));assert(!JSON.stringify(data).includes(code));
 
   t=setup({mode:'family',key:'mock-site-key'});await pause();t.click('signup-tab');t.change('registration-path','adult');t.e['auth-name'].value='Adult';t.e['auth-email'].value='adult@example.test';t.e['auth-password'].value='ExamplePassword123';t.e['adult-attested'].checked=true;
   await t.submit('auth-form');assert.equal(t.calls.length,0);
@@ -41,6 +41,6 @@ const pause=()=>new Promise(r=>setImmediate(r));
   t=setup({mode:'family'});await pause();assert(t.e['signup-tab'].disabled);
   t=setup({mode:'closed'});await pause();assert(t.e['signup-tab'].disabled);t.e['auth-email'].value='existing@example.test';t.e['auth-password'].value='password';await t.submit('auth-form');assert.equal(t.calls[0][0],'login');
   t=setup({screen:'guardian-admin.html'});await pause();assert(!t.e['guardian-gate'].hidden);await t.submit('issue-code');assert.equal(t.calls.length,0);
-  t=setup({screen:'guardian-admin.html',admin:true});await pause();assert(!t.e['guardian-portal'].hidden);await t.submit('issue-code');assert.equal(t.calls.length,0);t.e['guardian-email'].value='parent@example.test';t.e['review-method'].value='live_verified_review';t.e['confirm-review'].checked=true;await t.submit('issue-code');assert.equal(t.calls[0][0],'academy_issue_guardian_code');assert(!t.e['code-result'].hidden);t.click('clear-code');assert(t.e['code-result'].hidden);
-  console.log('PASS: legacy signup/resend/OAuth, guardian code validation, hashed proof, CAPTCHA-required public signup, closed existing login, admin-only UI, review checkbox and code clearing (mock API)');
+  t=setup({screen:'guardian-admin.html',admin:true});await pause();assert(!t.e['guardian-portal'].hidden);await t.submit('issue-code');assert.equal(t.calls.length,0);t.e['guardian-email'].value='learner@example.test';t.e['review-method'].value='live_verified_review';t.e['confirm-review'].checked=true;await t.submit('issue-code');assert.equal(t.calls.length,0);t.e['review-reference'].value='consent-001';await t.submit('issue-code');assert.equal(t.calls[0][0],'academy_issue_learner_code');assert.equal(t.calls[0][1].p_email,'learner@example.test');assert.equal(t.calls[0][1].p_review_reference,'consent-001');assert(!t.e['code-result'].hidden);t.click('clear-code');assert(t.e['code-result'].hidden);
+  console.log('PASS: legacy signup/resend/OAuth, student email + guardian code validation, hashed proof, CAPTCHA-required public signup, closed existing login, admin-only UI, review checkbox and code clearing (mock API)');
 })().catch(e=>{console.error(e);process.exit(1)});
