@@ -10,7 +10,7 @@
   const isOAuthReturn=query.get("oauth")==="google";
   let mode="login",busy=false,registrationMode="closed",googleReady=false,availabilityLoaded=false;
   let captchaKey="",captchaToken="",captchaWidget=null,captchaLoading=false;
-  const path=$("#registration-path"),guardian=$("#guardian-attested"),code=$("#guardian-code");
+  const path=$("#registration-path"),guardian=$("#guardian-attested");
   const family=()=>["family_test","family"].includes(registrationMode);
   const guardianPath=()=>family()&&path.value==="learner";
   const captchaNeeded=()=>!!captchaKey&&mode!=="reset";
@@ -34,7 +34,7 @@
     const signup=mode==="signup",parent=signup&&guardianPath(),student=signup&&(!family()||path.value==="adult");
     $("#registration-path-field").hidden=!signup||!family();path.required=signup&&family();
     $("#adult-field").hidden=!student;adult.required=student;
-    $("#guardian-field").hidden=!parent;guardian.required=parent;code.required=parent;
+    $("#guardian-field").hidden=!parent;guardian.required=parent;
     $("#name-field").hidden=!student;name.required=student;
     $("#course-field").hidden=!(student||parent);course.required=student||parent;
     $("#email-label").textContent=parent?"Your email (approved for this account)":"Email address";
@@ -44,15 +44,11 @@
     password.required=!$("#password-field").hidden;
     $("#auth-terms").hidden=!(student||parent);
   };
-  const proofFor=async value=>{
-    const hash=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(value.trim().toLowerCase()));
-    return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
-  };
   const msg=(text,type="info")=>{status.textContent=text;status.dataset.kind=type;status.hidden=!text;};
   const canSignup=()=>["test","adult","family_test","family"].includes(registrationMode)&&(registrationMode!=="family"||!!captchaKey);
   const updateAvailability=()=>{
     $("#registration-availability").hidden=mode!=="login"&&mode!=="signup";
-    $("#registration-availability").textContent=!availabilityLoaded?"Checking registration availability…":registrationMode==="test"?"Registration pilot for approved adult testers. Under 18? Use the public study materials without an account.":registrationMode==="adult"?"Account registration is for learners aged 18 or older. Public resources are available to everyone.":registrationMode==="family_test"?"Registration pilot: approved adults and learners with verified guardian approval.":registrationMode==="family"?"Adults can register directly. Under 18? Use your own email with a guardian approval code.":"New student registration is not open yet. Existing academy accounts can sign in.";
+    $("#registration-availability").textContent=!availabilityLoaded?"Checking registration availability…":registrationMode==="test"?"Registration pilot for approved adult testers. Under 18? Use the public study materials without an account.":registrationMode==="adult"?"Account registration is for learners aged 18 or older. Public resources are available to everyone.":registrationMode==="family_test"?"Registration pilot: approved adults and learners with verified guardian approval.":registrationMode==="family"?"Adults can register directly. Under 18? Use your own approved email. No approval code required.":"New student registration is not open yet. Existing academy accounts can sign in.";
     $("#signup-tab").disabled=busy||!canSignup();
     $("#google-section").hidden=mode!=="login";
     $("#google-signin").disabled=busy||!googleReady;
@@ -64,7 +60,7 @@
     mode=m;const signup=m==="signup",forgot=m==="forgot",reset=m==="reset",resend=m==="resend";
     title.textContent=signup?"Create your student account":resend?"Verify your email":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
     description.textContent=signup?"Choose your class and create your personal study dashboard.":resend?"Enter the email you used to register to request a fresh verification link.":forgot?"Enter your email to request a password reset link.":reset?"Set a new password for your academy account.":"Sign in to your personal learning dashboard.";
-    adult.checked=false;guardian.checked=false;code.value="";path.value="";
+    adult.checked=false;guardian.checked=false;path.value="";
     $("#name-field").hidden=!signup;name.required=signup;
     $("#course-field").hidden=!signup;course.required=signup;
     $("#email-field").hidden=reset;email.required=!reset;
@@ -84,12 +80,12 @@
     if(/email address not authorized|email_address_not_authorized|email rate limit|error sending|over_email/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
     if(/register and verify|signup.*not allowed|provider.*not enabled|unsupported provider/i.test(message))return "Please create and verify your academy email account first, or contact the academy about registration.";
     if(/captcha|security check/i.test(message))return "Complete the security check and try again.";
-    if(/registration.*closed|approved adult|adult registration|registration not eligible/i.test(message))return "Registration is not eligible yet. Adults must meet the current registration requirements. Learners under 18 need a valid guardian approval code.";
+    if(/registration.*closed|approved adult|adult registration|registration not eligible/i.test(message))return "Registration is not eligible yet. Adults must meet the current registration requirements. Under-18 learners need prior verified guardian consent; contact the academy if your email is not approved.";
     if(/fetch|network/i.test(message))return "Cannot reach the login service. Check your connection and try again.";
     return message;
   };
   if(!api){msg("Authentication service could not load. Refresh the page and try again.","error");form.hidden=true;$("#registration-availability").hidden=true;$("#google-section").hidden=true;return;}
-  path.addEventListener("change",()=>{adult.checked=false;guardian.checked=false;code.value="";name.value="";email.value="";password.value="";refreshSignupFields();msg("");});
+  path.addEventListener("change",()=>{adult.checked=false;guardian.checked=false;name.value="";email.value="";password.value="";refreshSignupFields();msg("");});
   modeButtons.forEach(b=>b.addEventListener("click",()=>{if(!busy)setMode(b.dataset.authMode)}));
   $("#forgot-btn").addEventListener("click",()=>{if(!busy)setMode("forgot")});
   $("#resend-btn").addEventListener("click",()=>{if(!busy)setMode("resend")});
@@ -116,8 +112,8 @@
         if(!nickname||nickname.length>60||!Object.hasOwn(A.courseNames,course.value))throw Error("Enter a study nickname and select a course.");
         let metadata={display_name:nickname,course:course.value,privacy_notice_version:family()?"2026-12-25-v2":"2026-12-25-v1"};
         if(parent){
-          if(!guardian.checked||!(/^[a-fA-F0-9]{32}$/.test(code.value.trim())))throw Error("A verified parent approval code and consent are required.");
-          metadata={...metadata,privacy_notice_version:"2026-12-26-v3",registration_path:"learner",guardian_approval_ack:true,guardian_proof:await proofFor(code.value)};
+          if(!guardian.checked)throw Error("Guardian consent is required before account registration.");
+          metadata={...metadata,privacy_notice_version:"2026-12-26-v4",registration_path:"learner",guardian_approval_ack:true};
         }else{
           if(!adult.checked||(family()&&path.value!=="adult"))throw Error("Adult registration requires the 18+ acknowledgement.");
           metadata={...metadata,adult_attested:true,...(family()?{registration_path:"adult"}:{})};
