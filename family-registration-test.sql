@@ -9,9 +9,9 @@ insert into public.academy_guardian_approvals
 values ('learner-smoke-test@example.invalid',null,'live_verified_review',
 '2026-12-26-v4','test-consent-001',gen_random_uuid(),now()+interval '1 day');
 
--- Use the actual Auth hook role, exercising grants and RLS. If the managed SQL role
--- cannot SET ROLE, stop and report the permission error; do not change permissions.
-set local role supabase_auth_admin;
+-- Hosted Supabase SQL Editor cannot SET ROLE supabase_auth_admin.
+-- Exercise the hook logic as the project owner; check grants and RLS metadata separately.
+-- A real signup is still required to exercise the actual Auth middleware role.
 do $$
 declare
   ev jsonb;
@@ -36,13 +36,22 @@ begin
   if public.hook_academy_before_user_created(ev) <> '{}'::jsonb then raise exception 'Valid learner approval failed'; end if;
   if not(public.hook_academy_before_user_created(ev) ? 'error') then raise exception 'Consumed approval reused'; end if;
 end $$;
-reset role;
 do $$
 begin
+  if not has_schema_privilege('supabase_auth_admin','public','USAGE') or
+     not has_function_privilege('supabase_auth_admin','public.hook_academy_before_user_created(jsonb)','EXECUTE') or
+     not has_table_privilege('supabase_auth_admin','public.academy_auth_settings','SELECT') or
+     not has_table_privilege('supabase_auth_admin','public.academy_registration_test_emails','SELECT') or
+     not has_table_privilege('supabase_auth_admin','public.academy_guardian_approvals','SELECT') or
+     not has_table_privilege('supabase_auth_admin','public.academy_guardian_approvals','UPDATE')
+  then raise exception 'Required Auth hook grants missing'; end if;
+  if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace
+    where n.nspname='public' and c.relname='academy_guardian_approvals' and c.relrowsecurity)
+  then raise exception 'Guardian approval RLS is not enabled'; end if;
   if has_table_privilege('anon','public.academy_guardian_approvals','SELECT') or
      has_table_privilege('authenticated','public.academy_guardian_approvals','SELECT') or
      has_function_privilege('anon','public.academy_approve_learner_email(text,text,text,boolean)','EXECUTE')
   then raise exception 'Public approval access unexpectedly granted'; end if;
 end $$;
 rollback;
-select 'PASS: synthetic hook and permissions checks; fixtures rolled back' as result;
+select 'PASS: owner-role logic and grants checks; fixtures rolled back. Real signup test still required.' as result;
