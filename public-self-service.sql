@@ -136,7 +136,7 @@ grant usage on schema public to supabase_auth_admin;
 -- Test new hook logic without creating accounts or changing live mode.
 savepoint public_signup_test;
 update public.academy_auth_settings set registration_mode='public' where id=1;
-do $
+do $academy_test$
 declare ev jsonb; result jsonb;
 begin
   ev := jsonb_build_object('user',jsonb_build_object('id',gen_random_uuid(),
@@ -148,7 +148,7 @@ begin
   if not (public.hook_academy_before_user_created(jsonb_set(ev,'{user,user_metadata,privacy_ack}','false'::jsonb)) ? 'error') then raise exception 'Missing privacy acknowledgement accepted'; end if;
   if not (public.hook_academy_before_user_created(jsonb_set(ev,'{user,app_metadata,provider}','"google"'::jsonb)) ? 'error') then raise exception 'New Google signup accepted'; end if;
   if not (public.hook_academy_before_user_created(jsonb_set(ev,'{user,user_metadata,course}','"invalid"'::jsonb)) ? 'error') then raise exception 'Invalid course accepted'; end if;
-end $;
+end $academy_test$;
 rollback to savepoint public_signup_test;
 commit;
 select 'PASS: public signup logic test; existing registration mode unchanged' as result;
