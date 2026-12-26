@@ -20,7 +20,7 @@
         const status=make("span","","pdf-download-status");status.setAttribute("role","status");
         b.onclick=()=>PDF.download(api,item.pdf_path,item.pdf_name,b,status);
         card.append(make("div",item.pdf_name+" • "+PDF.formatSize(item.pdf_bytes),"pdf-file-meta"),b,status);
-      }else if(item.url){try{const u=new URL(item.url);if(u.protocol==="https:"&&!u.username&&!u.password){const a=make("a",item.kind==="video"?"Watch lecture ↗":"Open resource ↗","btn navy");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";card.append(a,make("small"," "+u.hostname))}}catch{}}
+      }else if(item.kind==="video"&&item.url&&window.AcademyVideo){window.AcademyVideo.add(card,item.url,item.title)}else if(item.url){try{const u=new URL(item.url);if(u.protocol==="https:"&&!u.username&&!u.password){const a=make("a",item.kind==="video"?"Watch lecture ↗":"Open resource ↗","btn navy");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";card.append(a,make("small"," "+u.hostname))}}catch{}}
       box.append(card);
     }
     box.hidden=false;parent.append(box);
