@@ -5,6 +5,7 @@
  if(!setup||!chapters)return;
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
  const button=(text,fn,cls="btn navy")=>{const b=el("button",text,cls);b.type="button";b.onclick=fn;return b};
+ const MAX_QUESTIONS=100;
  const missing=e=>["42P01","PGRST205"].includes(e?.code);
  const missingColumn=e=>["42703","PGRST204"].includes(e?.code);
  let available=[], generation=0, state=null, timer=null;
@@ -20,11 +21,12 @@
  fillTopics(params.get("topic")||"");
  function refreshMode(){
    start.textContent=mode.value==="test"?"Start timed test":"Start practice";
-   $("#ct-mode-help").textContent=mode.value==="test"?"2 minutes per question. Answers are revealed only after submission. +1 for correct, no negative marks.":"See the solution after each answer. +1 for correct, no negative marks.";
+   const n=Number(count.value),duration=n>0&&!count.disabled?n*2+" minutes for this test. ":"";
+   $("#ct-mode-help").textContent=mode.value==="test"?duration+"2 minutes per question. Answers are revealed only after submission. +1 for correct, no negative marks.":"See the solution after each answer. +1 for correct, no negative marks.";
  }
  async function load(){
    const token=++generation,c=course.value,t=topic.value;
-   start.disabled=true;count.disabled=true;count.replaceChildren();availability.textContent="Loading questions…";
+   start.disabled=true;count.disabled=true;count.replaceChildren();availability.textContent="Loading questions…";refreshMode();
    let rows=[], fallback=false;
    try{
      if(!api)fallback=true;
@@ -43,18 +45,20 @@
      const n=available.length;
      availability.textContent=(n===1000?"At least 1,000":n)+" question"+(n===1?"":"s")+" available"+(fallback?" · built-in starter bank (database not connected)":"")+".";
      if(!n){availability.textContent+=" Choose another chapter or check back later.";return;}
-     const amounts=[3,5,10,15,20].filter(x=>x<=n); if(!amounts.includes(Math.min(n,20)))amounts.push(Math.min(n,20));
+     const max=Math.min(n,MAX_QUESTIONS);
+     const amounts=[3,5,10,15,20,30,50,100].filter(x=>x<=max); if(!amounts.includes(max))amounts.push(max);
      amounts.sort((a,b)=>a-b);amounts.forEach(n=>count.add(new Option(String(n),String(n))));
      count.value=String(Math.min(n,5));if(!count.value)count.selectedIndex=0;
-     count.disabled=false;start.disabled=false;
+     count.disabled=false;start.disabled=false;refreshMode();
    }catch(e){if(token===generation){availability.textContent="Question bank could not load. Change chapter or refresh to retry.";available=[];}}
  }
  const shuffle=x=>{const a=x.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
- course.onchange=()=>{fillTopics();load()};topic.onchange=load;mode.onchange=refreshMode;
+ course.onchange=()=>{fillTopics();load()};topic.onchange=load;mode.onchange=refreshMode;count.onchange=refreshMode;
  refreshMode();load();
  setup.onsubmit=async e=>{
    e.preventDefault();if(start.disabled||!available.length)return;
-   start.disabled=true;const token=generation,c=course.value,t=topic.value,m=mode.value,n=Number(count.value);
+   const n=Number(count.value);if(!Number.isInteger(n)||n<1||n>MAX_QUESTIONS||n>available.length)return;
+   start.disabled=true;const token=generation,c=course.value,t=topic.value,m=mode.value;
    let owner=null;
    try{owner=(await A?.verifiedUser())?.id||null}catch{}
    if(token!==generation)return;
