@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathematics Assistant | IITian Ajay Maths Academy</title><meta name="description" content="Free step-by-step mathematics solver for equations, calculus, determinants, permutations and combinations."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="academy-v2.css?v=mobile2"><link rel="stylesheet" href="academy-tools.css?v=1">
+<style>
+.assistant-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start;padding:24px 0 52px}
+.assistant-layout .tools-card{margin:0 0 16px}
+.math-form{display:grid;gap:15px}.math-form label{font-weight:700;display:grid;gap:6px}
+.math-form input,.math-form select{font-size:16px!important;min-height:48px}.math-form input{font-family:ui-monospace,Consolas,monospace!important}
+.math-examples,.math-actions,.math-links{display:flex;flex-wrap:wrap;gap:8px}.math-examples button{background:#fff;border:1px solid #d4dce6;border-radius:8px;min-height:44px;padding:8px 12px;overflow-wrap:anywhere;color:var(--navy);font:inherit;text-align:left;max-width:100%}.math-examples button:hover{background:#f8f1df}.math-actions .btn{min-height:44px}.math-help{font-size:14px;line-height:1.6;margin:0}.math-support{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.math-support p{margin:9px 0}.math-support h3{margin-bottom:8px}.math-answer{border-left:4px solid var(--gold);background:#faf4e4;padding:16px;border-radius:8px;overflow-wrap:anywhere;color:var(--navy);font:600 clamp(1.15rem,3.4vw,1.65rem)/1.55 Georgia,serif;margin:14px 0;white-space:pre-wrap}.math-steps{padding:0 0 0 26px;margin:12px 0 18px}.math-steps li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap}.math-error{padding:12px;background:#fdf0ee;color:#8f332c;border-radius:8px;overflow-wrap:anywhere}.math-context{margin-top:14px}.math-links a{min-height:44px}.assistant-layout .tools-card h2{font-size:clamp(1.5rem,4vw,2.15rem)}.assistant-hero h1{font-size:clamp(2.15rem,5.4vw,3.8rem)}.assistant-hero{padding:32px 0}.assistant-hero p:not(.eyebrow){margin-bottom:0}.math-privacy{font-size:13px;margin-top:14px}.math-output h3{margin-top:17px}.math-copy-status{font-size:14px;margin-top:10px}
+@media(max-width:760px){.assistant-layout{grid-template-columns:1fr;gap:0;padding-top:16px}.math-actions .btn{flex:1 1 120px}.math-examples button{flex:1 1 125px}.assistant-layout .tools-card{padding:14px}.math-links .btn{flex:1 1 130px}.assistant-hero{padding:24px 0}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo.webp" alt="" width="48" height="48"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html#assistant">Learning hub →</a></div></header>
+<main id="main">
+<section class="inner-hero assistant-hero"><div class="container"><h1>Advanced Mathematics Assistant</h1><p>Solve a supported problem and understand the steps. Free, no account required.</p></div></section>
+<div class="container assistant-layout">
+<div>
+<section class="tools-card"><h2>Enter your problem</h2>
+<form id="math-form" class="math-form" autocomplete="off">
+<label for="math-mode">What would you like to do?
+<select id="math-mode"><option value="equation">Solve an equation (linear / quadratic)</option><option value="differentiate">Differentiate</option><option value="integrate">Integrate (indefinite)</option><option value="calculate">Scientific calculator</option><option value="determinant">Find a determinant (2×2 / 3×3)</option><option value="combination">Combinations (nCr)</option><option value="permutation">Permutations (nPr)</option></select></label>
+<label for="math-input"><span id="math-input-label">Equation</span><input id="math-input" type="text" maxlength="180" autocapitalize="off" spellcheck="false" required placeholder="x^2 - 5x + 6 = 0" aria-describedby="math-help"></label>
+<p id="math-help" class="math-help"></p>
+<div><h3>Try an example</h3><div class="math-examples" id="math-examples"></div></div>
+<div class="math-actions"><button class="btn navy" type="submit">Show solution</button><button class="btn outline" type="button" id="math-clear">Clear</button></div>
+</form><p class="math-privacy">Calculations run on this device. This page does not send or save your mathematical input. It is a symbolic and numerical solver, not a generative AI chatbot.</p>
+<noscript><p>Enable JavaScript to use the solver.</p></noscript>
+</section>
+<section class="tools-card math-output" id="math-output" aria-live="polite" aria-atomic="true"><h2>Solution</h2><p>Choose a problem type and enter an expression to see worked steps.</p></section>
+</div>
+<aside class="tools-card"><h2>Study resources</h2><div id="math-context" class="math-context"></div><div class="math-links"><a class="btn outline" href="learning-hub.html#formulas">Formula library</a><a class="btn outline" href="learning-hub.html#lectures">Video lectures</a><a class="btn outline" href="practice.html">Practice questions</a></div>
+<div class="math-support"><h3>Supported inputs</h3><p>Use <strong>x</strong> for the variable, <strong>^</strong> for powers and parentheses for grouping. Write functions as sin(x), cos(x), exp(x), ln(x).</p><p>Polynomials through degree 12; equations through degree 2. Calculus supports selected standard functions with linear arguments. Calculator angles are in radians.</p><p>For general proofs, arbitrary word problems, advanced integrals or other unsupported questions, use your notes and lecture resources. Numerical results may be rounded.</p></div></aside>
+</div></main><footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="privacy.html">Privacy notice</a><a href="index.html">Home</a></div></footer>
+<script src="math-engine.js?v=1" defer></script><script src="math-assistant.js?v=1" defer></script>
+</body></html>
