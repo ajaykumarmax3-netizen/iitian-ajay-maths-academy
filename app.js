@@ -30,7 +30,7 @@ if(lesson && window.ACADEMY_CHAPTERS){
     const box=(heading)=>{const section=make("section",null,"lesson-box");section.append(make("h2",heading));return section};
     const a=box("Core concept");a.append(make("p",desc),make("div",formula,"formula"));
     const b=box("Worked practice example");b.append(make("p",question));const details=make("details");details.append(make("summary","Reveal the solution"),make("p",answer));b.append(details);
-    const c=box("Continue learning");c.append(make("p","This is a starter resource. Full notes, videos and PYQs will be added as they are published."),link("Try the course quiz →","practice.html?level="+level,"text-link"));
+    const c=box("Continue learning");c.append(make("p","This is a starter resource. Full notes, videos and PYQs will be added as they are published."),link("Practise this chapter →","practice.html?level="+encodeURIComponent(level)+"&topic="+encodeURIComponent(title),"text-link"));
     lesson.replaceChildren(a,b,c);
     const aside=qs("#lesson-aside");aside.append(make("h3",courseNames[level]),make("p","Explore other chapters"));
     items.forEach(x=>{const l=link(x[0],chapterURL(level,x[0]));if(x===item)l.setAttribute("aria-current","page");aside.append(l)});
@@ -82,3 +82,4 @@ if(quiz){
   const reset=()=>{idx=0;selected=null;answers=[];render()};
   sel.addEventListener("change",reset);reset()
 }
+
