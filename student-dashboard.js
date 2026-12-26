@@ -36,14 +36,15 @@
     currentLessons.slice(0,6).forEach(x=>{const r=make("div",null,"activity-row");const t=make("a",x.topic);t.href="article.html?level="+encodeURIComponent(x.course)+"&topic="+encodeURIComponent(x.topic);r.append(t,make("span",fmtDate(x.completed_at)));lessonList.append(r)});
     const attemptList=$("#recent-quizzes");attemptList.replaceChildren();
     if(!currentAttempts.length)attemptList.append(make("p","No saved practice results yet.","empty-state"));
-    currentAttempts.slice(0,6).forEach(x=>{const row=make("div",null,"activity-row");row.append(make("span","Practice • "+fmtDate(x.created_at)),make("strong",x.score+" / "+x.total));attemptList.append(row)});
+    currentAttempts.slice(0,6).forEach(x=>{const row=make("div",null,"activity-row");row.append(make("span",(x.attempt_mode==="test"?"Test":"Practice")+" · "+(x.topic||"Mixed chapters")+" · "+fmtDate(x.created_at)),make("strong",x.score+" / "+x.total));attemptList.append(row)});
   };
   const load=async()=>{
     const result=await api.from("student_profiles").select("display_name, course").eq("user_id",user.id).maybeSingle();
     if(result.error)throw result.error;
     profile=result.data;
     if(!profile){const created=await api.from("student_profiles").upsert({user_id:user.id,display_name:A.nameOf(user),course:A.courseOf(user)},{onConflict:"user_id"}).select("display_name, course").single();if(created.error)throw created.error;profile=created.data;}
-    const [l,a]=await Promise.all([api.from("student_lessons").select("course,topic,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}),api.from("student_quiz_attempts").select("course,score,total,created_at").eq("user_id",user.id).order("created_at",{ascending:false})]);
+    const [l,initialAttempts]=await Promise.all([api.from("student_lessons").select("course,topic,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}),api.from("student_quiz_attempts").select("course,score,total,created_at,topic,attempt_mode,duration_seconds").eq("user_id",user.id).order("created_at",{ascending:false})]);
+    let a=initialAttempts;if(["42703","PGRST204"].includes(a.error?.code))a=await api.from("student_quiz_attempts").select("course,score,total,created_at").eq("user_id",user.id).order("created_at",{ascending:false});
     if(l.error)throw l.error;if(a.error)throw a.error;
     lessons=l.data||[];attempts=a.data||[];update();
     $("#dashboard-loading").hidden=true;$("#student-dashboard").hidden=false;msg("");
@@ -59,3 +60,4 @@
   api.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.replace("login.html")});
   (async()=>{try{user=await A.verifiedUser();if(!user){location.replace("login.html");return;}await load();}catch(e){$("#dashboard-loading").textContent="The student service is not ready or could not load. Please try later.";msg("Dashboard unavailable: "+String(e.message||"Unknown error"),"error")}})();
 })();
+
