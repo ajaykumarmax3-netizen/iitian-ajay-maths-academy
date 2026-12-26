@@ -1,0 +1,27 @@
+.planner-card{max-width:1100px}
+.planner-card [hidden]{display:none!important}
+.planner-card .ct-fields input[type=date]{font:inherit;border:1px solid #cbd2dd;border-radius:10px;background:#fff;color:#11243b;padding:12px;width:100%;min-width:0}
+.planner-note{border:1px solid #dce4ec;background:#f2f5fa;color:#30465d;padding:.9rem 1rem;border-radius:10px;margin:1rem 0}
+.planner-focus{border:1px solid #dee3e7;border-radius:12px;padding:.8rem 1rem;margin:1rem 0}
+.planner-focus summary{font-weight:700;cursor:pointer;color:#203853}
+.planner-focus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .85rem}
+.planner-focus-list label{display:flex;align-items:flex-start;gap:.6rem;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.planner-focus-list input,.planner-task input{width:1.2rem;height:1.2rem;flex:none;accent-color:#315477;margin-top:.15rem}
+.planner-output{border-top:1px solid #dfe3e8;margin-top:2rem;padding-top:1.5rem;scroll-margin-top:100px}
+.planner-title{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.planner-title h2{margin-bottom:.25rem}
+.planner-sync{font-size:.86rem;border:1px solid #dce2e8;background:#f6f7f9;padding:.6rem .75rem;border-radius:8px;color:#46586e;max-width:100%;overflow-wrap:anywhere}
+.planner-progress{height:10px;background:#e4e8ed;border-radius:8px;overflow:hidden}
+.planner-progress>div{height:100%;background:#b18a38;transition:width .25s}
+.planner-day-picker{margin:1.5rem 0 .85rem}
+.planner-day-picker>label{display:block;font-weight:750;color:#1a3048;margin-bottom:.5rem}
+.planner-day-picker select{font:inherit;border:1px solid #cbd2dd;border-radius:9px;background:white;color:#11243b;padding:.7rem;flex:1;min-width:160px;max-width:100%}
+.planner-tasks{display:grid;gap:.75rem;margin:1rem 0}
+.planner-task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:start;border:1px solid #dbe1e7;border-radius:12px;padding:1rem;background:#fff}
+.planner-task.completed{background:#f1f7f1;border-color:#b9d6be}
+.planner-task label{display:block;font-weight:700;font-size:1.02rem;color:#18324d;overflow-wrap:anywhere}
+.planner-task p{font-size:.9rem;color:#536579;margin:.25rem 0 .45rem}
+.planner-task .planner-task-time{background:#f5f1e7;color:#76571d;font-size:.86rem;font-weight:750;white-space:nowrap;border-radius:6px;padding:.35rem .55rem}
+.planner-task a{font-size:.9rem;color:#315171;text-decoration:underline;text-underline-offset:3px;margin-right:1rem;font-weight:700}
+.planner-task a:focus-visible,.planner-task input:focus-visible{outline:3px solid #b38c3c;outline-offset:2px}
+@media(max-width:620px){.planner-focus-list{grid-template-columns:1fr}.planner-task{grid-template-columns:auto minmax(0,1fr)}.planner-task-time{grid-column:2;justify-self:start}.planner-day-picker .mock-actions{gap:.35rem}.planner-day-picker select{min-width:0;width:100%;flex-basis:60%}.planner-title{flex-direction:column}}
