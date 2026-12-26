@@ -23,7 +23,9 @@
     if(!captchaNeeded())return;
     if(captchaWidget!==null||captchaLoading)return;
     const render=()=>{captchaLoading=false;if(!captchaNeeded()||captchaWidget!==null)return;
-      try{captchaWidget=window.turnstile.render("#captcha-widget",{sitekey:captchaKey,appearance:"interaction-only",
+      try{const widgetWidth=$("#captcha-widget").clientWidth;
+      const widgetSize=window.matchMedia("(max-width: 1024px)").matches || (widgetWidth>0&&widgetWidth<300) ? "compact" : "flexible";
+      captchaWidget=window.turnstile.render("#captcha-widget",{sitekey:captchaKey,appearance:"interaction-only",size:widgetSize,
         callback:t=>{captchaToken=t;$("#captcha-hint").textContent="";},
         "expired-callback":()=>{captchaToken="";$("#captcha-hint").textContent="Security check expired. Try again.";},
         "error-callback":()=>{captchaToken="";$("#captcha-hint").textContent="Security check unavailable. Refresh and try again.";}});
