@@ -4,6 +4,12 @@
   const $=s=>document.querySelector(s);
   const status=$("#auth-status"),form=$("#auth-form"),title=$("#auth-title"),description=$("#auth-description");
   const email=$("#auth-email"),password=$("#auth-password"),name=$("#auth-name"),course=$("#auth-course"),privacy=$("#privacy-ack");
+  const confirmPassword=$("#auth-confirm-password"),showPassword=$("#show-password");
+  const setPasswordVisible=visible=>{
+    password.type=visible?"text":"password";
+    if(confirmPassword)confirmPassword.type=visible?"text":"password";
+    if(showPassword){showPassword.textContent=visible?"Hide password":"Show password";showPassword.setAttribute("aria-pressed",String(visible));}
+  };
   const modeButtons=Array.from(document.querySelectorAll("[data-auth-mode]"));
   const query=new URLSearchParams(location.search),fragment=new URLSearchParams(location.hash.slice(1));
   const recovery=query.get("mode")==="reset",requestedSignup=query.get("mode")==="signup";
@@ -37,6 +43,11 @@
     email.required=!$("#email-field").hidden;
     $("#password-field").hidden=["forgot","resend"].includes(mode);
     password.required=!$("#password-field").hidden;
+    const newPassword=signup||mode==="reset";
+    if(confirmPassword){$("#confirm-password-field").hidden=!newPassword;confirmPassword.required=newPassword;confirmPassword.disabled=!newPassword;}
+    if($("#password-tools"))$("#password-tools").hidden=$("#password-field").hidden;
+    if($("#password-label"))$("#password-label").textContent=newPassword?"New academy password":"Academy password";
+    if($("#password-hint"))$("#password-hint").textContent=newPassword?"Choose at least 12 characters. Type the same password in both boxes.":"Use your academy password, not your email account password.";
     $("#auth-terms").hidden=!signup;
   };
   const msg=(text,type="info")=>{status.textContent=text;status.dataset.kind=type;status.hidden=!text;};
@@ -48,7 +59,7 @@
     $("#google-section").hidden=mode!=="login";
     $("#google-signin").disabled=busy||!googleReady;
     $("#google-hint").textContent=googleReady?"Use Google with the same verified email as your existing academy account. New learners should register by email first.":"Google sign-in will be available after the academy completes provider configuration.";
-    $("#auth-submit").disabled=busy;$("#resend-btn").disabled=busy;showCaptcha();
+    $("#auth-submit").disabled=busy||!availabilityLoaded;$("#resend-btn").disabled=busy;showCaptcha();
   };
   const setMode=m=>{
     if(m==="signup"&&!canSignup()){mode="login";m="login";}
@@ -67,12 +78,13 @@
     modeButtons.forEach(b=>{b.classList.toggle("active",b.dataset.authMode===m);b.setAttribute("aria-pressed",String(b.dataset.authMode===m));b.hidden=reset});
     $("#forgot-btn").hidden=m!=="login";$("#resend-btn").hidden=m!=="login";$("#back-btn").hidden=m!=="forgot"&&m!=="reset"&&m!=="resend";$("#auth-terms").hidden=!signup;
     if(!signup){name.value="";course.value="class11";}
-    password.value="";refreshSignupFields();resetCaptcha();msg("");updateAvailability();
+    password.value="";if(confirmPassword)confirmPassword.value="";setPasswordVisible(false);refreshSignupFields();resetCaptcha();msg("");updateAvailability();
   };
   const fail=e=>{
     const message=String(e?.message||"Something went wrong.");
-    if(/invalid login credentials/i.test(message))return "Email or password is incorrect. Check your details and try again.";
-    if(/email not confirmed/i.test(message))return "Please verify your email address before signing in. If the email is missing, select Resend verification email.";
+    if(e?.code==="invalid_credentials"||/invalid login credentials/i.test(message))return "Check your exact registered email and academy password. Use Show password to check what you typed. If you forgot it, select Forgot password.";
+    if(e?.code==="user_already_exists"||/user already registered/i.test(message))return "If you already registered, use Sign in or Forgot password. Creating an account again does not change the existing password.";
+    if(e?.code==="email_not_confirmed"||/email not confirmed/i.test(message))return "Please verify your email address before signing in. If the email is missing, select Resend verification email.";
     if(/email rate limit|over_email/i.test(message))return "Too many verification or reset emails have been requested. Please wait and try again later.";
     if(/email address not authorized|email_address_not_authorized|error sending/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
     if(/register and verify|signup.*not allowed|provider.*not enabled|unsupported provider/i.test(message))return "Please create and verify your academy email account first, or contact the academy about registration.";
@@ -82,6 +94,7 @@
     return message;
   };
   if(!api){msg("Authentication service could not load. Refresh the page and try again.","error");form.hidden=true;$("#registration-availability").hidden=true;$("#google-section").hidden=true;return;}
+  showPassword?.addEventListener("click",()=>{setPasswordVisible(password.type!=="text")});
   modeButtons.forEach(b=>b.addEventListener("click",()=>{if(!busy)setMode(b.dataset.authMode)}));
   $("#forgot-btn").addEventListener("click",()=>{if(!busy)setMode("forgot")});
   $("#resend-btn").addEventListener("click",()=>{if(!busy)setMode("resend")});
@@ -96,7 +109,11 @@
     }catch(e){busy=false;updateAvailability();msg(fail(e),"error")}
   });
   form.addEventListener("submit",async e=>{
-    e.preventDefault();if(busy||!form.reportValidity())return;
+    e.preventDefault();if(busy||!availabilityLoaded||!form.reportValidity())return;
+    if(mode==="signup"||mode==="reset"){
+      if(password.value.length<12){msg("Choose a password of at least 12 characters.","error");return;}
+      if(confirmPassword&&password.value!==confirmPassword.value){msg("The two passwords do not match. Type the same password in both boxes.","error");return;}
+    }
     busy=true;updateAvailability();msg("Please wait…");
     try{
       if(captchaNeeded()&&!captchaToken)throw Error("Complete the security check.");
@@ -108,11 +125,13 @@
         if(!nickname||nickname.length>60||!Object.hasOwn(A.courseNames,course.value))throw Error("Enter a non-identifying study nickname and select a course.");
         if(!privacy.checked)throw Error("Please read and acknowledge the privacy notice.");
         const metadata={display_name:nickname,course:course.value,privacy_notice_version:registrationMode==="public"?"2026-12-26-v6":"2026-12-26-v5",registration_path:registrationMode==="public"?"public_email":"email",privacy_ack:true};
-        const {data,error}=await api.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",...captchaOptions,data:metadata}});
+        const accountEmail=email.value.trim();
+        const {data,error}=await api.auth.signUp({email:accountEmail,password:password.value,options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",...captchaOptions,data:metadata}});
         if(error)throw error;
         // Account creation must not skip verified email. Sign out if the provider is misconfigured.
         if(data.session){await api.auth.signOut();setMode("login");msg("Registration needs verified email. Please contact the academy before continuing.","error");return;}
-        setMode("login");msg("If your registration is eligible, check your inbox and spam folder for a verification link. If it does not arrive, select Resend verification email.","success");
+        email.value=accountEmail;
+        setMode("login");msg("Check "+accountEmail+" (inbox and spam) for your account verification link. After verifying, sign in with the exact academy password you just chose. If you already have an account, use your existing password or Forgot password: signing up again does not reset it.","success");
       }else if(mode==="resend"){
         const {error}=await api.auth.resend({type:"signup",email:email.value.trim(),options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",...captchaOptions}});
         if(error)throw error;
@@ -129,7 +148,7 @@
         const {error}=await api.auth.signInWithPassword({email:email.value.trim(),password:password.value,options:captchaOptions});if(error)throw error;
         password.value="";location.replace("dashboard.html");return;
       }
-    }catch(e){password.value="";msg(fail(e),"error");}
+    }catch(e){password.value="";if(confirmPassword)confirmPassword.value="";setPasswordVisible(false);msg(fail(e),"error");}
     finally{busy=false;resetCaptcha();updateAvailability();}
   });
   setMode(recovery?"reset":"login");
