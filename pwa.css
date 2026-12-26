@@ -1,0 +1,17 @@
+.pwa-wrap{max-width:950px;margin:0 auto;padding:32px 20px 56px}
+.pwa-hero{padding:38px 0}.pwa-hero h1{font-size:clamp(2rem,5vw,3.4rem)}
+.pwa-panel{background:#fff;border:1px solid #d9dfe5;border-radius:16px;padding:clamp(18px,4vw,32px);margin:0 0 20px}
+.pwa-panel h2{font-size:clamp(1.5rem,3.2vw,2rem);margin:0 0 10px}
+.pwa-panel h3{font-size:1.1rem;margin:16px 0 6px}
+.pwa-panel p{margin:0 0 12px;max-width:70ch}.pwa-panel ul,.pwa-panel ol{padding-left:1.4em;line-height:1.7}
+.pwa-heading{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.pwa-heading img{border-radius:20px}
+.pwa-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}
+.pwa-actions .btn{min-height:44px}.pwa-notice{padding:14px 16px;background:#f8f0dc;border:1px solid #d6bb70;border-radius:10px;color:#453710}
+.pwa-notice a{color:#10223b;font-weight:700;text-decoration:underline}
+.pwa-filter{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:16px}
+.pwa-filter label{display:grid;gap:7px;font-weight:700}
+.pwa-filter input,.pwa-filter select{width:100%;min-height:48px;border:1px solid #9aa9b8;border-radius:8px;background:white;color:#10223b;padding:9px 12px;font:inherit;font-size:16px}
+.pwa-formula{border-top:1px solid #d9dfe5;padding:16px 0}.pwa-formula h3{margin:0 0 6px}
+.pwa-expression{font:600 1.15rem/1.7 Georgia,serif;color:#10223b;overflow-wrap:anywhere;white-space:pre-wrap;background:#f7f3e9;padding:10px;border-radius:8px}
+.pwa-meta{font-size:.9rem;color:#47566a}.pwa-panel [hidden],.pwa-notice[hidden]{display:none!important}
+@media(max-width:600px){.pwa-filter{grid-template-columns:1fr}.pwa-wrap{padding:20px 16px 40px}.pwa-actions .btn{flex:1 1 150px;text-align:center}.pwa-heading{gap:12px}}
