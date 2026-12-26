@@ -6,3 +6,113 @@
 
 /* Completion release: narrow-screen resilience for existing pages. */
 @media(max-width:540px){.nav>.text-link{max-width:45%;text-align:right;overflow-wrap:anywhere}.nav .brand{min-width:0}.nav .brand>span{overflow-wrap:anywhere}.course-card,.chapter-card,.dash-card,.admin-grid>*{min-width:0;overflow-wrap:anywhere}.course-card .btn,.dash-card .btn{white-space:normal;max-width:100%}.nav nav.open{max-height:calc(100dvh - 66px);overflow-y:auto}.student-form input,.student-form select,.student-form textarea{max-width:100%;min-width:0}.student-hero h1{overflow-wrap:anywhere}.student-hero .container{flex-wrap:wrap}.tools-nav a{min-height:44px}}
+
+/* Mobile refinement — 26 Dec 2026. Layout only: authentication and data access unchanged.
+   Scope overrides to narrow viewports. Keep wide tables scrollable inside their cards. */
+@media (max-width: 960px) {
+  html { scroll-padding-top: 84px; }
+  body .site-header .nav { min-height: 66px; gap: 10px; justify-content: space-between; }
+  body .site-header .nav .brand { flex: 0 1 auto; min-width: 0; }
+  body .site-header .nav .brand img { flex-shrink: 0; width: 40px; height: 40px; }
+  body .site-header .nav .brand > span { min-width: 0; overflow-wrap: anywhere; }
+  body .site-header .nav > .text-link { min-width: 0; max-width: 44%; text-align: right; overflow-wrap: anywhere; padding: 8px 0; }
+  body .site-header .nav .menu-toggle { display: grid; place-items: center; flex: 0 0 44px; width: 44px; min-height: 44px; padding: 0; line-height: 1; }
+  body .site-header .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 10px 16px 18px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 3px; max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; overscroll-behavior: contain; }
+  body .site-header .nav nav.open { display: flex; }
+  body .site-header .nav nav a { display: flex; align-items: center; padding: 12px 14px; min-height: 44px; font-size: 15px; border-radius: 8px; white-space: normal; }
+  body .site-header .nav nav a[aria-current=page] { background: #f9f1df; }
+  body .site-header .nav nav a[aria-current=page]:after { display: none; }
+  body .site-header .nav-yt { display: none; }
+  main .dashboard-grid, main .dashboard-main, main .dash-side, main .dash-two,
+  main .admin-grid, main .performance, main #perf-content, main #rv-content,
+  main .lesson-layout, main .quiz-layout, main .mock-layout,
+  main .tools-results, main .tools-card, main form { min-width: 0; }
+  main .perf-table-wrap, main .an-table-wrap, main .mock-table-scroll { min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  main .mock-results-table { min-width: 460px; }
+  main .btn, main .ct-secondary, main .mock-num, main .ct-number,
+  main .perf-pager button, main .rv-pager button, main .auth-switch button { min-height: 44px; }
+  main .btn, main .ct-secondary { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  main .ct-option, main .mock-option, main .quiz-option { min-height: 48px; min-width: 0; }
+  main .ct-palette { padding: 4px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+  main .ct-number { min-width: 44px; }
+  main .mock-palette { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); padding: 3px; max-height: 280px; overflow-y: auto; overscroll-behavior: contain; }
+  main .mock-num { min-width: 44px; }
+  body #captcha-widget { max-width: 100%; min-width: 0; overflow: visible; }
+  main .student-form label, main .ct-fields label, main .ct-form label, main .tools-form > label { min-width: 0; overflow-wrap: anywhere; }
+  main .student-form input:not([type=checkbox]):not([type=radio]), main .student-form select, main .student-form textarea,
+  main .ct-fields select, main .ct-fields input:not([type=checkbox]), main .ct-form input:not([type=checkbox]), main .ct-form select, main .ct-form textarea,
+  main .tools-card input:not([type=checkbox]), main .tools-card select, main .tools-card textarea,
+  main .search-label input, main .filterbar select, main .planner-day-picker select, main .admin-search input, main .admin-search select {
+    font-size: 16px; min-width: 0; max-width: 100%;
+  }
+  main input[type=date] { min-inline-size: 0; max-inline-size: 100%; }
+  main .student-form input:not([type=checkbox]):not([type=radio]), main .student-form select, main .ct-fields select, main .tools-card select { min-height: 44px; }
+  main .password-tools { flex-wrap: wrap; }
+  main .password-tools .auth-utility { min-height: 44px; }
+  main .auth-utility { min-height: 40px; max-width: 100%; overflow-wrap: anywhere; }
+  main .activity-row, main .dpp-history-row { flex-wrap: wrap; }
+  main .activity-row > *, main .perf-item > *, main .dpp-history-row > * { min-width: 0; overflow-wrap: anywhere; }
+  main .planner-task > *, main .mock-panel > *, main .student-kpi, main .an-metric, main .tools-item { min-width: 0; }
+  main .material-entry, main .tools-item, main .student-kpi, main .dash-card, main .ct-admin-row, main .rv-card, main .planner-task { overflow-wrap: anywhere; }
+  main .formula, main .tools-formula { max-width: 100%; overflow-wrap: anywhere; }
+  main .academy-video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; height: auto; }
+  main pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  body .container { width: calc(100% - 32px); }
+  body .hero-grid, body .inner-flex, body .about-preview, main .dashboard-grid, main .lesson-layout,
+  main .quiz-layout, main .admin-grid, main .mock-layout { grid-template-columns: minmax(0, 1fr); }
+  body .hero h1 { font-size: clamp(2.5rem, 9.3vw, 3.7rem); overflow-wrap: anywhere; }
+  body .inner-hero h1, body .student-hero h1 { font-size: clamp(1.95rem, 7vw, 3rem); overflow-wrap: anywhere; line-height: 1.12; }
+  body .section h2 { font-size: clamp(1.7rem, 5.8vw, 2.4rem); overflow-wrap: anywhere; }
+  main .auth-page { padding: 22px 0 40px; }
+  main .auth-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  /* On phones the main site header already carries the academy branding. Put the actual sign-in form first. */
+  main .auth-cover { display: none; }
+  main .auth-card { padding: clamp(16px, 5vw, 24px); min-width: 0; }
+  main .auth-card h1 { font-size: clamp(1.8rem, 6vw, 2.3rem); overflow-wrap: anywhere; }
+  main .auth-switch { gap: 12px; }
+  main .auth-switch button { min-width: 0; flex: 1; white-space: normal; }
+  main .student-hero .container { align-items: flex-start; flex-wrap: wrap; }
+  main .ct-card { padding: clamp(14px, 4vw, 24px); border-radius: 14px; }
+  main .ct-fields, main .perf-filters .student-form, main .rv-filters, main .tools-controls { grid-template-columns: minmax(0, 1fr); }
+  main .ct-fields, main .ct-form, main .student-form, main .tools-form { gap: 14px; }
+  main .ct-fields label, main .tools-controls label { min-width: 0; width: 100%; }
+  main .ct-actions, main .mock-actions, main .mock-btn-row, main .admin-actions, main .rv-actions, main .an-actions { gap: 9px; }
+  main .ct-actions > .btn, main .ct-actions > .ct-secondary, main .mock-actions > .btn,
+  main .mock-btn-row > .btn, main .rv-actions > .btn, main .admin-actions > .btn { flex: 1 1 130px; width: auto; min-width: 0; }
+  main .mock-test-heading { gap: 8px; }
+  main .mock-question, main .ct-question { font-size: 1.15rem; line-height: 1.6; }
+  main .mock-option, main .ct-option { padding: 12px; }
+  main .mock-option { gap: 8px; }
+  main .mock-letter { flex-basis: 1.3rem; }
+  main .mock-panel { padding: 12px; }
+  main .perf-trend-row { grid-template-columns: minmax(70px, 104px) minmax(0, 1fr) 40px; gap: 8px; }
+  main .an-trend-row { grid-template-columns: 52px minmax(0, 1fr) 38px; gap: 8px; }
+  main .perf-table, main .an-table, main .mock-results-table { font-size: 13px; }
+  main .formula, main .tools-formula { font-size: 1.05rem; padding: 12px; }
+  main .filterbar { align-items: stretch; gap: 10px; }
+  main .filterbar label { min-width: 0; }
+  main .filterbar select { min-width: 0; flex: 1; }
+}
+@media (max-width: 390px) {
+  body .container { width: calc(100% - 24px); }
+  body .site-header .nav .brand { font-size: 16px; gap: 8px; }
+  body .site-header .nav .brand > span > span { font-size: 11px; }
+  body .hero .actions .btn { flex: 1 1 120px; white-space: normal; }
+  body .course-card, body .chapter-card, main .dash-card, main .tools-card { padding: 14px; }
+  main .ct-card { padding: 12px; }
+  main .mock-panel { padding: 10px; }
+  main .auth-card { padding: 16px; }
+  main .mock-stats, main .rv-metrics, main .perf-kpis, main .an-metrics, main .an-content { gap: 8px; }
+  main .student-kpi, main .an-metric, main .mock-stat { padding: 12px; }
+  main .planner-day-picker select { flex-basis: 100%; }
+  main .planner-task { padding: 12px; }
+  main .pdf-upload-field { padding: 10px; }
+  main .perf-pager, main .rv-pager { flex-wrap: wrap; }
+  main .tools-nav .btn { flex: 1 1 130px; }
+}
+/* Avoid hover-only movement on touch screens while retaining focus outlines. */
+@media (hover: none) and (pointer: coarse) {
+  body .btn:hover, body .course-card:hover, body .chapter-card:hover { transform: none; }
+}
