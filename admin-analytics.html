@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Academy analytics | IITian Ajay Maths Academy</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="academy-v2.css">
+<link rel="stylesheet" href="student-portal.css"><link rel="stylesheet" href="admin-analytics.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo.webp" alt="" width="48" height="48"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="admin.html">Admin dashboard →</a></div></header>
+<main id="main">
+<section class="student-hero"><div class="container"><div><p class="eyebrow">Academy management</p><h1>Academy analytics</h1><p>Registration, learning activity and teaching content</p></div><a class="btn outline-light" href="admin.html">Back to dashboard</a></div></section>
+<section class="an-shell container">
+<div id="an-status" class="dash-card" role="status" aria-live="polite">Checking administrator access…</div>
+<div id="an-gate" class="an-actions" hidden><a href="login.html" class="btn navy">Sign in</a><a href="admin.html" class="btn gold">Back to admin dashboard</a></div>
+<div id="an-panel" hidden>
+<div class="an-top"><div><h2>Academy overview</h2><p id="an-asof" class="an-muted"></p></div><button type="button" id="an-refresh" class="btn navy">Refresh data</button></div>
+<div id="an-metrics" class="an-metrics" aria-label="Academy overview statistics"></div>
+<div class="an-grid">
+<section class="dash-card an-section"><h2>Registration trend</h2><p class="an-muted">New accounts · last 14 calendar days (IST)</p><div id="an-signups" class="an-trend"></div></section>
+<section class="dash-card an-section"><h2>Learning activity</h2><p class="an-muted">Saved learning events · last 14 calendar days (IST)</p><div class="an-legend" aria-label="Legend"><span><i class="an-dot an-chapters"></i>Chapter completions</span><span><i class="an-dot an-practice"></i>Practice</span><span><i class="an-dot an-tests"></i>Tests</span></div><div id="an-activity" class="an-trend"></div></section>
+</div>
+<section class="dash-card an-section"><h2>Course breakdown</h2><p class="an-muted">Accounts by current profile course; saved activity by the course studied.</p><div class="an-table-wrap"><table class="an-table"><thead><tr><th scope="col">Course</th><th scope="col">Accounts</th><th scope="col">Chapters completed</th><th scope="col">Practice</th><th scope="col">Tests</th></tr></thead><tbody id="an-courses"></tbody></table></div></section>
+<section class="dash-card an-section"><h2>Published content</h2><div id="an-content" class="an-content"></div><div class="an-actions"><a class="btn navy" href="question-admin.html">Manage question bank</a><a class="btn gold" href="admin.html">Manage study materials</a></div></section>
+<p class="an-muted an-footnote">Counts exclude designated administrator accounts. Activity means a saved chapter completion or assessment attempt, not a page view or login. Guest activity is not collected. These figures reflect current saved records; removed accounts, progress or content are not retained here. Scores are self-study results rather than proctored exam scores; the average is shown only after five distinct learners submit attempts.</p>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="index.html">Academy website</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="student-client.js" defer></script><script src="admin-analytics.js" defer></script>
+</body>
+</html>
