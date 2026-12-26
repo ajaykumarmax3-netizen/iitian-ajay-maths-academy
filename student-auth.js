@@ -29,7 +29,7 @@
   };
   const refreshSignupFields=()=>{
     const signup=mode==="signup";
-    $("#privacy-field").hidden=!signup;privacy.required=signup;
+    $("#privacy-field").hidden=!signup;privacy.required=signup;$("#public-consent-note").hidden=!(signup&&registrationMode==="public");
     $("#name-field").hidden=!signup;name.required=signup;
     $("#course-field").hidden=!signup;course.required=signup;
     $("#email-label").textContent="Email address";
@@ -40,10 +40,10 @@
     $("#auth-terms").hidden=!signup;
   };
   const msg=(text,type="info")=>{status.textContent=text;status.dataset.kind=type;status.hidden=!text;};
-  const canSignup=()=>["test","adult","family_test","family"].includes(registrationMode)&&(registrationMode!=="family"||!!captchaKey);
+  const canSignup=()=>["test","adult","family_test","family","public"].includes(registrationMode)&&(!["family","public"].includes(registrationMode)||!!captchaKey)&&(registrationMode!=="public"||Date.now()<Date.parse("2027-05-01T00:00:00+05:30"));
   const updateAvailability=()=>{
     $("#registration-availability").hidden=mode!=="login"&&mode!=="signup";
-    $("#registration-availability").textContent=!availabilityLoaded?"Checking registration availability…":registrationMode==="test"?"Registration pilot: use your approved email. Public study materials are available without an account.":registrationMode==="adult"?"Use your approved email to register. Public resources are available to everyone.":registrationMode==="family_test"?"Registration pilot: use your approved email. No age selection or approval code is needed.":registrationMode==="family"?"Use your approved email to create an account. Public lessons and practice are available without an account.":"New student registration is not open yet. Existing academy accounts can sign in.";
+    $("#registration-availability").textContent=!availabilityLoaded?"Checking registration availability…":registrationMode==="test"?"Registration pilot: use your approved email. Public study materials are available without an account.":registrationMode==="adult"?"Use your approved email to register. Public resources are available to everyone.":registrationMode==="family_test"?"Registration pilot: use your approved email. No age selection or approval code is needed.":registrationMode==="public"?(canSignup()?"Create a free academy account using your email. All study resources are also available without an account.":"New registrations are paused for review. Existing accounts can sign in.") :registrationMode==="family"?"Use your approved email to create an account. Public lessons and practice are available without an account.":"New student registration is not open yet. Existing academy accounts can sign in.";
     $("#signup-tab").disabled=busy||!canSignup();
     $("#google-section").hidden=mode!=="login";
     $("#google-signin").disabled=busy||!googleReady;
@@ -62,6 +62,7 @@
     $("#password-field").hidden=forgot||resend;password.required=!forgot&&!resend;
     password.autocomplete=m==="login"?"current-password":"new-password";
     password.minLength=m==="login"?1:12;
+    password.placeholder=signup?"Create a new academy password (12+ characters)":reset?"Create a new academy password":"Enter your academy password";
     $("#auth-submit").textContent=signup?"Create account":resend?"Send verification email":forgot?"Send reset link":reset?"Update password":"Sign in";
     modeButtons.forEach(b=>{b.classList.toggle("active",b.dataset.authMode===m);b.setAttribute("aria-pressed",String(b.dataset.authMode===m));b.hidden=reset});
     $("#forgot-btn").hidden=m!=="login";$("#resend-btn").hidden=m!=="login";$("#back-btn").hidden=m!=="forgot"&&m!=="reset"&&m!=="resend";$("#auth-terms").hidden=!signup;
@@ -72,10 +73,11 @@
     const message=String(e?.message||"Something went wrong.");
     if(/invalid login credentials/i.test(message))return "Email or password is incorrect. Check your details and try again.";
     if(/email not confirmed/i.test(message))return "Please verify your email address before signing in. If the email is missing, select Resend verification email.";
-    if(/email address not authorized|email_address_not_authorized|email rate limit|error sending|over_email/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
+    if(/email rate limit|over_email/i.test(message))return "Too many verification or reset emails have been requested. Please wait and try again later.";
+    if(/email address not authorized|email_address_not_authorized|error sending/i.test(message))return "Email delivery is not available for this address yet. Please contact the academy.";
     if(/register and verify|signup.*not allowed|provider.*not enabled|unsupported provider/i.test(message))return "Please create and verify your academy email account first, or contact the academy about registration.";
     if(/captcha|security check/i.test(message))return "Complete the security check and try again.";
-    if(/registration.*closed|approved adult|adult registration|registration not eligible/i.test(message))return "This email is not approved for the current registration pilot. Contact the academy for eligibility or consent review. You can continue studying without an account.";
+    if(/registration.*closed|approved adult|adult registration|registration not eligible/i.test(message))return registrationMode==="public"?"Registration is unavailable for this email. Contact the academy for help. You can continue studying without an account.":"This email is not approved for the current registration pilot. Contact the academy for eligibility or consent review. You can continue studying without an account.";
     if(/fetch|network/i.test(message))return "Cannot reach the login service. Check your connection and try again.";
     return message;
   };
@@ -105,7 +107,7 @@
         const nickname=name.value.trim();
         if(!nickname||nickname.length>60||!Object.hasOwn(A.courseNames,course.value))throw Error("Enter a non-identifying study nickname and select a course.");
         if(!privacy.checked)throw Error("Please read and acknowledge the privacy notice.");
-        const metadata={display_name:nickname,course:course.value,privacy_notice_version:"2026-12-26-v5",registration_path:"email",privacy_ack:true};
+        const metadata={display_name:nickname,course:course.value,privacy_notice_version:registrationMode==="public"?"2026-12-26-v6":"2026-12-26-v5",registration_path:registrationMode==="public"?"public_email":"email",privacy_ack:true};
         const {data,error}=await api.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:A.config.base+"login.html?confirmed=1",...captchaOptions,data:metadata}});
         if(error)throw error;
         // Account creation must not skip verified email. Sign out if the provider is misconfigured.
@@ -142,7 +144,7 @@
     }catch(e){msg(fail(e),"error")}
     try{
       const r=await api.from("academy_auth_settings").select("registration_mode,google_login_ready").eq("id",1).maybeSingle();
-      if(!r.error&&r.data){registrationMode=["test","adult","family_test","family"].includes(r.data.registration_mode)?r.data.registration_mode:"closed";googleReady=r.data.google_login_ready===true;}
+      if(!r.error&&r.data){registrationMode=["test","adult","family_test","family","public"].includes(r.data.registration_mode)?r.data.registration_mode:"closed";googleReady=r.data.google_login_ready===true;}
       // Separate query keeps the current database compatible before migration.
       const c=await api.from("academy_auth_settings").select("turnstile_site_key").eq("id",1).maybeSingle();
       if(!c.error&&typeof c.data?.turnstile_site_key==="string")captchaKey=c.data.turnstile_site_key.trim();
