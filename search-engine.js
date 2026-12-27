@@ -65,6 +65,7 @@
     ["jee","page","JEE Mathematics","jee.html","JEE Main and Advanced mathematics learning resources.","jee main advanced entrance syllabus",false,false,"jee"],
     ["resources","page","Chapter resource library","resources.html","Browse all available chapter pages.","chapter resource study material note pdf lecture",false,false],
     ["hub","page","Learning hub","learning-hub.html","Find formulas, lectures and study tools.","learning hub formula video lecture announcement",false,false],
+    ["concept-notes","notes","Interactive mathematics concept notes","concept-notes.html","Study starter chapter concepts, formulas, examples and self-checks.","concept note theory recap interactive study class11 class12 jee",false,true],
     ["formula","tool","Offline formula library","offline-formulas.html","Browse and search selected Class 11 and 12 formulas.","formula reference sutra sheet formula library jee",false,true],
     ["practice","practice","Chapter-wise practice and online tests","practice.html","Choose a course and chapter to practise questions or take a timed test.","practice question mcq quiz online test class11 class12 jee",false,false],
     ["dpp","practice","Daily Practice Problems (DPP)","daily-practice.html","Try the rotating daily question set.","daily practice problem dpp daily quiz question class11 class12 jee",false,false],
@@ -99,6 +100,7 @@
       if(!Object.hasOwn(courses,course)||course==="all"||!Array.isArray(items))continue;
       for(const x of items){const [topic,category,symbol,description,result]=x;const alt=chapterAlias[topic]||"";
         entries.push(entry("chapter:"+course+":"+topic,"chapter",topic+" — chapter resources",course,topic,description,"chapter note pdf study material lecture "+category+" "+alt+" "+result,url("article.html",course,topic)));
+        entries.push(entry("concept:"+course+":"+topic,"notes",topic+" — interactive concept notes",course,topic,"Starter concept recap, formulas, worked example and self-check.","concept note theory recap interactive "+category+" "+alt,"concept-notes.html#"+new URLSearchParams({level:course,topic}),false,true));
         entries.push(entry("practice:"+course+":"+topic,"practice",topic+" — practice questions",course,topic,"Choose this chapter for practice or an online test (when questions are available).","practice question quiz mcq test exercise online "+category+" "+alt,url("practice.html",course,topic)));
       }
     }

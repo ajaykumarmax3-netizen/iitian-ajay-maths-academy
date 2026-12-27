@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive concept notes | IITian Ajay Maths Academy</title>
+<meta name="description" content="Study mathematics with chapter-wise concept recaps, formulas, examples and interactive self-checks.">
+<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#10223b">
+<link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="academy-math.css?v=1"><link rel="stylesheet" href="concept-notes.css?v=1">
+<script src="chapters.js" defer></script><script src="academy-library-data.js?v=latex1" defer></script>
+<script src="concept-notes-data.js?v=1" defer></script><script src="academy-math.js?v=1" defer></script>
+<script src="concept-notes.js?v=1" defer></script><script src="pwa.js?v=1" defer></script>
+</head><body class="concept-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container cn-nav"><a class="brand" href="index.html"><img src="academy-logo-128.webp" width="48" height="48" alt=""><span>IITian Ajay <span>Maths Academy</span></span></a><nav aria-label="Learning navigation"><a href="learning-hub.html">Learning hub</a><a href="search.html">Search</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero"><div class="container"><h1>Interactive concept notes</h1><p>Understand the ideas, review formulas, explore examples and check your understanding.</p></div></section>
+<div class="container cn-main">
+<p id="cn-offline" class="cn-notice" hidden>You're offline. Saved concept notes, examples and self-checks work here. Practice and published chapter resources require internet.</p>
+<section class="cn-card cn-controls" aria-label="Choose a chapter">
+<div><label for="cn-course">Course</label><select id="cn-course"><option value="class11">Class 11 Mathematics</option><option value="class12">Class 12 Mathematics</option><option value="jee">JEE Mathematics</option></select></div>
+<div><label for="cn-topic">Chapter or topic</label><select id="cn-topic"></select></div>
+<p class="cn-small">Starter recaps, not full chapter notes. No login needed.</p>
+</section>
+<noscript><p>Enable JavaScript to use interactive notes.</p></noscript>
+<div id="cn-content" hidden>
+<article class="cn-card cn-lesson" aria-labelledby="cn-title">
+<div class="cn-heading"><div><p id="cn-position" class="cn-kicker"></p><h2 id="cn-title" tabindex="-1"></h2><p id="cn-description"></p></div><button id="cn-print" class="btn outline cn-print" type="button">Print / Save as PDF</button></div>
+<section><h3>Core concepts</h3><div id="cn-concepts" class="cn-concepts"></div></section>
+<section><h3>Important formulas &amp; results</h3><div id="cn-formulas" class="cn-formulas"></div></section>
+<section id="cn-demo" class="cn-demo" hidden><h3 id="cn-demo-title"></h3><p id="cn-demo-intro"></p><label for="cn-slider" id="cn-slider-label"></label><input id="cn-slider" type="range" step="1"><p id="cn-demo-output" class="cn-demo-output"></p><p id="cn-demo-detail" class="cn-small"></p></section>
+<section class="cn-example"><h3>Worked example</h3><p id="cn-example"></p><details id="cn-solution"><summary>Reveal solution</summary><p id="cn-answer"></p></details></section>
+<section class="cn-pitfall"><h3>Common mistake</h3><p id="cn-pitfall"></p></section>
+<section class="cn-check"><h3>Check your understanding</h3><p id="cn-question"></p><div id="cn-options" class="cn-options" role="group" aria-label="Choose an answer"></div><p id="cn-feedback" role="status" aria-live="polite"></p><button id="cn-retry" class="btn outline" type="button" hidden>Try again</button><p class="cn-small">This self-check is for learning only; it does not affect test scores.</p></section>
+</article>
+<div class="cn-footer-actions"><a id="cn-resources" class="btn outline" href="resources.html">Chapter resources</a><a id="cn-practice" class="btn navy" href="practice.html">Practise this chapter</a><a class="btn outline" href="math-lab.html">Mathematics lab</a></div>
+<nav class="cn-pagination" aria-label="Chapter navigation"><button id="cn-prev" type="button" class="btn outline">← Previous chapter</button><button id="cn-next" type="button" class="btn navy">Next chapter →</button></nav>
+</div>
+<p id="cn-error" role="alert" hidden>Notes could not be loaded. Reopen this page with internet to refresh the saved files.</p>
+</div></main>
+<footer class="footer"><div class="container"><p>© 2026 IITian Ajay Maths Academy · Independent education platform</p><a href="index.html">Academy home</a></div></footer>
+</body></html>

@@ -1,0 +1,44 @@
+.concept-page [hidden]{display:none!important}
+.cn-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem;flex-wrap:wrap}
+.cn-nav nav{display:flex;flex-wrap:wrap;gap:1.2rem;font-weight:700}
+.cn-nav nav a{color:#203c58;text-decoration:underline;text-underline-offset:3px}
+.cn-main{max-width:1080px;margin:0 auto;padding-top:2rem;padding-bottom:3rem}
+.cn-card{background:#fff;border:1px solid #d9dfe4;border-radius:18px;padding:clamp(1.15rem,3vw,2.4rem);margin-bottom:1.3rem}
+.cn-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cn-controls label,.cn-demo label{display:block;font-weight:700;color:#142b43;margin-bottom:.4rem}
+.cn-controls select{width:100%;padding:.8rem .9rem;background:#fff;color:#142b43;border:1px solid #aeb9c5;border-radius:9px;font:inherit;min-height:48px}
+.cn-small{font-size:.9rem;color:#47576a;margin:.4rem 0 0}
+.cn-controls .cn-small{grid-column:1/-1}
+.cn-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1.2rem;border-bottom:1px solid #dbe1e7}
+.cn-kicker{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#705210}
+.cn-heading h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:.3rem 0 .5rem}
+.cn-lesson section{margin-top:1.7rem}
+.cn-lesson h3{font-size:1.25rem;margin:0 0 .8rem;color:#132b45}
+.cn-concepts{display:grid;gap:.7rem}
+.cn-concept{border-left:3px solid #be9842;padding:.3rem .9rem;line-height:1.65}
+.cn-concept h4{font-size:1rem;margin:0 0 .25rem;color:#132b45}
+.cn-concept p,.cn-formula p,.cn-example p,.cn-pitfall p{margin:.25rem 0}
+.cn-formulas{display:grid;gap:.75rem}
+.cn-formula{border:1px solid #dce3eb;background:#f4f7fb;border-radius:10px;padding:1rem;overflow-wrap:anywhere}
+.cn-formula strong{color:#132b45}.cn-expression{font-size:1.07rem;color:#10223b;overflow-x:auto}
+.cn-demo,.cn-example,.cn-pitfall,.cn-check{padding:1.2rem;border-radius:12px}
+.cn-demo{background:#edf4fa;border:1px solid #cedce9}
+.cn-demo input{width:100%;min-height:44px;accent-color:#254d79}
+.cn-demo-output{font-weight:700;color:#173b60;font-size:1.15rem;overflow-wrap:anywhere}
+.cn-example{background:#f4f6f8}.cn-example summary{cursor:pointer;font-weight:700;color:#244c73;padding:.65rem 0;min-height:44px}
+.cn-pitfall{background:#fcf5e5;border:1px solid #dec992}
+.cn-check{border:1px solid #d9dfe6}
+.cn-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.8rem 0}
+.cn-option{background:#fff;border:1px solid #9aaabc;min-height:48px;padding:.8rem;color:#142b43;border-radius:9px;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.cn-option:hover:not(:disabled){background:#eef4fb;border-color:#254d79}
+.cn-option:disabled{opacity:1;cursor:default}
+.cn-option.correct{background:#e5f4e9;border:2px solid #286637;color:#174b25}
+.cn-option.incorrect{background:#fbe9e7;border:2px solid #9b3d37;color:#7b2722}
+#cn-feedback{font-weight:600;min-height:1.4em;color:#172e45}
+.cn-notice{border:1px solid #b7c9df;padding:1rem;background:#edf4fa;border-radius:10px;margin-bottom:1rem}
+.cn-footer-actions,.cn-pagination{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.cn-pagination{justify-content:space-between}
+.concept-page button:disabled{cursor:default}
+.concept-page :focus-visible{outline:3px solid #215e97;outline-offset:3px}
+@media(max-width:600px){.cn-controls,.cn-options{grid-template-columns:1fr}.cn-main{padding-top:1rem}.cn-footer-actions .btn,.cn-pagination .btn{flex:1 1 100%;text-align:center}.cn-lesson section{margin-top:1.3rem}.cn-heading .btn{width:100%}.cn-nav nav{gap:1rem}}
+@media print{.concept-page{background:#fff;color:#000}.concept-page .site-header,.concept-page .inner-hero,.concept-page .footer,.cn-controls,.cn-footer-actions,.cn-pagination,.cn-print,.cn-notice,.cn-check,.cn-demo input,.cn-demo label{display:none!important}.cn-main{padding:0;width:100%;max-width:none}.cn-card{border:0;padding:0;margin:0}.cn-lesson section{break-inside:auto}.cn-concept,.cn-formula,.cn-example,.cn-pitfall,.cn-demo{break-inside:avoid}.cn-lesson p{color:#000}.cn-example summary{display:none}}
