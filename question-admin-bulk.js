@@ -133,8 +133,11 @@
    user=await A.verifiedUser();if(!user){msg("Sign in with your administrator account using the admin dashboard.",true);return;}
    const r=await api.from("academy_admins").select("user_id").eq("user_id",user.id).maybeSingle();
    if(r.error||!r.data){msg("Administrator access required.",true);return;}
-   fill();
-   const reportedId=new URLSearchParams(location.search).get("reportQuestion");
+   const params=new URLSearchParams(location.search),selectedCourse=params.get("level"),selectedTopic=params.get("topic");
+   const selected=Object.hasOwn(chapters,selectedCourse)&&chapters[selectedCourse]?.some(x=>x[0]===selectedTopic);
+   if(selected)course.value=selectedCourse;
+   fill(selected?selectedTopic:"");
+   const reportedId=params.get("reportQuestion");
    let reported=null,reportMissing=false;
    if(reportedId){
      if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportedId)){
@@ -148,6 +151,7 @@
    panel.hidden=false;msg("Administrator access verified.");
    if(reported){openEdit(reported);msg("Reported question opened for editing. Review the issue before saving any change.");}
    else if(reportMissing)msg("Reported question is unavailable or was deleted. Review the stored report in Student feedback.",true);
+   else if(selected&&location.hash==="#qa-bulk")$("#qa-bulk").scrollIntoView?.({block:"start"});
    await load();
  }catch(e){msg("Unable to verify administrator access.",true)}})();
 })();

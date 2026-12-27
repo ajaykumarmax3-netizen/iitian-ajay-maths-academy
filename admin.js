@@ -107,8 +107,13 @@
       if(!role.data){$("#admin-gate").hidden=false;$("#gate-heading").textContent="Admin access required";$("#gate-body").textContent="Your account does not have permission to manage academy content.";return;}
       $("#admin-email").textContent=user.email||"Academy owner";
       options($("#material-course"),Object.entries(A.courseNames));options($("#filter-course"),[["","All courses"],...Object.entries(A.courseNames)]);
-      options($("#material-kind"),Object.entries(kinds));reset();await load();
+      options($("#material-kind"),Object.entries(kinds));reset();
+      const params=new URLSearchParams(location.search),selectedCourse=params.get("level"),selectedTopic=params.get("topic");
+      const selected=Object.hasOwn(chapters,selectedCourse)&&chapters[selectedCourse]?.some(x=>x[0]===selectedTopic);
+      if(selected){$("#material-course").value=selectedCourse;topics();$("#material-topic").value=selectedTopic;}
+      await load();
       $("#admin-portal").hidden=false;$("#sign-out-admin").hidden=false;
+      if(selected&&location.hash==="#material-form")form.scrollIntoView?.({block:"start"});
       api.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){location.replace("login.html")}});
     }catch(e){message("Admin dashboard unavailable. "+String(e.message||"Please try again."),"error");}
     finally{$("#admin-loading").hidden=true;}
