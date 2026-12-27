@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search the academy | IITian Ajay Maths Academy</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#10223b"><meta name="description" content="Find mathematics chapters, formulas, published study materials, practice and learning tools.">
+<link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png"><link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="search.css?v=1">
+<script src="chapters.js" defer></script><script src="academy-library-data.js?v=latex1" defer></script><script src="search-engine.js?v=1" defer></script><script src="search-public.js?v=1" defer></script><script src="search.js?v=1" defer></script>
+</head><body><a class="skip" href="#main">Skip to search</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo-128.webp" alt="" width="48" height="48"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html">Learning hub →</a></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero search-hero"><div class="container"><h1>Search the academy</h1><p>Find a mathematics topic, formula, published material or learning tool.</p>
+<form id="academy-search-form" class="search-form" role="search"><label for="academy-query">What do you want to find?</label><div class="search-input-row"><input id="academy-query" type="search" maxlength="160" autocomplete="off" spellcheck="false" placeholder="e.g. Sets PDF, integration formula, matrix calculator"><button class="btn gold" type="submit">Search</button></div></form>
+<p class="search-privacy">English, Hindi and common Hinglish keywords supported. Search terms stay in this page.</p></div></section>
+<div class="container search-main">
+<noscript><p>Enable JavaScript to search the academy. You can still <a class="text-link" href="resources.html">browse chapters</a>.</p></noscript>
+<section class="search-panel" aria-label="Search filters">
+<div class="search-filters">
+<label>Course<select id="academy-search-course"><option value="all">All courses</option><option value="class11">Class 11 Mathematics</option><option value="class12">Class 12 Mathematics</option><option value="jee">JEE Mathematics</option></select></label>
+<label>Content type<select id="academy-search-type"><option value="all">All content</option><option value="chapters">Chapters</option><option value="formulas">Formulas</option><option value="practice">Practice &amp; tests</option><option value="materials">Published materials &amp; notices</option><option value="tools">Study tools</option><option value="account">Student features</option><option value="pages">Academy pages</option></select></label>
+<button id="academy-search-clear" class="btn outline" type="button">Clear filters</button>
+</div>
+<div class="search-quick"><span>Try:</span><button type="button" data-query="Sets">Sets</button><button type="button" data-query="integration formula">Integration formula</button><button type="button" data-query="matrix calculator">Matrix calculator</button><button type="button" data-query="DPP">DPP</button><button type="button" data-query="mock test">Mock test</button><button type="button" data-query="performance report">Performance report</button></div>
+<p id="academy-search-coverage" class="search-hint" role="status">Preparing chapter and formula search…</p></section>
+<section class="search-results-panel" aria-labelledby="academy-results-title">
+<div class="search-results-head"><h2 id="academy-results-title">Search results</h2><p id="academy-search-count" role="status" aria-live="polite">Loading…</p></div>
+<div id="academy-search-results" class="search-results"></div>
+<button id="academy-search-more" class="btn outline search-more" type="button" hidden>Show more results</button>
+</section>
+<p class="search-hint">Includes chapter titles, selected formulas and public material titles, not full PDF text or individual question-bank questions. Student-feature results are links only; no private records are searched. Some links require internet or sign-in.</p>
+</div></main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="privacy.html">Privacy notice</a><a href="index.html">Home</a></div></footer><script src="pwa.js?v=1" defer></script></body></html>

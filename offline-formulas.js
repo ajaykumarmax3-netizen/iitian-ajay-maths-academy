@@ -28,6 +28,12 @@
     if(!matches.length)fragment.append(node('p','No matching formulas. Try a different search.'));
     list.replaceChildren(fragment);
   }
+  // A search result can open the exact formula using a local URL fragment.
+  const initial=new URLSearchParams(location.hash.slice(1));
+  const level=initial.get("course"),topic=initial.get("topic"),name=initial.get("name");
+  if(rows.some(r=>r.level===level&&r.topic===topic&&r.name===name)){
+    course.value=level;search.value=topic+" "+name;
+  }
   search.addEventListener('input',render);
   course.addEventListener('change',render);
   render();
