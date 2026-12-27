@@ -129,6 +129,7 @@
       b.append(node("span","ABCD"[j]+".","mock-letter"),node("span",option));b.disabled=s.locked;b.setAttribute("aria-pressed",String((s.locked?s.answers[i]:s.pending)===j));buttons.push(b);choices.append(b);
     });
     session.append(choices);
+    if(window.AcademyReport)session.append(window.AcademyReport.link(q,"dpp"));
     const actions=node("div",undefined,"mock-btn-row");
     const check=btn("Check answer",()=>{if(s.done||s.locked||s.pending===null)return;s.answers[i]=s.pending;s.locked=true;renderSession();},"btn navy");
     check.disabled=s.pending===null;
@@ -158,7 +159,7 @@
     const actions=node("div",undefined,"mock-actions");actions.append(btn("Back to daily practice",()=>{s=null;result.hidden=true;setup.hidden=false;setup.scrollIntoView({block:"start"});refresh();},"btn navy"),link("Revision notebook","student-revision.html"),link("Student dashboard","dashboard.html"));
     result.append(actions,node("h3","Review all solutions"));
     done.questions.forEach((q,i)=>{const a=done.answers[i],state=a===null?"Skipped":a===q.correct_index?"Correct":"Incorrect";const details=node("details",undefined,"mock-review");
-      details.append(node("summary",(i+1)+". "+q.prompt+" — "+state),node("p","Chapter: "+q.topic,"ct-muted"),node("p","Your answer: "+(a===null?"Skipped":q.options[a]),a===q.correct_index?"mock-correct":a===null?"mock-unanswered":"mock-wrong"),node("p","Correct answer: "+q.options[q.correct_index],"mock-correct"),node("p",q.explanation||"No explanation provided."));result.append(details);
+      details.append(node("summary",(i+1)+". "+q.prompt+" — "+state),node("p","Chapter: "+q.topic,"ct-muted"),node("p","Your answer: "+(a===null?"Skipped":q.options[a]),a===q.correct_index?"mock-correct":a===null?"mock-unanswered":"mock-wrong"),node("p","Correct answer: "+q.options[q.correct_index],"mock-correct"),node("p",q.explanation||"No explanation provided."));if(window.AcademyReport)details.append(window.AcademyReport.link(q,"dpp"));result.append(details);
     });
     result.scrollIntoView({block:"start"});
   }

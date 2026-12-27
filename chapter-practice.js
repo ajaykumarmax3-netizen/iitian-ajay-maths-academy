@@ -124,6 +124,7 @@
    s.questions.forEach((_,idx)=>{const b=button(String(idx+1),()=>{s.index=idx;render()},"ct-number");b.classList.toggle("answered",s.answers[idx]!==null);b.classList.toggle("current",idx===s.index);b.setAttribute("aria-label","Question "+(idx+1)+(s.answers[idx]!==null?", answered":""));if(idx===s.index)b.setAttribute("aria-current","step");palette.append(b)});
    session.append(palette,el("p",q.topic,"ct-muted"),el("h3",q.prompt,"ct-question"));
    if(s.revEnabled)session.append(bookmarkControl(s,q));
+   if(s.mode==="practice"&&window.AcademyReport)session.append(window.AcademyReport.link(q,"practice"));
    const options=el("div",null,"ct-options");
    q.options.forEach((v,i)=>{
      const b=button(String.fromCharCode(65+i)+". "+v,()=>{if(s.done||(s.mode==="practice"&&s.answers[s.index]!==null))return;if(s.mode==="test"&&Date.now()>=s.deadline){finish(true);return;}s.answers[s.index]=i;render()},"ct-option");
@@ -167,7 +168,7 @@
    const actions=el("div",null,"ct-actions");actions.append(button("Start another session",reset));const dash=el("a","Student dashboard →","ct-secondary");dash.href="dashboard.html";actions.append(dash);const rev=el("a","Bookmarks & revision →","ct-secondary");rev.href="student-revision.html";actions.append(rev);result.append(actions);
    if(s.revEnabled){const reviewStatus=el("p","Saving incorrect questions to revision…","ct-muted");reviewStatus.setAttribute("role","status");result.append(reviewStatus);saveMissed(s,reviewStatus);}
    result.append(el("h3","Review all solutions"));
-   s.questions.forEach((q,i)=>{const d=el("details",null,"ct-review");const a=s.answers[i];d.append(el("summary",(i+1)+". "+q.prompt+" — "+(a===null?"Unanswered":a===q.correct_index?"Correct":"Incorrect")),el("p","Your answer: "+(a===null?"Not answered":q.options[a])),el("p","Correct answer: "+q.options[q.correct_index]),el("p",q.explanation));if(s.revEnabled)d.append(bookmarkControl(s,q));result.append(d);});
+   s.questions.forEach((q,i)=>{const d=el("details",null,"ct-review");const a=s.answers[i];d.append(el("summary",(i+1)+". "+q.prompt+" — "+(a===null?"Unanswered":a===q.correct_index?"Correct":"Incorrect")),el("p","Your answer: "+(a===null?"Not answered":q.options[a])),el("p","Correct answer: "+q.options[q.correct_index]),el("p",q.explanation));if(s.revEnabled)d.append(bookmarkControl(s,q));if(window.AcademyReport)d.append(window.AcademyReport.link(q,s.mode==="test"?"chapter_test":"practice"));result.append(d);});
    save(s,score,elapsed,status);
    result.scrollIntoView({block:"start",behavior:"smooth"});
  }

@@ -1,0 +1,26 @@
+.feedback-page{max-width:1050px;margin:auto;padding-block:32px 56px}
+.feedback-page .dash-card{margin-bottom:20px;min-width:0}
+.feedback-page h2{margin:0 0 12px}
+.feedback-page .student-form label{font-size:1rem}
+.feedback-page textarea{width:100%;min-height:130px;padding:12px;border:1px solid #9ca9b8;border-radius:9px;background:#fff;color:#10223b;font:inherit;resize:vertical}
+.feedback-page select{max-width:100%;min-width:0;font:inherit}
+.feedback-page .feedback-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.feedback-page .feedback-actions .btn{width:auto;min-height:44px}
+.feedback-page .feedback-notice{margin:14px 0;padding:14px 16px;background:#edf3f8;border:1px solid #d7e2ec;border-radius:9px;color:#253b52;overflow-wrap:anywhere}
+.feedback-page .feedback-notice[data-kind="error"]{background:#fff3ed;border-color:#cc927d;color:#822d18}
+.feedback-page .feedback-label{font-weight:700}
+.feedback-page .feedback-muted{font-size:.9rem;color:#4a5c70}
+.feedback-page .feedback-list{display:grid;gap:12px}
+.feedback-page .feedback-report{padding:16px;border:1px solid #d8dfe6;border-radius:12px;min-width:0}
+.feedback-page .feedback-report h3{font-size:1.1rem;margin:0}
+.feedback-page .feedback-report p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-page .feedback-status{border:1px solid #bac9d6;border-radius:999px;padding:4px 10px;font-size:.84rem;font-weight:700;color:#20374b;background:#eaf2f8}
+.feedback-page .feedback-status[data-status="resolved"]{background:#e5f5e9;color:#1b562e;border-color:#b9d9c2}
+.feedback-page .feedback-status[data-status="open"]{background:#fff1d8;color:#694800;border-color:#d6bf8d}
+.feedback-page .feedback-report-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.feedback-page .feedback-question{padding:12px;background:#f5f7fa;border-radius:8px;overflow-wrap:anywhere}
+.feedback-page .feedback-no{overflow-wrap:anywhere;font-size:.82rem}
+.feedback-page :focus-visible{outline:3px solid #9a6a0b;outline-offset:3px}
+.feedback-page [hidden]{display:none!important}
+.feedback-page .btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.feedback-page{padding-block:20px 36px}.feedback-page .dash-card{padding:16px}.feedback-page .feedback-actions .btn{max-width:100%;white-space:normal}}

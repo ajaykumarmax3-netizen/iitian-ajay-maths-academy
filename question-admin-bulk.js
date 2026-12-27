@@ -9,6 +9,7 @@
  const PAGE=20;
  function fill(t=""){topic.replaceChildren(...chapters[course.value].map(x=>new Option(x[0],x[0])));if([...topic.options].some(o=>o.value===t))topic.value=t;}
  function reset(){editing=null;$("#qa-title").textContent="Add a single question";$("#qa-prompt").value="";fields.forEach(x=>x.value="");$("#qa-correct").value="0";$("#qa-explanation").value="";$("#qa-published").checked=false;$("#qa-cancel").hidden=true;save.textContent="Save question";}
+ function openEdit(q){if(busy)return;editing=q.id;$("#qa-title").textContent="Edit question";$("#qa-prompt").value=q.prompt;fields.forEach((x,i)=>x.value=q.options[i]);$("#qa-correct").value=String(q.correct_index);$("#qa-explanation").value=q.explanation;$("#qa-published").checked=q.published;$("#qa-cancel").hidden=false;save.textContent="Save changes";form.scrollIntoView({behavior:"smooth",block:"start"});}
  async function load(){
    const token=++serial,c=course.value,t=topic.value,p=page;
    list.replaceChildren(el("p","Loading questions…"));$("#qa-prev").disabled=true;$("#qa-next").disabled=true;
@@ -22,7 +23,7 @@
      const card=el("article",null,"ct-admin-row");
      card.append(el("strong",q.prompt),el("p",q.published?"Published":"Draft","ct-muted"),el("p","Correct: "+q.options[q.correct_index]));
      const actions=el("div",null,"ct-actions");
-     actions.append(btn("Edit",()=>{if(busy)return;editing=q.id;$("#qa-title").textContent="Edit question";$("#qa-prompt").value=q.prompt;fields.forEach((x,i)=>x.value=q.options[i]);$("#qa-correct").value=String(q.correct_index);$("#qa-explanation").value=q.explanation;$("#qa-published").checked=q.published;$("#qa-cancel").hidden=false;save.textContent="Save changes";form.scrollIntoView({behavior:"smooth",block:"start"});}),btn(q.published?"Unpublish":"Publish",()=>change(q.id,{published:!q.published})),btn("Delete",()=>{if(confirm("Permanently delete this question?"))change(q.id,null)}));
+     actions.append(btn("Edit",()=>openEdit(q)),btn(q.published?"Unpublish":"Publish",()=>change(q.id,{published:!q.published})),btn("Delete",()=>{if(confirm("Permanently delete this question?"))change(q.id,null)}));
      card.append(actions);list.append(card);
    })
  }
@@ -132,6 +133,21 @@
    user=await A.verifiedUser();if(!user){msg("Sign in with your administrator account using the admin dashboard.",true);return;}
    const r=await api.from("academy_admins").select("user_id").eq("user_id",user.id).maybeSingle();
    if(r.error||!r.data){msg("Administrator access required.",true);return;}
-   fill();panel.hidden=false;msg("Administrator access verified.");await load();
+   fill();
+   const reportedId=new URLSearchParams(location.search).get("reportQuestion");
+   let reported=null,reportMissing=false;
+   if(reportedId){
+     if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportedId)){
+       const match=await api.from("academy_questions").select("*").eq("id",reportedId).maybeSingle();
+       const q=match.data;
+       if(!match.error&&q&&chapters[q.course]?.some(x=>x[0]===q.topic)){reported=q;course.value=q.course;fill(q.topic);}
+       else reportMissing=true;
+     }else reportMissing=true;
+   }
+   if((await A.verifiedUser())?.id!==user.id){msg("Administrator session changed. Sign in again.",true);return;}
+   panel.hidden=false;msg("Administrator access verified.");
+   if(reported){openEdit(reported);msg("Reported question opened for editing. Review the issue before saving any change.");}
+   else if(reportMissing)msg("Reported question is unavailable or was deleted. Review the stored report in Student feedback.",true);
+   await load();
  }catch(e){msg("Unable to verify administrator access.",true)}})();
 })();

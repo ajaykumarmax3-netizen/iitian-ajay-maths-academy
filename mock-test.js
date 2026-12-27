@@ -188,6 +188,7 @@
       const a=done.answers[i],state=a===null?"Unanswered":a===q.correct_index?"Correct":"Incorrect";
       const details=node("details",undefined,"mock-review");
       details.append(node("summary",(i+1)+". "+q.prompt+" — "+state),node("p","Chapter: "+q.topic,"ct-muted"),node("p","Your answer: "+(a===null?"Not answered":q.options[a]),a===q.correct_index?"mock-correct":a===null?"mock-unanswered":"mock-wrong"),node("p","Correct answer: "+q.options[q.correct_index],"mock-correct"),node("p",q.explanation||"No explanation provided."));
+      if(window.AcademyReport)details.append(window.AcademyReport.link(q,"mock"));
       result.append(details);
     });result.scrollIntoView({block:"start"});
   }

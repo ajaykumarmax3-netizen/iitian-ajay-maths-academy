@@ -61,6 +61,7 @@
     const bookmark=btn(q.bookmarked?"★ Remove bookmark":"☆ Bookmark",()=>changeFlag(v,"bookmarked",!q.bookmarked));
     bookmark.disabled=busy;bookmark.setAttribute("aria-pressed",String(q.bookmarked));actions.append(bookmark);
     if(q.review){const remove=btn("Remove from review",()=>changeFlag(v,"review",false));remove.disabled=busy;actions.append(remove);}
+    if(window.AcademyReport)actions.append(window.AcademyReport.link(q,"revision"));
     question.append(actions);
     const options=el("div",null,"ct-options");
     v.order.forEach((original,i)=>{
