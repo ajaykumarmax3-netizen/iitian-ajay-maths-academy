@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Flashcards &amp; Smart Revision | IITian Ajay Maths Academy</title>
+<meta name="description" content="Revise selected Class 11 and 12 mathematics formulas and results with chapter-wise flashcards, recall ratings and spaced review dates.">
+<link rel="canonical" href="https://ajaykumarmax3-netizen.github.io/iitian-ajay-maths-academy/flashcards.html">
+<meta name="theme-color" content="#10223b"><link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="academy-math.css?v=1"><link rel="stylesheet" href="flashcards.css?v=1">
+<script src="academy-math.js?v=1" defer></script>
+<script src="flashcard-data.js?v=1" defer></script><script src="flashcard-engine.js?v=1" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="student-client.js" defer></script><script src="flashcards.js?v=1" defer></script>
+</head><body><a class="skip" href="#main">Skip to flashcards</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo-128.webp" alt="" width="48" height="48" decoding="async"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html">Learning hub →</a></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero"><div class="container"><h1>Mathematics Flashcards &amp; Smart Revision</h1><p>Recall the result before revealing it. Rate your recall and review difficult concepts more often.</p></div></section>
+<div class="container flash-main">
+<noscript><p>Enable JavaScript to study the flashcards.</p></noscript>
+<div class="flash-account" id="flash-account"><div><strong id="flash-account-title">Checking account…</strong><p id="flash-account-text" role="status">Loading your review preferences.</p></div><div class="flash-account-actions"><a id="flash-login" class="btn outline" href="login.html" hidden>Student login</a><a id="flash-dashboard" class="btn outline" href="dashboard.html" hidden>Dashboard</a><button class="btn outline" id="flash-refresh" type="button" hidden>Retry sync</button></div></div>
+<section class="flash-summary" aria-label="Selected deck revision statistics">
+<div><span>Due today or overdue</span><strong id="flash-due">—</strong></div>
+<div><span>New cards</span><strong id="flash-new">—</strong></div>
+<div><span>Rated Hard</span><strong id="flash-hard-count">—</strong></div>
+<div><span>Reviewed cards</span><strong id="flash-reviewed">—</strong></div>
+</section>
+<section class="flash-panel" id="flash-setup" aria-labelledby="flash-setup-title">
+<h2 id="flash-setup-title">Choose your revision session</h2>
+<div class="flash-fields">
+<label>Course<select id="flash-course" disabled><option value="class11">Class 11 Mathematics</option><option value="class12">Class 12 Mathematics</option><option value="jee">JEE · Class 11 &amp; 12</option></select></label>
+<label>Chapter<select id="flash-topic" disabled><option value="all">All chapters</option></select></label>
+<label>Revision mode<select id="flash-mode" disabled><option value="due">Smart review · due &amp; new</option><option value="hard">Weak concepts · Hard-rated</option><option value="all">Review any card</option></select></label>
+<label>Cards per session<select id="flash-limit" disabled><option value="10">10 cards</option><option value="20">20 cards</option><option value="all">All matching cards</option></select></label>
+</div>
+<p id="flash-available" role="status" class="flash-hint">Loading deck…</p>
+<div class="flash-progress" role="progressbar" aria-label="Selected deck reviewed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="flash-progress-bar"></div></div>
+<p id="flash-coverage" class="flash-hint"></p>
+<div class="flash-actions"><button class="btn navy" type="button" id="flash-start" disabled>Start revision →</button></div>
+<p class="flash-hint">These are selected formula and result cards, not a complete syllabus or graded test. JEE mode combines the same Class 11 and 12 cards; your progress is shared between those views.</p>
+</section>
+<section class="flash-panel" id="flash-session" hidden aria-labelledby="flash-session-title">
+<div class="flash-top"><h2 id="flash-session-title">Revision session</h2><button class="btn outline" id="flash-exit" type="button">End session</button></div>
+<p id="flash-session-progress" class="flash-hint" role="status"></p>
+<div class="flash-progress" role="progressbar" aria-label="Session completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="flash-session-bar"></div></div>
+<div class="flash-card" id="flash-card">
+<p id="flash-meta" class="flash-meta"></p><h3 id="flash-prompt" tabindex="-1"></h3>
+<div id="flash-answer-box" class="flash-answer-box" hidden><p class="flash-answer-label">Answer</p><div id="flash-answer" class="flash-answer"></div><p id="flash-note" class="flash-hint"></p></div>
+<button class="btn navy" type="button" id="flash-reveal">Reveal answer</button>
+<div id="flash-rating-box" hidden><p class="flash-rating-heading">How well did you remember?</p><div class="flash-ratings" aria-label="Rate your recall">
+<button type="button" data-rating="hard" class="flash-rate flash-rate-hard"><strong>Hard</strong><span id="flash-hard-date">Tomorrow</span></button>
+<button type="button" data-rating="medium" class="flash-rate flash-rate-medium"><strong>Medium</strong><span id="flash-medium-date">In 3 days</span></button>
+<button type="button" data-rating="easy" class="flash-rate flash-rate-easy"><strong>Easy</strong><span id="flash-easy-date">In 7 days</span></button>
+</div></div>
+<p id="flash-save-status" class="flash-hint" role="status"></p>
+</div>
+<div id="flash-finished" hidden><h3>Revision session complete</h3><p id="flash-finished-summary"></p><p id="flash-finished-next" class="flash-hint"></p><button class="btn navy" id="flash-back" type="button">Choose another session</button></div>
+</section>
+<details class="flash-panel flash-review-list" id="flash-list-panel"><summary>Review schedule by chapter</summary><p class="flash-hint">Select a chapter above to see the latest rating and next review date for every card.</p><div class="flash-list-wrap"><table><caption class="flash-sr">Flashcard review dates</caption><thead><tr><th scope="col">Concept</th><th scope="col">Last rating</th><th scope="col">Next review</th></tr></thead><tbody id="flash-list"></tbody></table></div></details>
+<section class="flash-panel flash-how"><h2>How the smart review works</h2><div class="flash-guide"><div><strong>Hard</strong><p>Review tomorrow.</p></div><div><strong>Medium</strong><p>At least 3 days; grows with successful reviews.</p></div><div><strong>Easy</strong><p>At least 7 days; grows with successful reviews.</p></div></div><p class="flash-hint">Intervals are capped at 90 days and review dates use India Standard Time. This is a simple self-rated spaced repetition schedule. Your test scores and question revision notebook are unchanged.</p><p class="flash-hint"><a href="learning-hub.html#formulas">Formula library</a> · <a href="student-revision.html">Saved questions &amp; revision notebook</a> · <a href="privacy.html">Privacy notice</a></p></section>
+</div></main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="privacy.html">Privacy notice</a><a href="index.html">Home</a></div></footer>
+<script src="pwa.js?v=1" defer></script></body></html>

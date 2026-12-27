@@ -53,6 +53,7 @@
   'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
   'math-lab-engine.js?v=1','math-lab.js?v=1','math-lab.css?v=1',
   'calculator.html','calculator-engine.js?v=1','calculator.js?v=1','calculator.css?v=1',
+  'flashcards.html','flashcard-engine.js?v=1','flashcard-data.js?v=1','flashcards.js?v=1','flashcards.css?v=1',
   'academy-v2.css?v=a11y1','academy-tools.css?v=1','app.js?v=a11y1',
   'pwa.css?v=1','pwa.js?v=1','offline-formulas.js?v=latex1','academy-library-data.js?v=latex1','academy-math.js?v=1','academy-math.css?v=1',
   'math-engine.js?v=1','math-assistant.js?v=1','academy-logo-128.webp','academy-logo.webp',
@@ -65,12 +66,13 @@
         const results=await Promise.all(required.map(file=>cache.match(new URL(file,document.baseURI).href)));
         if(results.every(Boolean)){ready=true;break;}
       }
-      write(offlineStatus,ready?'Offline resources ready. Formulas, maths solver, mathematics lab and calculator can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
+      write(offlineStatus,ready?'Offline resources ready. Formulas, maths solver, mathematics lab, calculator and session-only flashcards can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
     } catch {
       write(offlineStatus,'Offline preparation is not complete. Connect to the internet and reload this page.');
     }
   }
   if(document.readyState==='complete') prepare(); else window.addEventListener('load',prepare,{once:true});
 })();
+
 
 
