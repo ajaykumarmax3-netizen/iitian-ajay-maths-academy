@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const A=window.AcademyStudent, api=A?.api, chapters=window.ACADEMY_CHAPTERS, PDF=window.AcademyPDF;
-  const $=s=>document.querySelector(s), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+  const $=s=>document.querySelector(s), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(e,text);else e.textContent=text;}if(cls)e.className=cls;return e};
   const kinds={video:"Video lecture",notes:"Notes",pdf:"PDF",pyq:"PYQ",question:"Practice question"};
   const form=$("#material-form"), status=$("#admin-status"), list=$("#material-list"), fileInput=$("#material-pdf");
   const legacyFields="id,course,topic,kind,title,body,url,published,created_at";
@@ -17,7 +17,7 @@
     attached.textContent=retainedPDF?"Attached: "+retainedPDF.pdf_name+" ("+PDF.formatSize(retainedPDF.pdf_bytes)+")":"";
     $("#pdf-upload-hint").textContent=picked?"Selected: "+picked.name+" ("+PDF.formatSize(picked.size)+")"+(retainedPDF?" — replaces current PDF when saved.":""):"";
   }
-  function reset(){editing=null;retainedPDF=null;form.reset();topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;syncPDF();}
+  function reset(){editing=null;retainedPDF=null;form.reset();window.AcademyMath?.clearPreview($("#material-math-preview"));topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;syncPDF();}
   function url(value){if(!value)return null;let u;try{u=new URL(value)}catch{throw Error("Enter a valid HTTPS link.");}if(u.protocol!=="https:"||!u.hostname||u.username||u.password)throw Error("Use a valid HTTPS link without credentials.");return u.href;}
   function button(text,cls,handler){const b=el("button",text,"btn "+cls);b.type="button";b.onclick=handler;return b;}
   function render(){
@@ -51,7 +51,7 @@
   }
   function edit(x){
     if(busy)return;editing=x.id;retainedPDF=x.pdf_path?{pdf_path:x.pdf_path,pdf_name:x.pdf_name,pdf_bytes:x.pdf_bytes}:null;fileInput.value="";
-    $("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;syncPDF();$("#material-title").focus();
+    $("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;window.AcademyMath?.clearPreview($("#material-math-preview"));$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;syncPDF();$("#material-title").focus();
   }
   async function cleanup(path){if(!path)return "";try{const r=await api.storage.from(PDF.bucket).remove([path]);return r.error?" The previous file may remain in private storage; check Storage.":"";}catch{return " The previous file may remain in private storage; check Storage.";}}
   async function write(action,success){

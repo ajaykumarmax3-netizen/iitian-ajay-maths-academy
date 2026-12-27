@@ -43,7 +43,7 @@
   const $=id=>document.getElementById(id);
   const setup=$("mock-setup"),session=$("mock-session"),result=$("mock-result"),course=$("mock-course"),count=$("mock-count"),marking=$("mock-marking"),start=$("mock-start"),retry=$("mock-retry");
   if(!setup)return;
-  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined){if(window.AcademyMath)window.AcademyMath.setText(e,text);else e.textContent=text;}if(cls)e.className=cls;return e;};
   const button=(text,fn,cls="btn outline",label)=>{const b=node("button",text,cls);b.type="button";if(label)b.setAttribute("aria-label",label);b.addEventListener("click",fn);return b;};
   const link=(text,href,cls="btn outline")=>{const a=node("a",text,cls);a.href=href;return a;};
   const coverage=$("mock-coverage"),missing=$("mock-missing"),time=$("mock-time"),account=$("mock-account");
@@ -138,7 +138,7 @@
     if(!s||s.done)return;
     const i=s.index,q=s.questions[i];
     ui.meta.textContent="Question "+(i+1)+" / "+s.questions.length+" · "+q.topic;
-    ui.prompt.textContent=q.prompt;ui.options.replaceChildren();
+    if(window.AcademyMath)window.AcademyMath.setText(ui.prompt,q.prompt);else ui.prompt.textContent=q.prompt;ui.options.replaceChildren();
     q.options.forEach((choice,j)=>{
       const b=button("",()=>{if(!active())return;s.answers[i]=j;renderQuestion();},"mock-option"+(s.answers[i]===j?" selected":""));
       b.setAttribute("aria-pressed",String(s.answers[i]===j));b.append(node("span","ABCD"[j]+".","mock-letter"),node("span",choice));ui.options.append(b);

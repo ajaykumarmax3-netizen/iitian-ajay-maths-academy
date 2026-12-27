@@ -3,7 +3,7 @@
  const $=s=>document.querySelector(s), A=window.AcademyStudent, api=A?.api, chapters=window.ACADEMY_CHAPTERS, bank=window.ACADEMY_STARTER_QUESTIONS||[];
  const setup=$("#ct-setup"), session=$("#ct-session"), result=$("#ct-result"), course=$("#ct-course"), topic=$("#ct-topic"), mode=$("#ct-mode"), count=$("#ct-count"), availability=$("#ct-availability"), start=$("#ct-start");
  if(!setup||!chapters)return;
- const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+ const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(x,text);else x.textContent=text;}if(cls)x.className=cls;return x};
  const button=(text,fn,cls="btn navy")=>{const b=el("button",text,cls);b.type="button";b.onclick=fn;return b};
  const MAX_QUESTIONS=100;
  const missing=e=>["42P01","PGRST205"].includes(e?.code);

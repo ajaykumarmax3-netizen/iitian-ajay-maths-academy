@@ -10,10 +10,10 @@
   for(const [level,topics] of Object.entries(data)){
     const label=level==='class11'?'Class 11':'Class 12';
     for(const [topic,formulas] of Object.entries(topics)){
-      for(const [name,formula,note] of formulas) rows.push({level,label,topic,name,formula,note});
+      for(const [name,formula,note,latex] of formulas) rows.push({level,label,topic,name,formula,note,latex});
     }
   }
-  const node=(tag,value,css)=>{const el=document.createElement(tag);el.textContent=value;if(css)el.className=css;return el;};
+  const node=(tag,value,css)=>{const el=document.createElement(tag);if(window.AcademyMath)window.AcademyMath.setText(el,value);else el.textContent=value;if(css)el.className=css;return el;};
   function render(){
     const q=search.value.trim().toLowerCase();
     const matches=rows.filter(r=>(course.value==='all'||course.value===r.level)&&[r.label,r.topic,r.name,r.formula,r.note].join(' ').toLowerCase().includes(q));
@@ -21,7 +21,8 @@
     const fragment=document.createDocumentFragment();
     for(const r of matches){
       const article=document.createElement('article');article.className='pwa-formula';
-      article.append(node('p',r.label+' · '+r.topic,'pwa-meta'),node('h3',r.name),node('p',r.formula,'pwa-expression'),node('p',r.note));
+      const formula=node('p',r.formula,'pwa-expression');if(r.latex&&window.AcademyMath)window.AcademyMath.setText(formula,'\\['+r.latex+'\\]',r.formula);
+      article.append(node('p',r.label+' · '+r.topic,'pwa-meta'),node('h3',r.name),formula,node('p',r.note));
       fragment.append(article);
     }
     if(!matches.length)fragment.append(node('p','No matching formulas. Try a different search.'));

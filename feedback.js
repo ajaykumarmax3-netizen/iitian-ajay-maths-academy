@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const A=window.AcademyStudent, api=A?.api, admin=document.body.dataset.feedback==="admin", $=s=>document.querySelector(s);
-  const el=(tag,t,cls)=>{const x=document.createElement(tag);if(t!==undefined&&t!==null)x.textContent=t;if(cls)x.className=cls;return x;};
+  const el=(tag,t,cls)=>{const x=document.createElement(tag);if(t!==undefined&&t!==null){if(window.AcademyMath)window.AcademyMath.setText(x,t);else x.textContent=t;}if(cls)x.className=cls;return x;};
   const cats={question_error:"Question or solution error",website_issue:"Website / app problem",suggestion:"Improvement suggestion"};
   const sources={feedback:"Feedback form",practice:"Chapter practice",chapter_test:"Chapter test",mock:"Mock test",dpp:"Daily practice",revision:"Revision notebook"};
   const statuses={open:"Open",reviewing:"Under review",resolved:"Resolved"};

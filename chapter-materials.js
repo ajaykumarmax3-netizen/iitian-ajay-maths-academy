@@ -4,7 +4,7 @@
   const course=query.get("level"),topic=query.get("topic");
   if(!api||!parent||!window.ACADEMY_CHAPTERS?.[course]?.some(x=>x[0]===topic))return;
   const types={video:"Video lecture",notes:"Notes",pdf:"PDF",pyq:"PYQ",question:"Practice question"};
-  const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+  const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(e,text);else e.textContent=text;}if(cls)e.className=cls;return e};
   const box=make("section",null,"lesson-box");box.hidden=true;
   const get=fields=>api.from("academy_materials").select(fields).eq("course",course).eq("topic",topic).eq("published",true).order("created_at",{ascending:true});
   try{

@@ -8,7 +8,7 @@ if(search){const cat=qs("#category-filter"),level=qs("#level-filter"),cards=qsa(
 const courseNames={class11:"Class 11 Mathematics",class12:"Class 12 Mathematics",jee:"JEE Mathematics"};
 const query=new URLSearchParams(location.search);
 const normalizeLevel=s=>({"class 11":"class11","class 12":"class12","class11":"class11","class12":"class12","jee":"jee"}[(s||"").toLowerCase()]||"");
-const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(e,text);else e.textContent=text;}if(cls)e.className=cls;return e};
 const link=(label,href,cls)=>{const e=make("a",label,cls);e.href=href;return e};
 const chapterURL=(level,title)=>"article.html?level="+encodeURIComponent(level)+"&topic="+encodeURIComponent(title);
 const lesson=qs("#lesson-content");

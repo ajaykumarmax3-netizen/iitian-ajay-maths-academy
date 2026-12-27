@@ -2,14 +2,14 @@
 (() => {
  const $=s=>document.querySelector(s),A=window.AcademyStudent,api=A?.api,chapters=window.ACADEMY_CHAPTERS;
  const status=$("#qa-status"),panel=$("#qa-panel"),form=$("#qa-form"),course=$("#qa-course"),topic=$("#qa-topic"),list=$("#qa-list"),save=$("#qa-save"),fields=["a","b","c","d"].map(x=>$("#qa-"+x));
- const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+ const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(x,text);else x.textContent=text;}if(cls)x.className=cls;return x};
  const btn=(label,fn)=>{const x=el("button",label,"ct-secondary");x.type="button";x.onclick=fn;return x};
  const msg=(text,error=false)=>{status.textContent=text;status.classList.toggle("ct-error",error)};
  let editing=null,page=0,serial=0,busy=false,user=null;
  const PAGE=20;
  function fill(t=""){topic.replaceChildren(...chapters[course.value].map(x=>new Option(x[0],x[0])));if([...topic.options].some(o=>o.value===t))topic.value=t;}
- function reset(){editing=null;$("#qa-title").textContent="Add a single question";$("#qa-prompt").value="";fields.forEach(x=>x.value="");$("#qa-correct").value="0";$("#qa-explanation").value="";$("#qa-published").checked=false;$("#qa-cancel").hidden=true;save.textContent="Save question";}
- function openEdit(q){if(busy)return;editing=q.id;$("#qa-title").textContent="Edit question";$("#qa-prompt").value=q.prompt;fields.forEach((x,i)=>x.value=q.options[i]);$("#qa-correct").value=String(q.correct_index);$("#qa-explanation").value=q.explanation;$("#qa-published").checked=q.published;$("#qa-cancel").hidden=false;save.textContent="Save changes";form.scrollIntoView({behavior:"smooth",block:"start"});}
+ function reset(){editing=null;$("#qa-title").textContent="Add a single question";$("#qa-prompt").value="";fields.forEach(x=>x.value="");$("#qa-correct").value="0";$("#qa-explanation").value="";$("#qa-published").checked=false;$("#qa-cancel").hidden=true;save.textContent="Save question";window.AcademyMath?.clearPreview($("#qa-math-preview"));}
+ function openEdit(q){if(busy)return;editing=q.id;$("#qa-title").textContent="Edit question";$("#qa-prompt").value=q.prompt;fields.forEach((x,i)=>x.value=q.options[i]);$("#qa-correct").value=String(q.correct_index);$("#qa-explanation").value=q.explanation;$("#qa-published").checked=q.published;$("#qa-cancel").hidden=false;save.textContent="Save changes";window.AcademyMath?.clearPreview($("#qa-math-preview"));form.scrollIntoView({behavior:"smooth",block:"start"});}
  async function load(){
    const token=++serial,c=course.value,t=topic.value,p=page;
    list.replaceChildren(el("p","Loading questions…"));$("#qa-prev").disabled=true;$("#qa-next").disabled=true;

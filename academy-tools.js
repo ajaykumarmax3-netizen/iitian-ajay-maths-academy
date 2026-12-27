@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);let A=window.AcademyStudent, api=A?.api;const data=window.AcademyFormulaData||{}, names={all:"All courses",class11:"Class 11 Mathematics",class12:"Class 12 Mathematics",jee:"JEE Main & Advanced"};
-const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
+const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null){if(window.AcademyMath)window.AcademyMath.setText(n,txt);else n.textContent=txt;}if(cls)n.className=cls;return n;};
 const button=(txt,fn)=>{const b=el("button",txt,"btn navy");b.type="button";b.onclick=fn;return b;};
 const link=(txt,href,label)=>{const a=el("a",txt,"btn outline");a.href=href;if(label)a.setAttribute("aria-label",label);return a;};
 const norm=s=>String(s).toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -10,9 +10,9 @@ const courseOptions=(select,all=true)=>{for(const [id,name] of Object.entries(na
 const status=(id,msg)=>{$(id).textContent=msg;};
 const message=(box,msg)=>box.replaceChildren(el("p",msg));
 const topicURL=(c,t)=>"article.html?level="+encodeURIComponent(c)+"&topic="+encodeURIComponent(t);
-const formulaRows=Object.entries(data).flatMap(([course,topics])=>Object.entries(topics).flatMap(([topic,formulas])=>formulas.map(([title,formula,note])=>({course,topic,title,formula,note}))));
+const formulaRows=Object.entries(data).flatMap(([course,topics])=>Object.entries(topics).flatMap(([topic,formulas])=>formulas.map(([title,formula,note,latex])=>({course,topic,title,formula,note,latex}))));
 const publicPage=$("formula-results");
-function formulaCard(row){const card=el("article",null,"tools-item");card.append(el("small",names[row.course]+" · "+row.topic),el("h3",row.title),el("div",row.formula,"tools-formula"),el("p",row.note),link("Study chapter",topicURL(row.course,row.topic),"Study chapter: "+row.topic+" — "+names[row.course]));return card;}
+function formulaCard(row){const card=el("article",null,"tools-item"),formula=el("div",row.formula,"tools-formula");if(row.latex&&window.AcademyMath)window.AcademyMath.setText(formula,"\\["+row.latex+"\\]",row.formula);card.append(el("small",names[row.course]+" · "+row.topic),el("h3",row.title),formula,el("p",row.note),link("Study chapter",topicURL(row.course,row.topic),"Study chapter: "+row.topic+" — "+names[row.course]));return card;}
 const matches=(row,q)=>search([row.topic,row.title,row.formula,row.note,names[row.course]].join(" "),q);
 const liveFilter=(row,course)=>course==="all"||course==="jee"||row.course===course;
 async function rows(table,columns,configure,max=10000){if(!api)throw Error("Content service unavailable.");const result=[];for(let offset=0;offset<max;offset+=500){const response=await configure(api.from(table).select(columns)).range(offset,offset+499);if(response.error)throw response.error;const batch=response.data||[];result.push(...batch);if(batch.length<500)return result;}throw Error("Export or listing limit reached; narrow the selection or use the database console.");}

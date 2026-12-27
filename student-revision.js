@@ -2,7 +2,7 @@
 (() => {
   const A=window.AcademyStudent,api=A?.api,R=window.AcademyRevision,$=s=>document.querySelector(s);
   const content=$("#rv-content"),status=$("#rv-status"),library=$("#rv-library"),session=$("#rv-session"),question=$("#rv-question"),filter=$("#rv-filter"),course=$("#rv-course");
-  const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!=null)e.textContent=String(t);if(cls)e.className=cls;return e;};
+  const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!=null){if(window.AcademyMath)window.AcademyMath.setText(e,t);else e.textContent=String(t);}if(cls)e.className=cls;return e;};
   const btn=(t,fn,cls="ct-secondary")=>{const b=el("button",t,cls);b.type="button";b.onclick=fn;return b;};
   let owner=null,items=[],limited=false,hidden=0,token=0,ended=false,page=0,filtered=[],view=null,queue=[],index=0,answeredCount=0,busy=false;
   const PAGE=8;

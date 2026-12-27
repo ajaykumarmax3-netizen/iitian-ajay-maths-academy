@@ -8,7 +8,7 @@
   const table=()=>api.from("academy_doubts");
   const entries=course=>(window.ACADEMY_CHAPTERS?.[course]||[]).map(c=>c[0]);
   const option=(value,label)=>{const x=el("option",label);x.value=value;return x;};
-  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined&&text!==null)x.textContent=text;if(cls)x.className=cls;return x;};
+  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined&&text!==null){if(window.AcademyMath)window.AcademyMath.setText(x,text);else x.textContent=text;}if(cls)x.className=cls;return x;};
   let owner=null,ended=false,ready=false,busy=false,offset=0,more=false;
   const still=()=>!ended&&owner!==null;
   const fmt=t=>t?new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}).format(new Date(t))+" IST":"";
@@ -30,7 +30,7 @@
   }
   function clearPrivate(){
     ended=true;owner=null;ready=false;list.replaceChildren();note.textContent="";
-    if(!admin){$("form").reset();$("title").value="";$("question").value="";$("attempt").value="";}
+    if(!admin){$("form").reset();$("title").value="";$("question").value="";$("attempt").value="";window.AcademyMath?.clearPreview($("math-preview"));}
     setGate("Your session changed. Sign in and reload this page.");$("login").hidden=false;
   }
   function populateChapters(){
@@ -55,6 +55,7 @@
       const form=el("form",null,"student-form doubt-editor"),label=el("label",row.answer?"Edit teacher's answer":"Write teacher's answer"),ta=el("textarea");
       ta.required=true;ta.minLength=3;ta.maxLength=10000;ta.value=row.answer||"";ta.placeholder="Explain the concept, show the steps and give the final answer.";
       label.append(ta);form.append(label,el("p","This answer is visible to the student who submitted the doubt and authorised administrators.","field-hint"));
+      const preview=el("div");form.append(preview);window.AcademyMath?.addPreview(preview,[{field:ta,label:"Teacher's answer"}]);
       const btn=el("button",row.answer?"Update answer":"Send answer","btn navy");btn.type="submit";form.append(btn);card.append(form);
       form.onsubmit=async e=>{
         e.preventDefault();if(busy||!still())return;
@@ -109,7 +110,7 @@
       lock(true);msg("Submitting your doubt…");
       try{
         await submit({course,chapter,title,question,attempt});if(!still())return;
-        $("title").value="";$("question").value="";$("attempt").value="";
+        $("title").value="";$("question").value="";$("attempt").value="";window.AcademyMath?.clearPreview($("math-preview"));
         filter.value="all";offset=0;lock(false);await load("Doubt submitted successfully. Check here for your teacher's answer.");
       }catch(e){if(still())msg(error(e),true);}
       finally{if(still())lock(false);}

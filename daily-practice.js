@@ -38,7 +38,7 @@
   const A=window.AcademyStudent,api=A?.api,R=window.AcademyRevision,$=id=>document.getElementById(id);
   const setup=$("dpp-setup"),course=$("dpp-course"),start=$("dpp-start"),retry=$("dpp-retry"),status=$("dpp-status"),date=$("dpp-date"),count=$("dpp-count"),account=$("dpp-account"),history=$("dpp-history"),historyList=$("dpp-history-list"),session=$("dpp-session"),result=$("dpp-result");
   if(!setup)return;
-  const node=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
+  const node=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined){if(window.AcademyMath)window.AcademyMath.setText(e,t);else e.textContent=t;}if(cls)e.className=cls;return e;};
   const btn=(t,fn,cls="btn outline")=>{const b=node("button",t,cls);b.type="button";b.addEventListener("click",fn);return b;};
   const link=(t,href,cls="btn outline")=>{const a=node("a",t,cls);a.href=href;return a;};
   const pretty=day=>new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(day*DAY_MS));

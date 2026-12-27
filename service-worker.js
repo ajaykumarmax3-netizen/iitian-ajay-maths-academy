@@ -1,11 +1,11 @@
 /* Only public static files. Never cache authentication, API requests or student data. */
 const PREFIX = 'iitian-ajay-maths-public-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const BASE = new URL(self.registration.scope);
 const FILES = [
   'index.html','install-app.html','offline-formulas.html','math-assistant.html',
   'academy-v2.css?v=a11y1','academy-tools.css?v=1','app.js?v=a11y1',
-  'pwa.css?v=1','pwa.js?v=1','offline-formulas.js?v=1','academy-library-data.js?v=1',
+  'pwa.css?v=1','pwa.js?v=1','offline-formulas.js?v=latex1','academy-library-data.js?v=latex1','academy-math.js?v=1','academy-math.css?v=1',
   'math-engine.js?v=1','math-assistant.js?v=1','academy-logo-128.webp','academy-logo.webp',
   'ajay-kumar-founder-480.webp','ajay-kumar-founder-720.webp','ajay-kumar-founder.webp',
   'favicon.png','manifest.webmanifest','app-icon-192.png','app-icon-512.png','app-icon-maskable.png'
