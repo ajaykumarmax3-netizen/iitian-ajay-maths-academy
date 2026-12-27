@@ -1,0 +1,12 @@
+.doubt-page .doubt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doubt-page .feedback-actions{margin:8px 0 18px}
+.doubt-page .feedback-status[data-status="answered"]{background:#e5f5e9;color:#1b562e;border-color:#b9d9c2}
+.doubt-page .feedback-status[data-status="pending"]{background:#fff1d8;color:#694800;border-color:#d6bf8d}
+.doubt-page .doubt-answer{border-left:4px solid #b58b34;background:#f7f7f1;padding:12px 16px;margin-top:16px;border-radius:8px;min-width:0}
+.doubt-page .doubt-answer h4,.doubt-page .doubt-question h4{margin:4px 0}
+.doubt-page .doubt-question{padding-block:6px}
+.doubt-page .doubt-wait{margin-top:14px;padding:10px;background:#f2f5f8;border-radius:8px;color:#394c60}
+.doubt-page textarea{min-height:120px}
+.doubt-page .doubt-editor{margin-top:12px}
+.doubt-page .doubt-editor textarea{min-height:180px}
+@media(max-width:600px){.doubt-page .doubt-grid{grid-template-columns:1fr}}
