@@ -4,11 +4,74 @@
   const $=s=>document.querySelector(s), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(e,text);else e.textContent=text;}if(cls)e.className=cls;return e};
   const kinds={video:"Video lecture",notes:"Notes",pdf:"PDF",pyq:"PYQ",question:"Practice question"};
   const form=$("#material-form"), status=$("#admin-status"), list=$("#material-list"), fileInput=$("#material-pdf");
+  const S=window.AcademyStructure;
   const legacyFields="id,course,topic,kind,title,body,url,published,created_at";
-  let items=[], editing=null, retainedPDF=null, busy=false, pdfReady=false;
+  let items=[], editing=null, retainedPDF=null, busy=false, pdfReady=false, structured=false, sections=[], sectionBusy=false, sectionError=false;
   const message=(text,kind="info")=>{status.hidden=!text;status.dataset.kind=kind;status.textContent=text};
   function options(select, values){select.replaceChildren(...values.map(([v,t])=>{const o=el("option",t);o.value=v;return o}));}
   function topics(){options($("#material-topic"),chapters[$("#material-course").value].map(x=>[x[0],x[0]]));}
+  const scope=()=>({course:$("#material-course").value,topic:$("#material-topic").value});
+  const scoped=()=>{const {course,topic}=scope();return sections.filter(x=>x.course===course&&x.topic===topic).sort((a,b)=>a.position-b.position);};
+  function sectionMessage(text){$("#section-status").textContent=text;}
+  function syncSectionEditor(){
+    if(!structured)return;
+    const current=scoped().find(x=>x.id===$("#material-section").value);
+    $("#section-title").value=current?.title||"";
+    $("#section-position").value=current?.position||Math.min(9999,(scoped().at(-1)?.position||0)+1);
+    $("#section-save").textContent=current?"Update section":"Create section";
+    $("#section-delete").hidden=!current;
+  }
+  function syncSections(selected="",order=10){
+    $("#chapter-structure").hidden=!structured;
+    $("#structure-setup-needed").hidden=structured;
+    if(!structured)return;
+    $("#material-order").value=order;
+    options($("#material-section"),[["","Unassigned / additional material"],...scoped().map(x=>[x.id,x.position+". "+x.title])]);
+    if(scoped().some(x=>x.id===selected))$("#material-section").value=selected;
+    syncSectionEditor();
+    sectionMessage(sectionError?"Sections could not load. Refresh before saving materials.":"");
+  }
+  async function fetchSections(){
+    const result=[];
+    for(let offset=0;;offset+=500){
+      const r=await api.from("academy_chapter_sections").select(S.fields).order("id").range(offset,offset+499);
+      if(r.error)throw r.error;
+      result.push(...(r.data||[]));
+      if((r.data||[]).length<500)return result;
+    }
+  }
+  async function sectionWrite(remove=false){
+    if(!structured||busy||sectionBusy||sectionError)return;
+    const selected=$("#material-section").value, current=scoped().find(x=>x.id===selected);
+    const {course,topic}=scope(), prevOrder=$("#material-order").value;
+    const title=$("#section-title").value.trim();
+    let position;
+    if(remove){
+      if(!current||!confirm("Delete this empty section? Sections containing any material cannot be deleted."))return;
+    }else{
+      if(!title){sectionMessage("Enter a section title.");return;}
+      try{position=S.order($("#section-position").value)}catch(e){sectionMessage(e.message);return;}
+      if(scoped().some(x=>x.id!==selected&&x.position===position)){sectionMessage("That position is occupied. Choose an unused position.");return;}
+    }
+    sectionBusy=true;
+    for(const id of ["#section-save","#section-new","#section-delete","#save-material","#material-course","#material-topic","#material-section","#cancel-edit"])$(id).disabled=true;
+    let saved=false;
+    try{
+      sectionMessage("Saving section…");
+      const base=api.from("academy_chapter_sections");
+      const q=remove?base.delete().eq("id",selected):current?base.update({title,position}).eq("id",selected):base.insert({course,topic,title,position});
+      const r=await q.select("id").single();
+      if(r.error)throw r.error;
+      saved=true;sections=await fetchSections();sectionError=false;syncSections(remove?"":r.data.id,prevOrder);render();
+      sectionMessage(remove?"Empty section deleted.":current?"Section updated.":"Section created. Add materials when ready.");
+    }catch(e){
+      if(saved){sectionError=true;sectionMessage("Change saved, but sections could not reload. Refresh the page.");}
+      else sectionMessage(e.code==="23503"?"This section contains materials. Move or unassign them first.":e.code==="23505"?"That position is already occupied. Refresh and choose an unused position.":"Could not save section. "+(e.message||"Try again."));
+    }finally{
+      sectionBusy=false;
+      for(const id of ["#section-save","#section-new","#section-delete","#save-material","#material-course","#material-topic","#material-section","#cancel-edit"])$(id).disabled=false;
+    }
+  }
   function syncPDF(){
     const picked=fileInput.files?.[0], attached=$("#attached-pdf");
     $("#pdf-upload-field").hidden=!pdfReady;
@@ -17,7 +80,7 @@
     attached.textContent=retainedPDF?"Attached: "+retainedPDF.pdf_name+" ("+PDF.formatSize(retainedPDF.pdf_bytes)+")":"";
     $("#pdf-upload-hint").textContent=picked?"Selected: "+picked.name+" ("+PDF.formatSize(picked.size)+")"+(retainedPDF?" — replaces current PDF when saved.":""):"";
   }
-  function reset(){editing=null;retainedPDF=null;form.reset();window.AcademyMath?.clearPreview($("#material-math-preview"));topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;syncPDF();}
+  function reset(){editing=null;retainedPDF=null;form.reset();window.AcademyMath?.clearPreview($("#material-math-preview"));topics();$("#editor-heading").textContent="Add study material";$("#save-material").textContent="Save material";$("#cancel-edit").hidden=true;syncPDF();syncSections();}
   function url(value){if(!value)return null;let u;try{u=new URL(value)}catch{throw Error("Enter a valid HTTPS link.");}if(u.protocol!=="https:"||!u.hostname||u.username||u.password)throw Error("Use a valid HTTPS link without credentials.");return u.href;}
   function button(text,cls,handler){const b=el("button",text,"btn "+cls);b.type="button";b.onclick=handler;return b;}
   function render(){
@@ -29,6 +92,8 @@
     rows.forEach(x=>{
       const card=el("article",null,"admin-item"), badge=el("span",x.published?"Published":"Draft","material-status"+(x.published?" live":""));
       card.append(badge,el("h3",x.title),el("small",A.courseNames[x.course]+" • "+x.topic+" • "+kinds[x.kind]));
+      const linked=sections.find(s=>s.id===x.section_id);
+      if(linked)card.append(el("p","Section "+linked.position+": "+linked.title+" · item "+(x.item_order||10),"field-hint"));
       if(x.body)card.append(el("p",x.body.length>180?x.body.slice(0,180)+"…":x.body));
       if(x.pdf_path&&PDF){
         const fileStatus=el("span","","pdf-download-status");fileStatus.setAttribute("role","status");
@@ -42,30 +107,46 @@
       list.append(card);
     });
   }
-  async function load(){
-    let r=await api.from("academy_materials").select(legacyFields+",pdf_path,pdf_name,pdf_bytes").order("created_at",{ascending:false});
+  async function load(keep=null){
+    const pdfFields=",pdf_path,pdf_name,pdf_bytes", structureFields=",section_id,item_order";
+    const read=fields=>api.from("academy_materials").select(fields).order("created_at",{ascending:false});
+    let r=S?await read(legacyFields+pdfFields+structureFields):await read(legacyFields+pdfFields);
+    structured=!!S&&!r.error;pdfReady=!r.error&&!!PDF;
+    if(r.error&&S?.missing(r.error)){
+      r=await read(legacyFields+pdfFields);
+      pdfReady=!r.error&&!!PDF;
+    }
     if(r.error&&(/pdf_path|pdf_name|pdf_bytes/i.test(r.error.message||"")||["42703","PGRST204"].includes(r.error.code))){
-      r=await api.from("academy_materials").select(legacyFields).order("created_at",{ascending:false});pdfReady=false;
-    }else pdfReady=!r.error&&!!PDF;
-    if(r.error)throw r.error;items=r.data||[];render();syncPDF();
+      r=S?await read(legacyFields+structureFields):await read(legacyFields);
+      structured=!!S&&!r.error;pdfReady=false;
+      if(r.error&&S?.missing(r.error)){r=await read(legacyFields);structured=false;}
+    }
+    if(r.error)throw r.error;
+    items=r.data||[];sections=[];sectionError=false;
+    if(structured){
+      try{sections=await fetchSections();}
+      catch(e){sectionError=true;}
+    }
+    render();syncPDF();syncSections(keep?.section_id||"",keep?.item_order||10);
   }
   function edit(x){
-    if(busy)return;editing=x.id;retainedPDF=x.pdf_path?{pdf_path:x.pdf_path,pdf_name:x.pdf_name,pdf_bytes:x.pdf_bytes}:null;fileInput.value="";
-    $("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;window.AcademyMath?.clearPreview($("#material-math-preview"));$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;syncPDF();$("#material-title").focus();
+    if(busy||sectionBusy)return;editing=x.id;retainedPDF=x.pdf_path?{pdf_path:x.pdf_path,pdf_name:x.pdf_name,pdf_bytes:x.pdf_bytes}:null;fileInput.value="";
+    $("#material-course").value=x.course;topics();$("#material-topic").value=x.topic;$("#material-kind").value=x.kind;$("#material-title").value=x.title;$("#material-body").value=x.body;window.AcademyMath?.clearPreview($("#material-math-preview"));$("#material-url").value=x.url||"";$("#material-published").checked=x.published;$("#editor-heading").textContent="Edit material";$("#save-material").textContent="Save changes";$("#cancel-edit").hidden=false;syncPDF();syncSections(x.section_id||"",x.item_order||10);$("#material-title").focus();
   }
   async function cleanup(path){if(!path)return "";try{const r=await api.storage.from(PDF.bucket).remove([path]);return r.error?" The previous file may remain in private storage; check Storage.":"";}catch{return " The previous file may remain in private storage; check Storage.";}}
-  async function write(action,success){
-    if(busy)return;busy=true;$("#save-material").disabled=true;
+  async function write(action,success,keep=null){
+    if(busy||sectionBusy)return;busy=true;$("#save-material").disabled=true;
     try{
       message("Saving…");const warning=await action();reset();
-      try{await load();message(success+(warning||""),"success");}
+      if(keep){$("#material-course").value=keep.course;topics();$("#material-topic").value=keep.topic;syncSections(keep.section_id||"",keep.item_order||10);}
+      try{await load(keep);message(success+(warning||""),"success");}
       catch{message(success+" Refresh to reload your materials."+(warning||""),"success");}
     }catch(e){message("Could not save. "+String(e.message||"Please try again."),"error");}
     finally{busy=false;$("#save-material").disabled=false;}
   }
   function changePublished(x){write(async()=>{const r=await api.from("academy_materials").update({published:!x.published}).eq("id",x.id).select("id").single();if(r.error)throw r.error;},x.published?"Material unpublished.":"Material published to the chapter page.");}
   function remove(x){
-    if(busy||!confirm("Delete this material permanently"+(x.pdf_path?" and remove its uploaded PDF":"")+"?"))return;
+    if(busy||sectionBusy||!confirm("Delete this material permanently"+(x.pdf_path?" and remove its uploaded PDF":"")+"?"))return;
     write(async()=>{const r=await api.from("academy_materials").delete().eq("id",x.id).select("id").single();if(r.error)throw r.error;return x.pdf_path?cleanup(x.pdf_path):"";},"Material deleted.");
   }
   async function validateFile(file){
@@ -118,15 +199,20 @@
     }catch(e){message("Admin dashboard unavailable. "+String(e.message||"Please try again."),"error");}
     finally{$("#admin-loading").hidden=true;}
   }
-  $("#material-course").addEventListener("change",topics);
+  $("#material-course").addEventListener("change",()=>{topics();syncSections();});
+  $("#material-topic").addEventListener("change",()=>syncSections());
+  $("#material-section").addEventListener("change",()=>{syncSectionEditor();sectionMessage("");});
+  $("#section-new").addEventListener("click",()=>{if(!sectionBusy){$("#material-section").value="";syncSectionEditor();sectionMessage("");$("#section-title").focus();}});
+  $("#section-save").addEventListener("click",()=>sectionWrite());
+  $("#section-delete").addEventListener("click",()=>sectionWrite(true));
   $("#material-search").addEventListener("input",render);
   $("#filter-course").addEventListener("change",render);
-  $("#cancel-edit").addEventListener("click",()=>{if(!busy)reset()});
+  $("#cancel-edit").addEventListener("click",()=>{if(!busy&&!sectionBusy)reset()});
   fileInput.addEventListener("change",()=>{if(busy)return;syncPDF();});
   $("#clear-pdf").addEventListener("click",()=>{if(busy)return;retainedPDF=null;fileInput.value="";syncPDF();});
   $("#sign-out-admin").addEventListener("click",async()=>{if(!api||busy)return;const result=await api.auth.signOut();if(result.error)message("Could not sign out. Try again.","error");else location.replace("login.html")});
   form.addEventListener("submit",e=>{
-    e.preventDefault();if(busy)return;
+    e.preventDefault();if(busy||sectionBusy)return;
     try{
       const course=$("#material-course").value,topic=$("#material-topic").value,kind=$("#material-kind").value;
       const title=$("#material-title").value.trim(),body=$("#material-body").value.trim(),resourceUrl=url($("#material-url").value.trim());
@@ -137,8 +223,14 @@
       if(!body&&!resourceUrl&&!hasPDF)throw Error("Enter notes, a question, a link or upload a PDF.");
       if(kind==="video"&&!resourceUrl||kind==="pdf"&&!resourceUrl&&!hasPDF)throw Error("Video needs a link; PDF needs a file or link.");
       const data={course,topic,kind,title,body,url:resourceUrl,published:$("#material-published").checked};
+      if(structured){
+        if(sectionError)throw Error("Sections could not load. Refresh before saving.");
+        const section_id=$("#material-section").value||null;
+        if(section_id&&!scoped().some(x=>x.id===section_id))throw Error("Choose a section in this chapter.");
+        Object.assign(data,{section_id,item_order:S.order($("#material-order").value)});
+      }
       const id=editing, oldPath=items.find(x=>x.id===id)?.pdf_path||null;
-      write(async()=>{await validateFile(file);return saveMaterial(data,id,file,existing,oldPath);},data.published?"Material saved and published.":"Draft saved. It is not visible to students.");
+      write(async()=>{await validateFile(file);return saveMaterial(data,id,file,existing,oldPath);},data.published?"Material saved and published.":"Draft saved. It is not visible to students.",{course,topic,section_id:data.section_id,item_order:data.section_id&&!id?Math.min(9999,data.item_order+10):data.item_order});
     }catch(e){message(e.message,"error");}
   });
   init();

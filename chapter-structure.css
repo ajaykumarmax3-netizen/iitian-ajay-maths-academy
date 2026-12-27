@@ -1,0 +1,17 @@
+.chapter-structure{border:1px solid #dce2e9;border-radius:12px;padding:16px;min-width:0;background:#f7f8fb;display:grid;gap:12px}
+.chapter-structure legend{font-weight:750;color:#10223b;padding:0 6px}
+.chapter-structure details{border-top:1px solid #dce2e9;padding-top:10px}
+.chapter-structure summary{font-weight:700;color:#244664;cursor:pointer;padding:8px 0}
+.chapter-structure details[open] .section-editor{display:grid;gap:10px;margin-top:8px}
+.chapter-structure .field-hint{margin:0}
+.chapter-structure [hidden],.chapter-structure[hidden]{display:none!important}
+.chapter-structure .admin-actions{gap:7px}
+.section-editor input{min-width:0}
+.chapter-section{scroll-margin-top:115px;min-width:0;padding-top:16px;border-top:1px solid #dce2e9;margin-top:20px}
+.chapter-section>h3{font-size:clamp(1.25rem,2vw,1.65rem);overflow-wrap:anywhere;margin:0 0 12px}
+.chapter-section .material-entry h4{font-size:1.1rem;margin:8px 0;overflow-wrap:anywhere}
+.chapter-outline{margin:16px 0 24px;padding:16px 20px;background:#f4f6f9;border:1px solid #dce2e9;border-radius:10px}
+.chapter-outline h3{font-size:1.1rem;margin:0 0 8px}
+.chapter-outline ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.chapter-outline a{display:block;padding:8px 0;color:#234a70;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.chapter-section .material-body{white-space:pre-wrap;overflow-wrap:anywhere}
