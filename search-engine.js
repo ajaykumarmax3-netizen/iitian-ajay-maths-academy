@@ -58,6 +58,7 @@
     "Inverse Trigonometric Functions":"inverse trig arcsin arccos arctan principal value"
   };
   const publicPages=[
+    ["start","page","Getting started & guided tour","start-here.html","Learn how to use course resources, tests, revision tools and personal learning features.","start here onboarding beginner guided tour welcome website guide help beginner नया शुरुआत",false,true],
     ["home","page","Academy home","index.html","Explore the academy's courses and public learning tools.","home homepage website academy",false,true],
     ["course11","page","Class 11 Mathematics","class11.html","Explore Class 11 chapter resources.","class11 class 11 xi foundation syllabus",false,false,"class11"],
     ["course12","page","Class 12 Mathematics","class12.html","Explore Class 12 chapter resources.","class12 class 12 xii board syllabus",false,false,"class12"],

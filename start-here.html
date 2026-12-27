@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started | IITian Ajay Maths Academy</title>
+<meta name="description" content="An optional step-by-step tour of the academy's mathematics courses, practice, revision and study tools.">
+<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#10223b">
+<link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="start-here.css?v=1">
+<script src="chapters.js" defer></script><script src="start-here.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo-128.webp" width="48" height="48" alt=""><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="index.html">Academy home →</a></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero tour-hero"><div class="container"><h1>Start your maths journey</h1><p>Discover the best way to study, practise and revise with IITian Ajay Maths Academy.</p></div></section>
+<div class="container tour-shell">
+<noscript><p class="tour-notice">Enable JavaScript for the interactive tour. The study links below still work.</p></noscript>
+<p id="tour-offline" class="tour-notice" hidden>You're offline. You can read this guide and use the public tools already saved in your app. Course resources, tests and account features need internet.</p>
+<section id="tour-preferences" class="tour-panel tour-preferences" hidden aria-labelledby="tour-preference-title">
+<div class="tour-preferences-copy"><h2 id="tour-preference-title">Choose where to begin</h2><p>Choose a course and chapter for the guide. This does not change your account profile.</p></div>
+<label>Course<select id="tour-course"></select></label>
+<label>First chapter<select id="tour-topic"></select></label>
+</section>
+<section class="tour-panel tour-welcome" id="tour-intro">
+<h2>Welcome to the academy</h2>
+<p>Learn how to find chapter resources, take your first practice test, plan your study routine and make the most of the free tools. You can explore without an account; sign in only when you want to save personal progress or ask a private doubt.</p>
+<p class="tour-small">8 short steps · optional · learn at your own pace</p>
+<div id="tour-welcome-actions" class="tour-actions" hidden><button type="button" class="btn gold" id="tour-start">Start guided tour</button><button type="button" class="btn outline" id="tour-skip-intro">Skip tour</button></div>
+</section>
+<section id="tour-active" class="tour-layout" hidden aria-label="Academy guided tour">
+<aside class="tour-panel tour-sidebar" aria-label="Tour steps"><div class="tour-side-heading"><h2>Tour steps</h2><span id="tour-step-count"></span></div><div id="tour-progress" class="tour-progress" role="progressbar" aria-label="Tour position" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="tour-progress-fill"></span></div><ol id="tour-steps" class="tour-steps"></ol></aside>
+<div class="tour-panel tour-step-panel">
+<p id="tour-step-label" class="tour-step-label"></p>
+<h2 id="tour-step-title" tabindex="-1"></h2>
+<p id="tour-step-description"></p>
+<ul id="tour-step-list" class="tour-bullets"></ul>
+<div id="tour-step-links" class="tour-feature-links" aria-label="Try the features"></div>
+<p class="tour-small" id="tour-step-note"></p>
+<div class="tour-controls">
+<button id="tour-back" type="button" class="btn outline">← Back</button>
+<button id="tour-next" type="button" class="btn gold">Next →</button>
+</div>
+<div class="tour-subcontrols"><button id="tour-skip" type="button" class="tour-text">Skip tour</button><button id="tour-restart" type="button" class="tour-text">Restart tour</button></div>
+</div>
+</section>
+<section class="tour-panel tour-summary" id="tour-summary" hidden>
+<h2 id="tour-summary-title" tabindex="-1"></h2>
+<p id="tour-summary-copy"></p>
+<div class="tour-actions" id="tour-summary-actions"><button type="button" class="btn gold" id="tour-resume">Resume tour</button><button type="button" class="btn outline" id="tour-reset">Restart tour</button></div>
+<div class="tour-next-study" id="tour-next-study"></div>
+</section>
+<section class="tour-panel tour-directory" aria-labelledby="tour-directory-title">
+<h2 id="tour-directory-title">Explore the academy</h2>
+<div class="tour-directory-grid">
+<a href="class11.html"><strong>Class 11</strong><span>Chapter resources</span></a><a href="class12.html"><strong>Class 12</strong><span>Chapter resources</span></a><a href="jee.html"><strong>JEE mathematics</strong><span>Main and Advanced topics</span></a><a href="search.html"><strong>Smart search</strong><span>Find formulas and resources</span></a><a href="practice.html"><strong>Practice &amp; tests</strong><span>MCQs and solutions</span></a><a href="learning-hub.html"><strong>Learning hub</strong><span>Formulas and lectures</span></a><a href="study-planner.html"><strong>Study planner</strong><span>Organize your study days</span></a><a href="login.html"><strong>Student login</strong><span>Save personal learning progress</span></a>
+</div>
+</section>
+<p id="tour-session-note" class="tour-small">Use your browser’s Back button to return after exploring a feature. Tour choices and position are kept in this browser tab session when supported. They are not stored in your student account. You can restart at any time. Visiting a page or finishing the tour does not count as completing a chapter or a test.</p>
+</div></main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="privacy.html">Privacy notice</a><a href="index.html">Home</a></div></footer>
+<script src="pwa.js?v=1" defer></script>
+</body></html>
