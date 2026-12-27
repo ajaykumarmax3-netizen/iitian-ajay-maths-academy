@@ -49,17 +49,26 @@
       await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('pending')),25000))]);
       // Check exact stored assets, not just the presence of a service worker.
       const cacheNames = (await caches.keys()).filter(name=>name.startsWith('iitian-ajay-maths-public-'));
-      const required=['index.html','install-app.html','offline-formulas.html','math-assistant.html','academy-library-data.js?v=1','offline-formulas.js?v=1','math-engine.js?v=1','math-assistant.js?v=1','academy-v2.css?v=a11y1','academy-tools.css?v=1','pwa.css?v=1','pwa.js?v=1','app.js?v=a11y1','academy-logo-128.webp','academy-logo.webp','ajay-kumar-founder-480.webp','ajay-kumar-founder-720.webp','ajay-kumar-founder.webp','favicon.png','app-icon-192.png'];
+      const required=[
+  'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
+  'math-lab-engine.js?v=1','math-lab.js?v=1','math-lab.css?v=1',
+  'academy-v2.css?v=a11y1','academy-tools.css?v=1','app.js?v=a11y1',
+  'pwa.css?v=1','pwa.js?v=1','offline-formulas.js?v=latex1','academy-library-data.js?v=latex1','academy-math.js?v=1','academy-math.css?v=1',
+  'math-engine.js?v=1','math-assistant.js?v=1','academy-logo-128.webp','academy-logo.webp',
+  'ajay-kumar-founder-480.webp','ajay-kumar-founder-720.webp','ajay-kumar-founder.webp',
+  'favicon.png','manifest.webmanifest','app-icon-192.png','app-icon-512.png','app-icon-maskable.png'
+];
       let ready=false;
       for(const name of cacheNames){
         const cache=await caches.open(name);
         const results=await Promise.all(required.map(file=>cache.match(new URL(file,document.baseURI).href)));
         if(results.every(Boolean)){ready=true;break;}
       }
-      write(offlineStatus,ready?'Offline resources ready. Formulas and the maths solver can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
+      write(offlineStatus,ready?'Offline resources ready. Formulas, maths solver and mathematics lab can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
     } catch {
       write(offlineStatus,'Offline preparation is not complete. Connect to the internet and reload this page.');
     }
   }
   if(document.readyState==='complete') prepare(); else window.addEventListener('load',prepare,{once:true});
 })();
+
