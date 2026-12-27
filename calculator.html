@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific &amp; Matrix Calculator | IITian Ajay Maths Academy</title>
+<meta name="description" content="Free scientific and exact matrix calculator: trigonometry, factorials, determinant, inverse, rank, RREF, matrix products and linear systems.">
+<link rel="canonical" href="https://ajaykumarmax3-netizen.github.io/iitian-ajay-maths-academy/calculator.html">
+<meta name="theme-color" content="#10223b"><link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="calculator.css?v=1">
+<script src="calculator-engine.js?v=1" defer></script><script src="calculator.js?v=1" defer></script></head>
+<body><a class="skip" href="#main">Skip to calculator</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="index.html"><img src="academy-logo-128.webp" alt="" width="48" height="48" decoding="async"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html">Learning hub →</a></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero"><div class="container"><h1>Scientific &amp; Matrix Calculator</h1><p>Compute expressions, explore matrices and check your mathematical work.</p></div></section>
+<section class="container calc-main" aria-label="Calculators">
+<noscript><p>Enable JavaScript to use these calculators.</p></noscript>
+<nav class="calc-tabs" aria-label="Calculator type"><button class="calc-tab" type="button" data-view="scientific" aria-pressed="true">Scientific calculator</button><button class="calc-tab" type="button" data-view="matrix" aria-pressed="false">Matrix calculator</button></nav>
+<div id="scientific-panel" class="calc-layout">
+<section class="calc-panel" aria-labelledby="sci-title">
+<div class="calc-heading"><h2 id="sci-title">Scientific calculator</h2><label class="calc-angle">Angle mode <select id="angle" aria-label="Angle mode"><option value="RAD">RAD</option><option value="DEG">DEG</option></select></label></div>
+<form id="scientific-form">
+<label for="expression" class="calc-label">Expression</label>
+<input id="expression" type="text" spellcheck="false" autocomplete="off" maxlength="240" value="sqrt(144)+2^3" aria-describedby="sci-help">
+<div class="calc-result" aria-live="polite" role="status"><span class="calc-muted">Result</span><output id="sci-result">—</output></div>
+<p class="calc-error" id="sci-error" role="alert" hidden></p>
+<div id="keypad" class="calc-keypad" aria-label="Calculator keypad"></div>
+<div class="calc-actions"><button class="btn navy" type="submit">Calculate =</button><button class="btn outline" type="button" id="sci-clear">Clear</button><button class="btn outline" type="button" id="sci-backspace">Backspace</button></div>
+</form>
+<p id="sci-help" class="calc-hint">Use parentheses and standard operators. <code>ln</code> is natural log; <code>log</code> is log base 10. Percent means divide by 100. <code>Ans</code> is the last calculated result. Results use floating-point arithmetic and are rounded for display.</p>
+</section>
+<aside class="calc-panel" aria-labelledby="examples-title"><h2 id="examples-title">Try an example</h2><div id="sci-examples" class="calc-examples"></div><div class="calc-heading calc-history-heading"><h2>Recent calculations</h2><button type="button" class="calc-link" id="clear-history">Clear history</button></div><div id="sci-history" class="calc-history" aria-label="Recent scientific calculations"></div><p class="calc-hint">History stays on this page until it is refreshed or closed.</p></aside>
+</div>
+<div id="matrix-panel" class="calc-layout calc-layout-matrix" hidden>
+<section class="calc-panel" aria-labelledby="matrix-title"><h2 id="matrix-title">Matrix inputs</h2>
+<div class="calc-field"><label for="matrix-op">Operation</label><select id="matrix-op"><option value="determinant">Determinant |A|</option><option value="inverse">Inverse A⁻¹</option><option value="rank">Rank of A</option><option value="rref">Reduced row-echelon form</option><option value="transpose">Transpose Aᵀ</option><option value="trace">Trace tr(A)</option><option value="add">Addition A + B</option><option value="subtract">Subtraction A − B</option><option value="multiply">Multiplication AB</option><option value="solve">Solve Ax = b</option><option value="eigen">Eigenvalues of 2 × 2 matrix</option></select></div>
+<p id="matrix-op-help" class="calc-hint"></p>
+<form id="matrix-form">
+<fieldset class="calc-matrix-input"><legend>Matrix A</legend><div class="calc-dims"><label for="a-rows">Rows <select id="a-rows"></select></label><label for="a-cols">Columns <select id="a-cols"></select></label></div><div id="a-grid" class="calc-entry-grid"></div></fieldset>
+<fieldset class="calc-matrix-input" id="b-field" hidden><legend id="b-label">Matrix B</legend><div class="calc-dims"><label for="b-rows">Rows <select id="b-rows"></select></label><label for="b-cols">Columns <select id="b-cols"></select></label></div><div id="b-grid" class="calc-entry-grid"></div></fieldset>
+<p class="calc-hint">Enter integers, decimals or fractions (for example, <code>3/4</code>). Matrices can have up to 5 rows and 5 columns.</p>
+<div class="calc-actions"><button class="btn navy" type="submit">Calculate</button><button class="btn outline" type="button" id="matrix-example">Load example</button><button class="btn outline" type="button" id="matrix-clear">Clear entries</button></div>
+<p class="calc-error" id="matrix-error" role="alert" hidden></p>
+</form></section>
+<section class="calc-panel" aria-labelledby="matrix-result-title"><div class="calc-heading"><h2 id="matrix-result-title">Result</h2><label class="calc-angle">Display <select id="matrix-display"><option value="exact">Exact fractions</option><option value="decimal">Decimals</option></select></label></div><div id="matrix-result" aria-live="polite" role="status"><p class="calc-hint">Choose an operation, enter the matrix and select Calculate.</p></div><div id="matrix-steps"></div></section>
+</div>
+<p class="calc-hint calc-footer-note">Calculations run locally in your browser. No account, paid API or external calculator service is required. <a href="math-lab.html">Interactive mathematics lab</a> · <a href="math-assistant.html">Mathematics assistant</a></p>
+</section></main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="privacy.html">Privacy notice</a><a href="index.html">Home</a></div></footer>
+<script src="pwa.js?v=1" defer></script></body></html>
