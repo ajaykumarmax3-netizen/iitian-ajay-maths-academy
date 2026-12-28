@@ -65,6 +65,7 @@
     ["jee","page","JEE Mathematics","jee.html","JEE Main and Advanced mathematics learning resources.","jee main advanced entrance syllabus",false,false,"jee"],
     ["resources","page","Chapter resource library","resources.html","Browse all available chapter pages.","chapter resource study material note pdf lecture",false,false],
     ["hub","page","Learning hub","learning-hub.html","Find formulas, lectures and study tools.","learning hub formula video lecture announcement",false,false],
+    ["iaa-notes","notes","IAA Maths Notes","iaa-notes.html","Chapter-wise starter recaps and published resources for Class 11, Class 12 and JEE.","iaa note maths mathematics iitian ajay maths academy class11 class12 jee written chapter concept",false,true],
     ["concept-notes","notes","Interactive mathematics concept notes","concept-notes.html","Study starter chapter concepts, formulas, examples and self-checks.","concept note theory recap interactive study class11 class12 jee",false,true],
     ["formula","tool","Offline formula library","offline-formulas.html","Browse and search selected Class 11 and 12 formulas.","formula reference sutra sheet formula library jee",false,true],
     ["practice","practice","Chapter-wise practice and online tests","practice.html","Choose a course and chapter to practise questions or take a timed test.","practice question mcq quiz online test class11 class12 jee",false,false],
@@ -103,8 +104,8 @@
     for(const [course,items] of Object.entries(chapters||{})){
       if(!Object.hasOwn(courses,course)||course==="all"||!Array.isArray(items))continue;
       for(const x of items){const [topic,category,symbol,description,result]=x;const alt=chapterAlias[topic]||"";
-        entries.push(entry("chapter:"+course+":"+topic,"chapter",topic+" — chapter resources",course,topic,description,"chapter note pdf study material lecture "+category+" "+alt+" "+result,url("article.html",course,topic)));
-        entries.push(entry("concept:"+course+":"+topic,"notes",topic+" — interactive concept notes",course,topic,"Starter concept recap, formulas, worked example and self-check.","concept note theory recap interactive "+category+" "+alt,"concept-notes.html#"+new URLSearchParams({level:course,topic}),false,true));
+        entries.push(entry("chapter:"+course+":"+topic,"chapter",topic+" — chapter resources",course,topic,description,"iaa maths chapter note pdf study material lecture "+category+" "+alt+" "+result,url("article.html",course,topic)));
+        entries.push(entry("concept:"+course+":"+topic,"notes",topic+" — interactive concept notes",course,topic,"Starter concept recap, formulas, worked example and self-check.","iaa maths concept note theory recap interactive "+category+" "+alt,"concept-notes.html#"+new URLSearchParams({level:course,topic}),false,true));
         entries.push(entry("practice:"+course+":"+topic,"practice",topic+" — practice questions",course,topic,"Choose this chapter for practice or an online test (when questions are available).","practice question quiz mcq test exercise online "+category+" "+alt,url("practice.html",course,topic)));
       }
     }
@@ -122,7 +123,7 @@
     for(const m of materials||[]){
       if(!m||m.published!==true||typeof m.id!=="string"||seen.has("m:"+m.id)||!Object.hasOwn(types,m.kind)||!["class11","class12","jee"].includes(m.course)||!chapters[m.course]?.some(c=>c[0]===m.topic)||typeof m.title!=="string"||!m.title.trim())continue;
       seen.add("m:"+m.id);const type=types[m.kind];const title=m.title.trim().slice(0,180);
-      rows.push(entry("material:"+m.id,type,title,m.course,m.topic,kinds[type]+" published in "+m.topic+". Open the chapter to view it.","published "+kinds[type]+" study resource "+(type==="pdf"?"download pdf note":"")+" "+(chapterAlias[m.topic]||""),url("article.html",m.course,m.topic)+"#lesson-content"));
+      rows.push(entry("material:"+m.id,type,title,m.course,m.topic,kinds[type]+" published in "+m.topic+". Open the chapter to view it.","iaa published "+kinds[type]+" study resource "+(type==="pdf"?"download pdf note":"")+" "+(chapterAlias[m.topic]||""),url("article.html",m.course,m.topic)+"#lesson-content"));
     }
     for(const m of announcements||[]){
       if(!m||m.published!==true||typeof m.id!=="string"||seen.has("a:"+m.id)||!Object.hasOwn(courses,m.audience)||typeof m.title!=="string"||!m.title.trim())continue;
