@@ -202,7 +202,7 @@
       await load();
       authorized=true;$("#admin-portal").hidden=false;$("#sign-out-admin").hidden=false;
       if(selected&&location.hash==="#material-form")form.scrollIntoView?.({block:"start"});
-      api.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==user.id)){authorized=false;window.AcademyQuality?.close();location.replace("login.html")}});
+      api.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==user.id)){authorized=false;window.AcademyQuality?.close();window.AcademyBulkNotes?.close();location.replace("login.html")}});
     }catch(e){message("Admin dashboard unavailable. "+String(e.message||"Please try again."),"error");}
     finally{$("#admin-loading").hidden=true;}
   }
@@ -212,6 +212,14 @@
     const candidate=current?{id:editing||"unsaved",course,topic,kind:$("#material-kind").value,title:$("#material-title").value,body:$("#material-body").value,url:$("#material-url").value.trim(),section_id:structured?$("#material-section").value||null:null,item_order:structured?Number($("#material-order").value):10,published:false,...(!file&&retainedPDF?retainedPDF:{}),pending_pdf:file?{name:file.name,size:file.size,type:file.type}:null}:null;
     window.AcademyQuality.open({courseName:A.courseNames[course],topic,sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic),candidate,structureReady:structured&&!sectionError,api,PDF,kinds});
   }
+  $("#bulk-notes-open").addEventListener("click",()=>{
+    if(!authorized||busy||sectionBusy||!window.AcademyBulkNotes)return;
+    if(!structured||sectionError){message("Complete the chapter structure setup and refresh before importing.","error");return;}
+    const {course,topic}=scope();
+    window.AcademyBulkNotes.open({course,topic,courseName:A.courseNames[course],sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic),api,
+      reload:async()=>{await load();if(!structured||sectionError)throw Error("Sections could not reload.");return {sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic)}}
+    });
+  });
   $("#review-chapter-button").addEventListener("click",()=>openReview(false));
   $("#review-material-button").addEventListener("click",()=>openReview(true));
   $("#material-course").addEventListener("change",()=>{topics();syncSections();});

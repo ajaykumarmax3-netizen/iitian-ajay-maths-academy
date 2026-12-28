@@ -1,13 +1,14 @@
 /* Only public static files. Never cache authentication, API requests or student data. */
 const PREFIX = 'iitian-ajay-maths-public-';
-const CACHE = PREFIX + 'v8';
+const CACHE = PREFIX + 'v9';
 const BASE = new URL(self.registration.scope);
 const FILES = [
   'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
+  'geometry-visualizer.html','geometry-visualizer.js?v=1','geometry-visualizer.css?v=1',
   'math-lab-engine.js?v=1','math-lab.js?v=1','math-lab.css?v=1',
   'calculator.html','calculator-engine.js?v=1','calculator.js?v=1','calculator.css?v=1',
   'flashcards.html','flashcard-engine.js?v=1','flashcard-data.js?v=1','flashcards.js?v=1','flashcards.css?v=1',
-  'search.html','search-engine.js?v=concept1','search-public.js?v=1','search.js?v=1','search.css?v=1','chapters.js',
+  'search.html','search-engine.js?v=geometry1','search-public.js?v=1','search.js?v=1','search.css?v=1','chapters.js',
   'concept-notes.html','concept-notes-data.js?v=1','concept-notes.js?v=1','concept-notes.css?v=1',
   'start-here.html','start-here.js?v=concept1','start-here.css?v=1',
   'academy-v2.css?v=a11y1','academy-tools.css?v=1','app.js?v=a11y1',
