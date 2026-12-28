@@ -202,7 +202,7 @@
       await load();
       authorized=true;$("#admin-portal").hidden=false;$("#sign-out-admin").hidden=false;
       if(selected&&location.hash==="#material-form")form.scrollIntoView?.({block:"start"});
-      api.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==user.id)){authorized=false;window.AcademyQuality?.close();window.AcademyBulkNotes?.close();location.replace("login.html")}});
+      api.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==user.id)){authorized=false;window.AcademyQuality?.close();window.AcademyBulkNotes?.close();window.AcademyBulkPublish?.close(true);location.replace("login.html")}});
     }catch(e){message("Admin dashboard unavailable. "+String(e.message||"Please try again."),"error");}
     finally{$("#admin-loading").hidden=true;}
   }
@@ -218,6 +218,23 @@
     const {course,topic}=scope();
     window.AcademyBulkNotes.open({course,topic,courseName:A.courseNames[course],sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic),api,
       reload:async()=>{await load();if(!structured||sectionError)throw Error("Sections could not reload.");return {sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic)}}
+    });
+  });
+  $("#bulk-publish-open").addEventListener("click",()=>{
+    if(!authorized||busy||sectionBusy||!window.AcademyBulkPublish)return;
+    if(editing){message("Finish or cancel editing the current material before bulk publishing.","error");return;}
+    const {course,topic}=scope();
+    if(!chapters[course]?.some(x=>x[0]===topic)){message("Choose a valid chapter first.","error");return;}
+    window.AcademyBulkPublish.open({course,topic,courseName:A.courseNames[course],sections:scoped(),api,
+      onPublished:(published,notice)=>{
+        // Update only confirmed rows in the dashboard's view. Do not reset the material editor
+        // or perform any further database writes.
+        const changed=new Map(published.map(x=>[x.id,{...x,published:true}]));
+        items=items.map(x=>changed.get(x.id)||x);
+        const known=new Set(items.map(x=>x.id));
+        for(const x of changed.values())if(!known.has(x.id))items.push(x);
+        render();message(notice,"success");
+      }
     });
   });
   $("#review-chapter-button").addEventListener("click",()=>openReview(false));
