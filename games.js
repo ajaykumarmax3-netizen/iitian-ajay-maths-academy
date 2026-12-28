@@ -12,7 +12,7 @@
   }catch{}
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(stats));}catch{}}
   function notice(el,message,tone=""){el.textContent=message;el.classList.toggle("is-success",tone==="success");el.classList.toggle("is-retry",tone==="retry");}
-  const choices=[...document.querySelectorAll("[data-game]")],games=["tic-tac-toe","maths-puzzle"];
+  const choices=[...document.querySelectorAll("[data-game]")],games=["tic-tac-toe","maths-puzzle","sudoku"];
   function showGame(id){
     if(!games.includes(id))id=games[0];
     for(const game of games)$(game).hidden=game!==id;

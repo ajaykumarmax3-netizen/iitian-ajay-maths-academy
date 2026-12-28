@@ -49,3 +49,41 @@
 .games-help p{margin:7px 0 12px;font-size:.9rem}.games-help #puzzle-solution{font-weight:650;overflow-wrap:anywhere}
 @media(max-width:760px){.games-layout{grid-template-columns:1fr;gap:14px}.games-panel{padding:20px}.games-main{padding-top:18px}.games-hero{padding:30px 0}}
 @media(max-width:480px){.games-picker{grid-template-columns:1fr;gap:8px;margin-bottom:14px}.games-choice{min-height:66px;padding:10px 12px}.games-choice[aria-pressed="true"]{padding:9px 11px}.games-choice-icon{width:44px;height:44px;font-size:19px}.games-panel{padding:15px}.games-board{max-width:100%;padding:9px;gap:6px}.games-cell{border-radius:7px}.games-tiles,.games-ops{gap:5px}.games-tile,.games-op{min-height:51px}.games-actions .btn{flex:1 1 auto}.games-heading h2{font-size:1.8rem}.games-hero h1{font-size:2.5rem}}
+
+/* Sudoku: keyboard-accessible board, mobile number keypad, academy palette. */
+.games-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sudoku-choice-icon{font-size:15px;letter-spacing:0}
+.sudoku-play{--sudoku-line:#bfcbd5;--sudoku-dark:#10223b}
+.sudoku-clock{display:flex;gap:8px;align-items:baseline;background:#f7edd6;color:#63470d;border-radius:9px;padding:8px 12px;font-size:.86rem}
+.sudoku-clock strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.sudoku-top{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.sudoku-top>div{flex:1 1 130px;max-width:260px}.sudoku-top .games-label{margin-top:0}
+.sudoku-top select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #cbd2da;background:white;border-radius:8px;color:var(--ink)}
+.sudoku-top .btn{min-height:44px}
+.sudoku-progress{margin:14px 0 6px}
+.sudoku-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));width:100%;max-width:510px;aspect-ratio:1;border:3px solid var(--sudoku-dark);margin:0 auto 13px;background:#fff}
+.sudoku-cell{display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;min-height:0;border:0;border-right:1px solid var(--sudoku-line);border-bottom:1px solid var(--sudoku-line);padding:0;background:white;color:#185a96;border-radius:0;font-family:inherit;font-weight:650;font-size:clamp(1rem,3.5vw,1.8rem);line-height:1;touch-action:manipulation}
+.sudoku-cell:nth-child(3n):not(:nth-child(9n)){border-right:3px solid var(--sudoku-dark)}
+.sudoku-cell:nth-child(9n){border-right:0}
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),.sudoku-cell:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid var(--sudoku-dark)}
+.sudoku-cell:nth-child(n+73){border-bottom:0}
+.sudoku-cell.sudoku-given{background:#f5f5f3;color:#10223b;font-weight:800}
+.sudoku-cell.sudoku-related{background:#e8eff6}
+.sudoku-cell.sudoku-same{background:#f4e5c3}
+.sudoku-cell.sudoku-selected{background:#cddff2;box-shadow:inset 0 0 0 2px #255b91;z-index:1}
+.sudoku-cell.sudoku-conflict,.sudoku-cell.sudoku-wrong{color:#a12424;background:#fbe7e7;box-shadow:inset 0 0 0 2px #b13c3c}
+.sudoku-cell.sudoku-selected.sudoku-conflict,.sudoku-cell.sudoku-selected.sudoku-wrong{box-shadow:inset 0 0 0 3px #b13c3c}
+.sudoku-cell:focus-visible{outline:3px solid #9b7229;outline-offset:-4px;z-index:2}
+.sudoku-notes-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%;font-size:clamp(.48rem,1.3vw,.86rem);line-height:1;color:#526277}
+.sudoku-notes-grid span{display:grid;place-items:center}
+.sudoku-keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-width:510px;margin:0 auto 12px}
+.sudoku-key{min-height:46px;border:1px solid #bfccd8;border-radius:7px;background:#f0f4f8;color:#10223b;font-weight:750;font-size:1.2rem;padding:4px;touch-action:manipulation}
+.sudoku-key:not(:disabled):hover{background:#f4e2b7;border-color:#9b7229}
+.sudoku-key:disabled{opacity:.55;cursor:not-allowed}
+.sudoku-actions{justify-content:center}.sudoku-actions .btn{min-height:44px;padding:9px 14px}
+#sudoku-pencil[aria-pressed="true"]{background:#f4e2b7;border-color:#9b7229;color:#63470d}
+.sudoku-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sudoku-rules{padding-left:22px;color:var(--muted);font-size:.91rem;line-height:1.6}.sudoku-rules li{padding-left:3px;margin:7px 0}
+@media(max-width:1000px){.games-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.games-choice{gap:8px}.games-choice-icon{width:44px;height:44px}}
+@media(max-width:760px){.games-picker{grid-template-columns:1fr}.sudoku-play{padding:16px}.sudoku-board{max-width:510px}.sudoku-cell{font-size:clamp(1rem,4.5vw,1.8rem)}}
+@media(max-width:480px){.sudoku-play{padding:12px}.sudoku-keys{grid-template-columns:repeat(5,minmax(0,1fr))}.sudoku-key{min-height:44px}.sudoku-board{border-width:2px}.sudoku-cell:nth-child(3n):not(:nth-child(9n)){border-right-width:2px}.sudoku-cell:nth-child(n+19):nth-child(-n+27),.sudoku-cell:nth-child(n+46):nth-child(-n+54){border-bottom-width:2px}.sudoku-actions .btn{flex:1 1 auto}.sudoku-notes-grid{font-size:clamp(.48rem,2vw,.68rem)}}
