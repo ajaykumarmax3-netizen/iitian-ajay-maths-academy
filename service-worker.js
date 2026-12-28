@@ -1,6 +1,6 @@
 /* Only public static files. Never cache authentication, API requests or student data. */
 const PREFIX = 'iitian-ajay-maths-public-';
-const CACHE = PREFIX + 'v12';
+const CACHE = PREFIX + 'v13';
 const BASE = new URL(self.registration.scope);
 const FILES = [
   'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
