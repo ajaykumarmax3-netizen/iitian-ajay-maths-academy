@@ -35,8 +35,9 @@
       }else if(item.kind==="video"&&item.url&&window.AcademyVideo){window.AcademyVideo.add(card,item.url,item.title)}else if(item.url){try{const u=new URL(item.url);if(u.protocol==="https:"&&!u.username&&!u.password){const a=make("a",item.kind==="video"?"Watch lecture ↗":"Open resource ↗","btn navy");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";card.append(a,make("small"," "+u.hostname))}}catch{}}
       return card;
     };
+    let outline=null;
     if(grouped.sections.length){
-      const outline=make("nav",null,"chapter-outline");
+      outline=make("nav",null,"chapter-outline");
       outline.setAttribute("aria-label","Chapter contents");outline.append(make("h3","Chapter contents"));
       const ul=make("ul");
       for(const g of grouped.sections){
@@ -59,5 +60,8 @@
     box.hidden=false;
     const next=document.querySelector("#chapter-continue");
     if(next&&next.parentNode===parent)parent.insertBefore(box,next);else parent.append(box);
+    if(outline&&window.AcademyTopicProgress)Promise.resolve(window.AcademyTopicProgress.attach({box,outline,sections:grouped.sections,course,topic,api})).catch(()=>{});
+    const wanted=(location.hash||"").slice(1);
+    if(wanted==="topic-progress"||wanted==="section-additional"||grouped.sections.some(s=>"section-"+s.id===wanted)){const target=document.getElementById(wanted);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));}
   }catch{/* Keep the existing starter chapter usable if the content service is unavailable. */}
 })();

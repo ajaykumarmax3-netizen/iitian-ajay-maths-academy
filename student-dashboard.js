@@ -31,6 +31,7 @@
     $("#next-description").textContent=next?next[3]:"Review your completed chapters or try another practice quiz.";
     $("#next-link").href=next?("article.html?level="+encodeURIComponent(course)+"&topic="+encodeURIComponent(next[0])):course+".html";
     $("#next-link").textContent=next?"Study chapter →":"Review course →";
+    window.AcademyTopicDashboard?.update({user,course});
     const lessonList=$("#recent-lessons");lessonList.replaceChildren();
     if(!currentLessons.length)lessonList.append(make("p","No chapters marked complete yet. Start with the recommended chapter.","empty-state"));
     currentLessons.slice(0,6).forEach(x=>{const r=make("div",null,"activity-row");const t=make("a",x.topic);t.href="article.html?level="+encodeURIComponent(x.course)+"&topic="+encodeURIComponent(x.topic);r.append(t,make("span",fmtDate(x.completed_at)));lessonList.append(r)});

@@ -1,0 +1,12 @@
+.quality-preview-buttons{display:flex;flex-wrap:wrap;gap:8px}.quality-preview-buttons .btn{white-space:normal;min-height:44px}
+.quality-dialog{width:min(1040px,calc(100% - 28px));max-height:90vh;padding:0;margin:auto;border:1px solid #dce2e9;border-radius:14px;color:#10223b;background:white;overflow:auto;box-shadow:0 20px 80px #10223b33}
+.quality-dialog::backdrop{background:#10223b99}.quality-dialog[open]{display:block}
+.quality-dialog header{position:sticky;top:0;background:white;padding:18px 22px;border-bottom:1px solid #dce2e9;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:2}
+.quality-dialog header h2{font-size:clamp(1.2rem,3vw,1.75rem);margin:0 0 5px}.quality-dialog header p{margin:0;color:#526277;overflow-wrap:anywhere}.quality-dialog header button{flex:0 0 auto}
+.quality-dialog-inner{padding:18px 22px;display:grid;gap:16px;min-width:0}
+.quality-view-control{display:grid;gap:6px;font-weight:700;max-width:420px}.quality-view-control select{border:1px solid #cbd2db;border-radius:8px;padding:10px;background:white;font:inherit;width:100%}
+.quality-dialog h3{overflow-wrap:anywhere}.quality-review-panel{border:1px solid #dce2e9;border-radius:10px;background:#f6f8fa;padding:14px;min-width:0}.quality-review-panel h3{margin:0 0 10px;font-size:1.15rem}
+.quality-issues{list-style:none;padding:0;margin:0;display:grid;gap:8px}.quality-issue{padding:10px 12px;border-left:3px solid #48759a;background:white;border-radius:6px;overflow-wrap:anywhere}.quality-issue.error{border-color:#a43c32}.quality-issue.review{border-color:#b38338}.quality-issue strong{font-size:.9rem}.quality-issue p{margin:3px 0 0;font-size:.85rem;color:#526277}
+.quality-content{min-width:0}.quality-material .material-status{margin:0 6px 0 0}.quality-material .material-body{white-space:pre-wrap;overflow-wrap:anywhere}.quality-jump{display:block;border:0;background:transparent;text-align:left;padding:8px 0;font:inherit;color:#234a70;text-decoration:underline;cursor:pointer;overflow-wrap:anywhere;max-width:100%}
+.quality-check{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:.9rem}.quality-check input{margin-top:4px;accent-color:#247144;width:18px;height:18px;flex:0 0 auto}.quality-invalid-link{color:#9a3632}.quality-dialog [hidden]{display:none!important}
+@media(max-width:600px){.quality-dialog{max-height:94vh;width:calc(100% - 16px)}.quality-dialog header,.quality-dialog-inner{padding:13px}.quality-dialog header .btn{padding:8px 10px;min-height:44px}}

@@ -6,7 +6,7 @@
   const form=$("#material-form"), status=$("#admin-status"), list=$("#material-list"), fileInput=$("#material-pdf");
   const S=window.AcademyStructure;
   const legacyFields="id,course,topic,kind,title,body,url,published,created_at";
-  let items=[], editing=null, retainedPDF=null, busy=false, pdfReady=false, structured=false, sections=[], sectionBusy=false, sectionError=false;
+  let items=[], editing=null, retainedPDF=null, busy=false, pdfReady=false, structured=false, sections=[], sectionBusy=false, sectionError=false, authorized=false;
   const message=(text,kind="info")=>{status.hidden=!text;status.dataset.kind=kind;status.textContent=text};
   function options(select, values){select.replaceChildren(...values.map(([v,t])=>{const o=el("option",t);o.value=v;return o}));}
   function topics(){options($("#material-topic"),chapters[$("#material-course").value].map(x=>[x[0],x[0]]));}
@@ -47,7 +47,7 @@
     const title=$("#section-title").value.trim();
     let position;
     if(remove){
-      if(!current||!confirm("Delete this empty section? Sections containing any material cannot be deleted."))return;
+      if(!current||!confirm("Delete this empty section? Sections containing materials cannot be deleted. Any saved topic progress for this section will also be removed."))return;
     }else{
       if(!title){sectionMessage("Enter a section title.");return;}
       try{position=S.order($("#section-position").value)}catch(e){sectionMessage(e.message);return;}
@@ -109,7 +109,14 @@
   }
   async function load(keep=null){
     const pdfFields=",pdf_path,pdf_name,pdf_bytes", structureFields=",section_id,item_order";
-    const read=fields=>api.from("academy_materials").select(fields).order("created_at",{ascending:false});
+    const read=async fields=>{
+      const data=[];
+      for(let offset=0;;offset+=500){
+        const r=await api.from("academy_materials").select(fields).order("created_at",{ascending:false}).order("id").range(offset,offset+499);
+        if(r.error)return r;
+        data.push(...(r.data||[]));if((r.data||[]).length<500)return {data,error:null};
+      }
+    };
     let r=S?await read(legacyFields+pdfFields+structureFields):await read(legacyFields+pdfFields);
     structured=!!S&&!r.error;pdfReady=!r.error&&!!PDF;
     if(r.error&&S?.missing(r.error)){
@@ -193,12 +200,20 @@
       const selected=Object.hasOwn(chapters,selectedCourse)&&chapters[selectedCourse]?.some(x=>x[0]===selectedTopic);
       if(selected){$("#material-course").value=selectedCourse;topics();$("#material-topic").value=selectedTopic;}
       await load();
-      $("#admin-portal").hidden=false;$("#sign-out-admin").hidden=false;
+      authorized=true;$("#admin-portal").hidden=false;$("#sign-out-admin").hidden=false;
       if(selected&&location.hash==="#material-form")form.scrollIntoView?.({block:"start"});
-      api.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){location.replace("login.html")}});
+      api.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==user.id)){authorized=false;window.AcademyQuality?.close();location.replace("login.html")}});
     }catch(e){message("Admin dashboard unavailable. "+String(e.message||"Please try again."),"error");}
     finally{$("#admin-loading").hidden=true;}
   }
+  function openReview(current=false){
+    if(!authorized||busy||sectionBusy||!window.AcademyQuality)return;
+    const {course,topic}=scope(),file=fileInput.files?.[0];
+    const candidate=current?{id:editing||"unsaved",course,topic,kind:$("#material-kind").value,title:$("#material-title").value,body:$("#material-body").value,url:$("#material-url").value.trim(),section_id:structured?$("#material-section").value||null:null,item_order:structured?Number($("#material-order").value):10,published:false,...(!file&&retainedPDF?retainedPDF:{}),pending_pdf:file?{name:file.name,size:file.size,type:file.type}:null}:null;
+    window.AcademyQuality.open({courseName:A.courseNames[course],topic,sections:scoped(),materials:items.filter(x=>x.course===course&&x.topic===topic),candidate,structureReady:structured&&!sectionError,api,PDF,kinds});
+  }
+  $("#review-chapter-button").addEventListener("click",()=>openReview(false));
+  $("#review-material-button").addEventListener("click",()=>openReview(true));
   $("#material-course").addEventListener("change",()=>{topics();syncSections();});
   $("#material-topic").addEventListener("change",()=>syncSections());
   $("#material-section").addEventListener("change",()=>{syncSectionEditor();sectionMessage("");});
