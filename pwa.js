@@ -51,10 +51,11 @@
       const cacheNames = (await caches.keys()).filter(name=>name.startsWith('iitian-ajay-maths-public-'));
       const required=[
   'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
+  'geometry-visualizer.html','geometry-visualizer.js?v=1','geometry-visualizer.css?v=1',
   'math-lab-engine.js?v=1','math-lab.js?v=1','math-lab.css?v=1',
   'calculator.html','calculator-engine.js?v=1','calculator.js?v=1','calculator.css?v=1',
   'flashcards.html','flashcard-engine.js?v=1','flashcard-data.js?v=1','flashcards.js?v=1','flashcards.css?v=1',
-  'search.html','search-engine.js?v=concept1','search-public.js?v=1','search.js?v=1','search.css?v=1','chapters.js',
+  'search.html','search-engine.js?v=geometry1','search-public.js?v=1','search.js?v=1','search.css?v=1','chapters.js',
   'concept-notes.html','concept-notes-data.js?v=1','concept-notes.js?v=1','concept-notes.css?v=1',
   'start-here.html','start-here.js?v=concept1','start-here.css?v=1',
   'academy-v2.css?v=a11y1','academy-tools.css?v=1','app.js?v=a11y1',
@@ -69,7 +70,7 @@
         const results=await Promise.all(required.map(file=>cache.match(new URL(file,document.baseURI).href)));
         if(results.every(Boolean)){ready=true;break;}
       }
-      write(offlineStatus,ready?'Offline resources ready. Formulas, maths solver, mathematics lab, calculator, local academy search, the getting started guide, interactive concept notes and session-only flashcards can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
+      write(offlineStatus,ready?'Offline resources ready. Formulas, maths solver, mathematics lab, Venn diagrams and geometry, calculator, local academy search, the getting started guide, interactive concept notes and session-only flashcards can be used without internet on this device.':'Offline resources are not ready. Reload this page with an internet connection.');
     } catch {
       write(offlineStatus,'Offline preparation is not complete. Connect to the internet and reload this page.');
     }
