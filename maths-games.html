@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Maths Games &amp; Brain Training | IITian Ajay Maths Academy</title>
+<meta name="description" content="Play free Tic-Tac-Toe against the computer or a friend, and solve original target-number maths puzzles. No account required.">
+<link rel="canonical" href="https://ajaykumarmax3-netizen.github.io/iitian-ajay-maths-academy/maths-games.html">
+<meta name="theme-color" content="#10223b"><link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="games.css?v=1">
+<script src="games-engine.js?v=1" defer></script><script src="games.js?v=1" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to games</a>
+<header class="site-header"><div class="nav container"><a class="brand" href="./"><img src="academy-logo-128.webp" alt="" width="48" height="48" decoding="async"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html">Learning hub →</a></div></header>
+<main id="main" tabindex="-1">
+<section class="inner-hero games-hero"><div class="container"><h1>Maths Games &amp; Brain Training</h1><p>Take a short study break. Practise strategy, mental arithmetic and problem solving.</p></div></section>
+<section class="container games-main" aria-label="Maths games">
+<noscript><p class="games-notice">Enable JavaScript to play these games.</p></noscript>
+<div class="games-picker" role="group" aria-label="Choose a game">
+<button class="games-choice" type="button" data-game="tic-tac-toe" aria-pressed="true" aria-controls="tic-tac-toe"><span class="games-choice-icon" aria-hidden="true">× ○</span><span><strong>Tic-Tac-Toe</strong><small>Strategy · Computer or friend</small></span><span aria-hidden="true">→</span></button>
+<button class="games-choice" type="button" data-game="maths-puzzle" aria-pressed="false" aria-controls="maths-puzzle"><span class="games-choice-icon" aria-hidden="true">± ×</span><span><strong>Maths Puzzle Challenge</strong><small>Arithmetic · Target numbers</small></span><span aria-hidden="true">→</span></button>
+</div>
+<section id="tic-tac-toe" class="games-layout" aria-label="Tic-Tac-Toe">
+<div class="games-panel games-play">
+<div class="games-heading"><h2>Tic-Tac-Toe</h2><span class="games-turn" id="tic-turn" aria-hidden="true">X</span></div>
+<p class="games-description">Get three marks in a row, column or diagonal.</p>
+<div class="games-board" role="group" aria-label="Tic-Tac-Toe board">
+<button class="games-cell" type="button" data-cell="0" aria-label="Row 1, column 1: empty"></button><button class="games-cell" type="button" data-cell="1" aria-label="Row 1, column 2: empty"></button><button class="games-cell" type="button" data-cell="2" aria-label="Row 1, column 3: empty"></button>
+<button class="games-cell" type="button" data-cell="3" aria-label="Row 2, column 1: empty"></button><button class="games-cell" type="button" data-cell="4" aria-label="Row 2, column 2: empty"></button><button class="games-cell" type="button" data-cell="5" aria-label="Row 2, column 3: empty"></button>
+<button class="games-cell" type="button" data-cell="6" aria-label="Row 3, column 1: empty"></button><button class="games-cell" type="button" data-cell="7" aria-label="Row 3, column 2: empty"></button><button class="games-cell" type="button" data-cell="8" aria-label="Row 3, column 3: empty"></button>
+</div>
+<p id="tic-status" class="games-notice" role="status" aria-live="polite">Your turn — X.</p>
+<button class="btn navy" type="button" id="tic-new">New round</button>
+</div>
+<aside class="games-panel games-settings">
+<h3>Game settings</h3>
+<label class="games-label" for="tic-mode">Mode</label><select id="tic-mode"><option value="computer">Play against computer</option><option value="friend">Two players (same device)</option></select>
+<div id="tic-difficulty-wrap"><label class="games-label" for="tic-difficulty">Computer difficulty</label><select id="tic-difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard — optimal play</option></select></div>
+<div class="games-rule"></div><div class="games-heading"><h3>Round statistics</h3><button class="games-text-button" type="button" id="tic-clear">Reset stats</button></div>
+<div class="games-stats">
+<div><span id="tic-x-label">You (X)</span><strong id="tic-x">0</strong></div><div><span>Draws</span><strong id="tic-d">0</strong></div><div><span id="tic-o-label">Computer (O)</span><strong id="tic-o">0</strong></div>
+</div><p class="games-small">In computer mode you play X. In two-player mode, take turns on this device. Hard mode uses optimal play.</p>
+</aside></section>
+<section id="maths-puzzle" class="games-layout" aria-label="Maths Puzzle Challenge" hidden>
+<div class="games-panel games-play">
+<div class="games-heading"><h2>Maths Puzzle Challenge</h2></div>
+<p class="games-description">Build the target number using every tile exactly once. Operations apply in the order you choose, from left to right.</p>
+<div class="games-target">
+<div><span>Target</span><strong id="puzzle-target">—</strong></div>
+<div><span>Current value</span><strong id="puzzle-current">—</strong></div>
+</div>
+<div class="games-label" id="tiles-title">Number tiles</div><div id="puzzle-tiles" class="games-tiles" role="group" aria-labelledby="tiles-title"></div>
+<div class="games-label" id="ops-title">Choose an operation</div><div id="puzzle-ops" class="games-ops" role="group" aria-labelledby="ops-title"></div>
+<div class="games-expression"><span>Expression</span><output id="puzzle-expression">Choose a number to begin.</output></div>
+<p id="puzzle-status" class="games-notice" role="status" aria-live="polite">Choose your first number.</p>
+<div class="games-actions"><button type="button" id="puzzle-undo" class="btn outline">Undo</button><button type="button" id="puzzle-reset" class="btn outline">Retry puzzle</button><button type="button" id="puzzle-next" class="btn navy">New puzzle</button></div>
+<details id="puzzle-help" class="games-help"><summary>How to play / show solution</summary><p>Pick a tile, an operation, then an unused tile. Repeat until all tiles are used and the current value equals the target. For example, choose 2, +, 3, ×, 4 to get (2 + 3) × 4 = 20.</p><button class="btn outline" type="button" id="puzzle-reveal">Reveal a solution</button><p id="puzzle-solution" hidden></p></details>
+</div>
+<aside class="games-panel games-settings">
+<h3>Challenge settings</h3>
+<label class="games-label" for="puzzle-level">Difficulty</label><select id="puzzle-level"><option value="easy">Easy — 3 tiles, + and −</option><option value="medium" selected>Medium — 4 tiles, + − ×</option><option value="hard">Hard — 5 tiles, + − ×</option></select>
+<div class="games-rule"></div><div class="games-heading"><h3>Your puzzle stats</h3><button class="games-text-button" type="button" id="puzzle-clear">Reset stats</button></div>
+<div class="games-stats"><div><span>Time</span><strong id="puzzle-time">0:00</strong></div><div><span>Solved</span><strong id="puzzle-solved">0</strong></div><div><span>Points</span><strong id="puzzle-points">0</strong></div></div>
+<p class="games-small" id="puzzle-points-rule">Earn 20 points per Medium puzzle solved without revealing a solution.</p>
+<p class="games-small">The timer starts on your first move and stops when you solve the puzzle. There is no time limit.</p>
+</aside></section>
+<p class="games-small games-local">Games are free. No login is needed. Scores stay in this browser on this device, not in your academic performance or student account.</p>
+</section></main>
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 IITian Ajay Maths Academy</span><a href="./">Academy home</a><a href="privacy.html">Privacy notice</a></div></footer>
+<script src="pwa.js?v=1" defer></script>
+</body></html>

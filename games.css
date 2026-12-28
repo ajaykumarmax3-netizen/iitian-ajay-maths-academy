@@ -1,0 +1,51 @@
+/* Scoped styling for the academy's local games. */
+.games-hero{padding-top:42px;padding-bottom:42px}
+.games-main{padding-top:28px;padding-bottom:52px}
+.games-main [hidden]{display:none!important}
+.games-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.games-choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0;min-height:86px}
+.games-choice[aria-pressed="true"]{border:2px solid #9b7229;padding:14px;background:#fbf4e5;box-shadow:0 3px 12px #10223b0c}
+.games-choice-icon{display:grid;place-items:center;background:#10223b;color:#f3d38a;border-radius:10px;width:55px;height:55px;font-weight:800;letter-spacing:.02em;font-size:23px}
+.games-choice strong,.games-choice small{display:block}.games-choice strong{font-size:1.06rem;line-height:1.25}.games-choice small{color:var(--muted);font-size:.8rem;margin-top:4px}
+.games-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.games-panel{border:1px solid var(--line);border-radius:18px;padding:26px;background:white;box-shadow:var(--shadow);min-width:0}
+.games-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.games-heading h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.games-description{margin:9px 0 20px;max-width:56ch}
+.games-turn{display:grid;place-items:center;width:46px;height:46px;background:#f7edd6;color:#795314;font-size:1.35rem;font-weight:800;border-radius:9px}
+.games-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#10223b;border-radius:14px;padding:12px;max-width:360px;margin:0 auto 16px;aspect-ratio:1}
+.games-cell{aspect-ratio:1;display:grid;place-items:center;min-width:0;min-height:0;border:1px solid #49607a;border-radius:10px;background:#1d3551;color:white;font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(2rem,8vw,3.9rem);font-weight:800;line-height:1}
+.games-cell:not(:disabled):hover{background:#2b496c;border-color:#e5b95b}
+.games-cell:disabled{cursor:default;opacity:1}.games-cell[data-mark="X"]{color:#f3d38a}.games-cell[data-mark="O"]{color:#ffffff}
+.games-cell.is-win{background:#e5b95b;color:#10223b;border-color:#f5d684}
+.games-cell:not(:disabled):focus-visible,.games-choice:focus-visible,.games-main button:focus-visible,.games-main select:focus-visible{outline:3px solid #9b7229;outline-offset:3px}
+.games-notice{margin:14px 0;background:#f1f5f8;border:1px solid #dce4ed;border-radius:10px;padding:12px 14px;color:var(--ink);font-weight:650;min-height:51px}
+.games-notice.is-success{background:#eaf4e9;border-color:#b5d8b3;color:#205b32}
+.games-notice.is-retry{background:#fff4dc;border-color:#efcf84;color:#63470d}
+.games-settings h3{font-size:1.13rem}.games-label{font-size:.9rem;font-weight:700;display:block;margin:16px 0 5px}
+.games-settings select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd2da;background:white;border-radius:8px;color:var(--ink)}
+.games-rule{height:1px;background:var(--line);margin:22px 0}
+.games-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.games-stats>div{padding:11px 6px;text-align:center;background:#f6f5f1;border:1px solid #e8e4da;border-radius:10px;min-width:0}
+.games-stats span{display:block;font-size:.76rem;color:#526277;overflow-wrap:anywhere;line-height:1.2;min-height:2em}
+.games-stats strong{display:block;font-size:clamp(1.1rem,3vw,1.65rem);font-variant-numeric:tabular-nums;color:var(--navy);overflow-wrap:anywhere}
+.games-small{font-size:.86rem;color:var(--muted);line-height:1.55;margin:12px 0}.games-local{margin-top:22px}
+.games-text-button{color:#795314;min-height:36px;background:none;border:0;text-decoration:underline;padding:6px;font-weight:650}
+.games-actions{display:flex;gap:8px;flex-wrap:wrap}
+.games-target{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.games-target>div{background:#10223b;color:white;padding:16px;border-radius:12px;text-align:center;min-width:0}
+.games-target>div:last-child{background:#f6f5f1;color:var(--navy);border:1px solid var(--line)}
+.games-target span,.games-expression span{display:block;font-size:.82rem;line-height:1.3;color:inherit;font-weight:650}
+.games-target strong{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.35;color:inherit;display:block;overflow-wrap:anywhere}
+.games-target>div:first-child strong{color:#f3d38a}
+.games-tiles,.games-ops{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+.games-tile,.games-op{min-height:61px;padding:8px 4px;border:1px solid #bbc7d3;border-radius:10px;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:750;background:#f5f7f9;color:#10223b}
+.games-tile:not(:disabled):hover,.games-op:not(:disabled):hover,.games-op[aria-pressed="true"]{background:#f4e2b7;border-color:#9b7229}
+.games-tile.used{background:#e6e8ea;color:#5f6a78;text-decoration:line-through}
+.games-tile:disabled,.games-op:disabled{cursor:not-allowed;opacity:.63}
+.games-expression{border:1px solid #dce4ed;background:#fbfaf7;border-radius:10px;padding:12px;margin:16px 0 0}
+.games-expression output{display:block;font-size:1.08rem;font-weight:650;overflow-wrap:anywhere;margin-top:4px;font-variant-numeric:tabular-nums}
+.games-help{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;color:var(--ink)}
+.games-help summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding-top:7px}
+.games-help p{margin:7px 0 12px;font-size:.9rem}.games-help #puzzle-solution{font-weight:650;overflow-wrap:anywhere}
+@media(max-width:760px){.games-layout{grid-template-columns:1fr;gap:14px}.games-panel{padding:20px}.games-main{padding-top:18px}.games-hero{padding:30px 0}}
+@media(max-width:480px){.games-picker{grid-template-columns:1fr;gap:8px;margin-bottom:14px}.games-choice{min-height:66px;padding:10px 12px}.games-choice[aria-pressed="true"]{padding:9px 11px}.games-choice-icon{width:44px;height:44px;font-size:19px}.games-panel{padding:15px}.games-board{max-width:100%;padding:9px;gap:6px}.games-cell{border-radius:7px}.games-tiles,.games-ops{gap:5px}.games-tile,.games-op{min-height:51px}.games-actions .btn{flex:1 1 auto}.games-heading h2{font-size:1.8rem}.games-hero h1{font-size:2.5rem}}

@@ -1,9 +1,10 @@
 /* Only public static files. Never cache authentication, API requests or student data. */
 const PREFIX = 'iitian-ajay-maths-public-';
-const CACHE = PREFIX + 'v14';
+const CACHE = PREFIX + 'v15';
 const BASE = new URL(self.registration.scope);
 const FILES = [
   'index.html','install-app.html','offline-formulas.html','math-assistant.html','math-lab.html',
+  'maths-games.html','games-engine.js?v=1','games.js?v=1','games.css?v=1',
   'geometry-visualizer.html','geometry-visualizer.js?v=1','geometry-visualizer.css?v=1',
   'math-lab-engine.js?v=1','math-lab.js?v=1','math-lab.css?v=1',
   'calculator.html','calculator-engine.js?v=1','calculator.js?v=1','calculator.css?v=1',
