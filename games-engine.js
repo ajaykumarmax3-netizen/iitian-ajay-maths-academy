@@ -1,9 +1,25 @@
 /* Original, local-only game logic. No network or student account access. */
 "use strict";
 (function(root){
-  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const SIZES=Object.freeze([3,4,5]);
+  const rules=Object.freeze(Object.fromEntries(SIZES.map(size=>{
+    const lines=[];
+    for(let i=0;i<size;i++){
+      lines.push(Array.from({length:size},(_,j)=>i*size+j));
+      lines.push(Array.from({length:size},(_,j)=>j*size+i));
+    }
+    lines.push(Array.from({length:size},(_,i)=>i*(size+1)));
+    lines.push(Array.from({length:size},(_,i)=>(i+1)*(size-1)));
+    return [size,Object.freeze(lines.map(line=>Object.freeze(line)))];
+  })));
+  const LINES=rules[3];
+  function linesFor(board){
+    const size=Math.sqrt(board.length);
+    if(!SIZES.includes(size))throw Error("Unsupported board size");
+    return rules[size];
+  }
   function result(board){
-    for(const cells of LINES){
+    for(const cells of linesFor(board)){
       const mark=board[cells[0]];
       if(mark&&cells.every(i=>board[i]===mark))return {winner:mark,line:cells.slice()};
     }
@@ -23,23 +39,51 @@
     }
     return score;
   }
+  // Larger boards have too many positions for exhaustive minimax. Score open
+  // winning lines and search three plies with alpha-beta pruning instead.
+  function estimate(board){
+    let value=0;
+    for(const line of linesFor(board)){
+      let x=0,o=0;
+      for(const i of line){if(board[i]==="X")x++;else if(board[i]==="O")o++;}
+      if(o&&!x)value+=6**o;
+      if(x&&!o)value-=6**x;
+    }
+    return value;
+  }
+  function boundedSearch(board,mark,depth,alpha,beta){
+    const state=result(board);
+    if(state)return state.winner==="O"?100000+depth:state.winner==="X"?-100000-depth:0;
+    if(depth===0)return estimate(board);
+    let best=mark==="O"?-Infinity:Infinity;
+    for(const i of free(board)){
+      board[i]=mark;
+      const score=boundedSearch(board,mark==="O"?"X":"O",depth-1,alpha,beta);
+      board[i]="";
+      if(mark==="O"){best=Math.max(best,score);alpha=Math.max(alpha,best);}
+      else{best=Math.min(best,score);beta=Math.min(beta,best);}
+      if(beta<=alpha)break;
+    }
+    return best;
+  }
   function computerMove(board,difficulty,rng=Math.random){
     const empty=free(board);
     if(!empty.length||result(board))return null;
     if(difficulty==="easy")return choose(empty,rng);
     const work=board.slice();
-    if(difficulty==="medium"){
-      for(const mark of ["O","X"]){
-        for(const i of empty){
-          work[i]=mark; const won=result(work)?.winner===mark; work[i]="";
-          if(won)return i;
-        }
+    // Medium and Hard both take immediate wins and block single threats.
+    for(const mark of ["O","X"]){
+      for(const i of empty){
+        work[i]=mark; const won=result(work)?.winner===mark; work[i]="";
+        if(won)return i;
       }
-      return choose(empty,rng);
     }
+    if(difficulty==="medium")return choose(empty,rng);
     let best=-Infinity, moves=[];
     for(const i of empty){
-      work[i]="O";const score=minimax(work,"X",1);work[i]="";
+      work[i]="O";
+      const score=board.length===9?minimax(work,"X",1):boundedSearch(work,"X",2,-Infinity,Infinity);
+      work[i]="";
       if(score>best){best=score;moves=[i];}else if(score===best)moves.push(i);
     }
     return choose(moves,rng);
@@ -90,7 +134,7 @@
     }
     return {total,expression,used};
   }
-  const api=Object.freeze({LINES,result,computerMove,LEVELS,apply,generatePuzzle,evaluate});
+  const api=Object.freeze({SIZES,LINES,result,computerMove,LEVELS,apply,generatePuzzle,evaluate});
   if(typeof module==="object"&&module.exports)module.exports=api;
   else root.AcademyGames=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

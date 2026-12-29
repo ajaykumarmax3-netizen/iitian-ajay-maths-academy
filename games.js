@@ -3,7 +3,7 @@
   const G=window.AcademyGames, $=id=>document.getElementById(id);
   if(!G)return;
   const storageKey="iitian-ajay-games-stats-v1";
-  const fresh=()=>({computer:{X:0,O:0,draw:0},friend:{X:0,O:0,draw:0},puzzle:{solved:0,points:0}});
+  const fresh=()=>({computer:{X:0,O:0,draw:0},friend:{X:0,O:0,draw:0},"computer-4":{X:0,O:0,draw:0},"friend-4":{X:0,O:0,draw:0},"computer-5":{X:0,O:0,draw:0},"friend-5":{X:0,O:0,draw:0},puzzle:{solved:0,points:0}});
   const safeN=value=>Number.isSafeInteger(value)&&value>=0?Math.min(value,999999999):0;
   let stats=fresh();
   try{
@@ -25,26 +25,38 @@
   window.addEventListener("hashchange",()=>showGame(location.hash.slice(1)));
   showGame(location.hash.slice(1));
 
-  // Tic-Tac-Toe. Both modes keep independent round statistics.
-  const cells=[...document.querySelectorAll("[data-cell]")];
+  // Tic-Tac-Toe: preserve 3×3 statistics and separate each larger size/mode.
+  const ticBoard=$("tic-board"), ticSize=$("tic-size");
   const ticMode=$("tic-mode"), ticDifficulty=$("tic-difficulty");
-  let board=Array(9).fill(""), turn="X", ending=null, aiTimer=null;
+  let size=3,cells=[],board=Array(9).fill(""),turn="X",ending=null,aiTimer=null;
   const isComputer=()=>ticMode.value==="computer";
+  const statKey=()=>ticMode.value+(size===3?"":"-"+size);
   function ticStats(){
-    const s=stats[ticMode.value];
+    const s=stats[statKey()];
     $("tic-x-label").textContent=isComputer()?"You (X)":"Player X";
     $("tic-o-label").textContent=isComputer()?"Computer (O)":"Player O";
     $("tic-x").textContent=s.X;$("tic-o").textContent=s.O;$("tic-d").textContent=s.draw;
+    $("tic-stats-scope").textContent=size+" × "+size+" • "+(isComputer()?"Computer":"Two players");
+  }
+  function makeCells(){
+    ticBoard.replaceChildren();
+    ticBoard.dataset.size=String(size);
+    ticBoard.setAttribute("aria-label","Tic-Tac-Toe "+size+" by "+size+" board");
+    cells=Array.from({length:size*size},(_,i)=>{
+      const cell=document.createElement("button");
+      cell.className="games-cell";cell.type="button";cell.dataset.cell=String(i);
+      cell.addEventListener("click",()=>handleCell(i));
+      ticBoard.append(cell);return cell;
+    });
   }
   function renderTic(){
     const thinking=!ending&&isComputer()&&turn==="O";
     $("tic-turn").textContent=ending?(ending.winner==="draw"?"=":ending.winner):turn;
     for(const [i,cell] of cells.entries()){
-      cell.textContent=board[i];
-      cell.dataset.mark=board[i];
+      cell.textContent=board[i];cell.dataset.mark=board[i];
       cell.disabled=!!board[i]||!!ending||thinking;
       cell.classList.toggle("is-win",Boolean(ending?.line.includes(i)));
-      cell.setAttribute("aria-label","Row "+(Math.floor(i/3)+1)+", column "+(i%3+1)+": "+(board[i]||"empty"));
+      cell.setAttribute("aria-label","Row "+(Math.floor(i/size)+1)+", column "+(i%size+1)+": "+(board[i]||"empty"));
     }
     if(ending){
       if(ending.winner==="draw")notice($("tic-status"),"Draw! Play another round.");
@@ -54,33 +66,40 @@
     ticStats();
   }
   function playCell(index){
-    if(ending||board[index])return;
-    board[index]=turn;
-    ending=G.result(board);
-    if(ending){stats[ticMode.value][ending.winner]=safeN(stats[ticMode.value][ending.winner]+1);persist();}
+    if(ending||board[index]||index<0||index>=board.length)return;
+    board[index]=turn;ending=G.result(board);
+    if(ending){const key=statKey();stats[key][ending.winner]=safeN(stats[key][ending.winner]+1);persist();}
     else turn=turn==="X"?"O":"X";
     renderTic();
   }
   function newRound(){
-    clearTimeout(aiTimer);aiTimer=null;board=Array(9).fill("");turn="X";ending=null;
+    clearTimeout(aiTimer);aiTimer=null;
+    size=Number(ticSize.value);if(!G.SIZES.includes(size))size=3;
+    board=Array(size*size).fill("");turn="X";ending=null;
+    if(cells.length!==board.length)makeCells();
+    $("tic-description").textContent="Get "+size+" marks in a complete row, column or diagonal.";
     $("tic-difficulty-wrap").hidden=!isComputer();
+    ticDifficulty.querySelector('option[value="hard"]').textContent=size===3?"Hard — optimal play":"Hard — strategic play";
+    $("tic-rules").textContent="In computer mode you play X. In two-player mode, take turns on this device. "+(size===3?"Hard mode uses optimal play.":"Hard mode uses strategic lookahead.")+" Stats are saved separately for each board size and mode.";
     renderTic();
   }
-  for(const cell of cells)cell.addEventListener("click",()=>{
-    if(ending||board[Number(cell.dataset.cell)]||(isComputer()&&turn==="O"))return;
-    playCell(Number(cell.dataset.cell));
+  function handleCell(index){
+    if(ending||board[index]||(isComputer()&&turn==="O"))return;
+    playCell(index);
     if(!ending&&isComputer()&&turn==="O"){
       aiTimer=setTimeout(()=>{
         aiTimer=null;
+        if(ending||turn!=="O"||!isComputer())return;
         const index=G.computerMove(board,ticDifficulty.value);
-        if(!ending&&turn==="O"&&isComputer()&&index!==null)playCell(index);
+        if(index!==null)playCell(index);
       },220);
     }
-  });
+  }
   $("tic-new").addEventListener("click",newRound);
   ticMode.addEventListener("change",newRound);
+  ticSize.addEventListener("change",newRound);
   ticDifficulty.addEventListener("change",newRound);
-  $("tic-clear").addEventListener("click",()=>{stats[ticMode.value]={X:0,O:0,draw:0};persist();ticStats();});
+  $("tic-clear").addEventListener("click",()=>{stats[statKey()]={X:0,O:0,draw:0};persist();ticStats();});
   newRound();
 
   // Target puzzle. Every generated challenge has a valid left-to-right solution.

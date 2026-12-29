@@ -87,3 +87,14 @@
 @media(max-width:1000px){.games-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.games-choice{gap:8px}.games-choice-icon{width:44px;height:44px}}
 @media(max-width:760px){.games-picker{grid-template-columns:1fr}.sudoku-play{padding:16px}.sudoku-board{max-width:510px}.sudoku-cell{font-size:clamp(1rem,4.5vw,1.8rem)}}
 @media(max-width:480px){.sudoku-play{padding:12px}.sudoku-keys{grid-template-columns:repeat(5,minmax(0,1fr))}.sudoku-key{min-height:44px}.sudoku-board{border-width:2px}.sudoku-cell:nth-child(3n):not(:nth-child(9n)){border-right-width:2px}.sudoku-cell:nth-child(n+19):nth-child(-n+27),.sudoku-cell:nth-child(n+46):nth-child(-n+54){border-bottom-width:2px}.sudoku-actions .btn{flex:1 1 auto}.sudoku-notes-grid{font-size:clamp(.48rem,2vw,.68rem)}}
+
+/* Board-size options and responsive larger grids. */
+.tic-board-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 14px;max-width:480px}
+.tic-board-controls .games-label{margin:0}
+.tic-board-controls select{min-height:44px;padding:8px 14px;border:1px solid #cbd2da;border-radius:8px;background:#fff;color:var(--ink);font-size:1rem;font-weight:650}
+.games-board[data-size="4"]{grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;gap:7px}
+.games-board[data-size="5"]{grid-template-columns:repeat(5,minmax(0,1fr));max-width:480px;gap:6px}
+.games-board[data-size="4"] .games-cell{font-size:clamp(1.45rem,6vw,3.2rem);padding:0}
+.games-board[data-size="5"] .games-cell{font-size:clamp(1.2rem,5vw,2.6rem);padding:0}
+.games-cell.is-win[data-mark]{color:#10223b}
+@media(max-width:480px){.games-board[data-size="4"],.games-board[data-size="5"]{max-width:100%;padding:7px;gap:4px}.games-board[data-size="5"] .games-cell{border-radius:5px}}

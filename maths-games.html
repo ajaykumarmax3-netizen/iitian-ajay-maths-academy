@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Maths Games &amp; Brain Training | IITian Ajay Maths Academy</title>
-<meta name="description" content="Play free Tic-Tac-Toe, target-number maths puzzles and Sudoku with three difficulty levels. No account required.">
+<meta name="description" content="Play free 3×3, 4×4 and 5×5 Tic-Tac-Toe, target-number maths puzzles and Sudoku with three difficulty levels. No account required.">
 <link rel="canonical" href="https://ajaykumarmax3-netizen.github.io/iitian-ajay-maths-academy/maths-games.html">
 <meta name="theme-color" content="#10223b"><link rel="icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-192.png">
-<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="games.css?v=2">
-<script src="games-engine.js?v=1" defer></script><script src="games.js?v=2" defer></script><script src="sudoku-engine.js?v=1" defer></script><script src="sudoku.js?v=1" defer></script>
+<link rel="stylesheet" href="academy-v2.css?v=a11y1"><link rel="stylesheet" href="games.css?v=3">
+<script src="games-engine.js?v=2" defer></script><script src="games.js?v=3" defer></script><script src="sudoku-engine.js?v=1" defer></script><script src="sudoku.js?v=1" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to games</a>
 <header class="site-header"><div class="nav container"><a class="brand" href="./"><img src="academy-logo-128.webp" alt="" width="48" height="48" decoding="async"><span>IITian Ajay <span>Maths Academy</span></span></a><a class="text-link" href="learning-hub.html">Learning hub →</a></div></header>
@@ -16,19 +16,16 @@
 <section class="container games-main" aria-label="Maths games">
 <noscript><p class="games-notice">Enable JavaScript to play these games.</p></noscript>
 <div class="games-picker" role="group" aria-label="Choose a game">
-<button class="games-choice" type="button" data-game="tic-tac-toe" aria-pressed="true" aria-controls="tic-tac-toe"><span class="games-choice-icon" aria-hidden="true">× ○</span><span><strong>Tic-Tac-Toe</strong><small>Strategy · Computer or friend</small></span><span aria-hidden="true">→</span></button>
+<button class="games-choice" type="button" data-game="tic-tac-toe" aria-pressed="true" aria-controls="tic-tac-toe"><span class="games-choice-icon" aria-hidden="true">× ○</span><span><strong>Tic-Tac-Toe</strong><small>3 × 3 · 4 × 4 · 5 × 5</small></span><span aria-hidden="true">→</span></button>
 <button class="games-choice" type="button" data-game="maths-puzzle" aria-pressed="false" aria-controls="maths-puzzle"><span class="games-choice-icon" aria-hidden="true">± ×</span><span><strong>Maths Puzzle Challenge</strong><small>Arithmetic · Target numbers</small></span><span aria-hidden="true">→</span></button>
 <button class="games-choice" type="button" data-game="sudoku" aria-pressed="false" aria-controls="sudoku"><span class="games-choice-icon sudoku-choice-icon" aria-hidden="true">1 2 3</span><span><strong>Sudoku Puzzle</strong><small>Logic · 9 × 9 grid</small></span><span aria-hidden="true">→</span></button>
 </div>
 <section id="tic-tac-toe" class="games-layout" aria-label="Tic-Tac-Toe">
 <div class="games-panel games-play">
 <div class="games-heading"><h2>Tic-Tac-Toe</h2><span class="games-turn" id="tic-turn" aria-hidden="true">X</span></div>
-<p class="games-description">Get three marks in a row, column or diagonal.</p>
-<div class="games-board" role="group" aria-label="Tic-Tac-Toe board">
-<button class="games-cell" type="button" data-cell="0" aria-label="Row 1, column 1: empty"></button><button class="games-cell" type="button" data-cell="1" aria-label="Row 1, column 2: empty"></button><button class="games-cell" type="button" data-cell="2" aria-label="Row 1, column 3: empty"></button>
-<button class="games-cell" type="button" data-cell="3" aria-label="Row 2, column 1: empty"></button><button class="games-cell" type="button" data-cell="4" aria-label="Row 2, column 2: empty"></button><button class="games-cell" type="button" data-cell="5" aria-label="Row 2, column 3: empty"></button>
-<button class="games-cell" type="button" data-cell="6" aria-label="Row 3, column 1: empty"></button><button class="games-cell" type="button" data-cell="7" aria-label="Row 3, column 2: empty"></button><button class="games-cell" type="button" data-cell="8" aria-label="Row 3, column 3: empty"></button>
-</div>
+<p class="games-description" id="tic-description">Get 3 marks in a complete row, column or diagonal.</p>
+<div class="tic-board-controls"><label class="games-label" for="tic-size">Board size</label><select id="tic-size"><option value="3" selected>3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select></div>
+<div id="tic-board" class="games-board" data-size="3" role="group" aria-label="Tic-Tac-Toe 3 by 3 board"></div>
 <p id="tic-status" class="games-notice" role="status" aria-live="polite">Your turn — X.</p>
 <button class="btn navy" type="button" id="tic-new">New round</button>
 </div>
@@ -37,9 +34,9 @@
 <label class="games-label" for="tic-mode">Mode</label><select id="tic-mode"><option value="computer">Play against computer</option><option value="friend">Two players (same device)</option></select>
 <div id="tic-difficulty-wrap"><label class="games-label" for="tic-difficulty">Computer difficulty</label><select id="tic-difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard — optimal play</option></select></div>
 <div class="games-rule"></div><div class="games-heading"><h3>Round statistics</h3><button class="games-text-button" type="button" id="tic-clear">Reset stats</button></div>
-<div class="games-stats">
+<p class="games-small" id="tic-stats-scope">3 × 3 • Computer</p><div class="games-stats">
 <div><span id="tic-x-label">You (X)</span><strong id="tic-x">0</strong></div><div><span>Draws</span><strong id="tic-d">0</strong></div><div><span id="tic-o-label">Computer (O)</span><strong id="tic-o">0</strong></div>
-</div><p class="games-small">In computer mode you play X. In two-player mode, take turns on this device. Hard mode uses optimal play.</p>
+</div><p class="games-small" id="tic-rules">In computer mode you play X. In two-player mode, take turns on this device. Hard mode uses optimal play.</p>
 </aside></section>
 <section id="maths-puzzle" class="games-layout" aria-label="Maths Puzzle Challenge" hidden>
 <div class="games-panel games-play">
