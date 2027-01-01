@@ -1,6 +1,6 @@
 "use strict";
 (() => {
- const $=s=>document.querySelector(s),A=window.AcademyStudent,api=A?.api,chapters=window.ACADEMY_CHAPTERS;
+ const $=s=>document.querySelector(s),A=window.AcademyStudent,api=A?.api,chapters=window.ACADEMY_PRACTICE_TOPICS||window.ACADEMY_CHAPTERS;
  const status=$("#qa-status"),panel=$("#qa-panel"),form=$("#qa-form"),course=$("#qa-course"),topic=$("#qa-topic"),list=$("#qa-list"),save=$("#qa-save"),fields=["a","b","c","d"].map(x=>$("#qa-"+x));
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null){if(window.AcademyMath)window.AcademyMath.setText(x,text);else x.textContent=text;}if(cls)x.className=cls;return x};
  const btn=(label,fn)=>{const x=el("button",label,"ct-secondary");x.type="button";x.onclick=fn;return x};
