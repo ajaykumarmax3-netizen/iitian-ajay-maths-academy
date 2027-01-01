@@ -2,5 +2,6 @@ window.ACADEMY_CHAPTERS={"class11": [["Sets", "Algebra", "∪", "Understand set 
 // Independent practice categories: not part of the teaching chapter roadmap.
 window.ACADEMY_PRACTICE_TOPICS = Object.freeze({
   ...window.ACADEMY_CHAPTERS,
-  class11: [...window.ACADEMY_CHAPTERS.class11, ["Class 11 Mixed Practice"]]
+  class11: [...window.ACADEMY_CHAPTERS.class11, ["Class 11 Mixed Practice"]],
+  class12: [...window.ACADEMY_CHAPTERS.class12, ["Class 12 Mixed Practice"]]
 });
