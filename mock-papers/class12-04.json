@@ -1,0 +1,398 @@
+{
+  "id": "class12-04",
+  "title": "Class 12 Mock Test 04",
+  "course": "class12",
+  "minutes": 60,
+  "questions": [
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Point P=(4, 1, 5) and line r=(1, 5, 3)+t(2, 1, 5) are given. Find the squared perpendicular distance from P to the line.",
+      "options": [
+        "29",
+        "121/5",
+        "287/5",
+        "726"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Foot F=A+td satisfies (P−A−td)·d=0, so t=2/5. Thus F=(9/5, 27/5, 5) and distance squared |P−F|²=121/5.\n\nShort trick: Use |(P−A)×d|²/|d|² for squared point-to-line distance.",
+      "id": "c12-mock-04-q01"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "For f(x)=x³/3−(16/2)x²+55x+6, subtract its local minimum value from its local maximum value.",
+      "options": [
+        "72",
+        "37",
+        "36",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Differentiate: f′=(x−5)(x−11). Sign changes + to − at x=5, and − to + at x=11. Thus the required difference is f(5)−f(11)=36. Alternatively integrate −f′ over [5,11].\n\nShort trick: The drop between stationary points of a cubic with f′=(x−a)(x−b) is (b−a)³/6.",
+      "id": "c12-mock-04-q02"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "For x>0, xy′+5y=x^6 and y(1)=7. Find y(2).",
+      "options": [
+        "64/11",
+        "531/88",
+        "7/32",
+        "141/11"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Divide by x: y′+(5/x)y=x^5. Integrating factor x^5. Thus (x^5y)′=x^10, and y=x^6/11+C/x^5. Use y(1)=7, so C=76/11. At x=2, y=531/88.\n\nShort trick: Use the integrating factor x^a; the initial condition at x=1 simplifies C.",
+      "id": "c12-mock-04-q03"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "On a 8-element set A containing distinct a,b, how many equivalence relations have exactly two equivalence classes with a and b in different classes?",
+      "options": [
+        "127",
+        "128",
+        "64",
+        "63"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: An equivalence relation is determined by its partition. Label the two classes by the elements a and b, forcing both to be nonempty. Each of the remaining 6 elements independently joins either class. Number=64. No division by 2 is needed because a and b label the classes.\n\nShort trick: Label classes using the distinguished elements before assigning the rest.",
+      "id": "c12-mock-04-q04"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the area enclosed by y=x² and y=14x−40.",
+      "options": [
+        "36",
+        "72",
+        "35",
+        "37"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Intersection equation x²−14x+40=0 has roots 4,10. Between them, line lies above parabola since gap=(x−4)(10−x). Integrate gap between 4 and 10: area=36 square units.\n\nShort trick: For a monic quadratic gap (x−a)(b−x), the enclosed area is (b−a)³/6.",
+      "id": "c12-mock-04-q05"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Boxes I and II are chosen with probabilities in ratio 5:1. Box I contains 6 red and 3 blue balls; Box II contains 7 red and 5 blue balls. From the chosen box, two balls are drawn without replacement. Given both are red, find P(Box I was chosen).",
+      "options": [
+        "5/6",
+        "275/317",
+        "5/12",
+        "55/97"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Prior P(I)=5/6, P(II)=1/6. Red-pair likelihoods are C(6,2)/C(9,2)=5/12 and C(7,2)/C(12,2)=7/22. Bayes gives P(I|RR)=(5/6·5/12)/[(5/6·5/12)+(1/6·7/22)]=275/317.\n\nShort trick: Combine each prior with its full likelihood, then normalize; without replacement means dependent draws.",
+      "id": "c12-mock-04-q06"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Evaluate sin(arcsin(5/8)+arccos(3/5)).",
+      "options": [
+        "3/8",
+        "√(39)/10",
+        "3/8 + √(39)/10",
+        "3/8 − √(39)/10"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Take α=arcsin(5/8) and β=arccos(3/5), both acute. Then sinα=5/8, cosα=√(1−(5/8)²), cosβ=3/5, sinβ=√(1−(3/5)²). Apply the sine-addition formula: sinαcosβ+cosαsinβ=3/8 + √(39)/10.\n\nShort trick: Use principal ranges to choose the positive square roots before adding angles.",
+      "id": "c12-mock-04-q07"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "A={1, 2, 3, 4, 5, 6, 7}. How many bijections f:A→A satisfy f(1)≠1 and f(2)≠2?",
+      "options": [
+        "4320",
+        "3720",
+        "3600",
+        "120"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: All bijections: 7!. Fixing f(1)=1 leaves (6)! and fixing f(2)=2 also leaves (6)!. The overlap fixes both and leaves (5)!. Inclusion–exclusion: 7!−2(6)!+(5)!=3720.\n\nShort trick: Use inclusion–exclusion on the forbidden fixed points.",
+      "id": "c12-mock-04-q08"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "Given dy/dx=5x(y+1), y(0)=6. Find y(1).",
+      "options": [
+        "6·exp(5/2)",
+        "−1 + 7·exp(5)",
+        "7·exp(5/2)",
+        "−1 + 7·exp(5/2)"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Separate: dy/(y+1)=5x dx. Integrate to ln|y+1|=5x²/2+C. The initial condition fixes y+1=(6+1)exp(5x²/2), since y(0)+1>0. At x=1 subtract 1, obtaining −1 + 7·exp(5/2).\n\nShort trick: Separate y+1 as one variable, then use the initial value to determine the multiplicative constant.",
+      "id": "c12-mock-04-q09"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Express arctan(5)+arctan(5/4) as a single principal arctan plus an integer multiple of π.",
+      "options": [
+        "π−arctan(−25/21)",
+        "−π+arctan(−25/21)",
+        "π+arctan(−25/21)",
+        "arctan(−25/21)"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Both arctangents lie in (0,π/2), and the product 25/4>1. Thus their sum lies in (π/2,π). Tangent of the sum is (5+5/4)/(1−25/4)=−25/21<0. Principal arctan of that is negative, so add π: π+arctan(−25/21).\n\nShort trick: Check the quadrant before using the tangent addition formula.",
+      "id": "c12-mock-04-q10"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "Maximise Z=3x+4y subject to x+2y≤19, 2x+y≤20, x,y≥0.",
+      "options": [
+        "38",
+        "78",
+        "45",
+        "30"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Find corner points by intersecting the boundary lines: (0, 0), (0, 19/2), (7, 6), (10, 0). Compute Z at each: 0, 38, 45, 30. Largest is 45, since the feasible polygon is closed and bounded.\n\nShort trick: Use the intersection of active constraints and check axis vertices, not just one line.",
+      "id": "c12-mock-04-q11"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Independent events A,B have P(A)=5/8 and P(B)=3/5. Find P(A∩B | A∪B).",
+      "options": [
+        "15/49",
+        "3/8",
+        "17/20",
+        "15/34"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Independence gives P(A∩B)=pq=3/8. Union probability=p+q−pq=17/20. Since the intersection is a subset of the union, conditional probability is their ratio, 15/34.\n\nShort trick: For C⊆D, P(C|D)=P(C)/P(D).",
+      "id": "c12-mock-04-q12"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "For u=(5, 1, 2) and v=(1, 6, −1), find the squared length of the orthogonal projection of u onto v.",
+      "options": [
+        "27/10",
+        "9/38",
+        "81/38",
+        "81"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Scalar projection of u on v is (u·v)/|v|. Dot product=9 and |v|²=38. Squared length=(u·v)²/|v|²=81/38.\n\nShort trick: Projection vector=(u·v)v/|v|²; its squared norm cancels one factor |v|².",
+      "id": "c12-mock-04-q13"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[5, 1; 2, 6] and B=A²−11A. Find B₁₁+B₂₂.",
+      "options": [
+        "0",
+        "−56",
+        "56",
+        "−28"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Multiply A by itself; its trace coefficient is 11. Direct multiplication gives A²−11A=−det(A)I, with det(A)=28. Thus both diagonal entries are −28; their sum is -56.\n\nShort trick: For a 2×2 matrix, A²−tr(A)A=−det(A)I (can be checked by multiplication).",
+      "id": "c12-mock-04-q14"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "For f(x)=√(x²+5x+6), find f″(1).",
+      "options": [
+        "−√(3)/288",
+        "√(3)/288",
+        "7·√(3)/12",
+        "√(3)/6"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: f′=(2x+5)/[2√(x²+5x+6)]. Differentiate: f″=1/√g−(2x+5)²/(4g^(3/2)), with g=x²+5x+6. At x=1, g=12; combine to obtain −√(3)/288.\n\nShort trick: For √g, f″=(2gg″−(g′)²)/(4g^(3/2)); here g is quadratic.",
+      "id": "c12-mock-04-q15"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Find the difference between the absolute maximum and absolute minimum of f(x)=x³−(18)x²+105x on [4,8].",
+      "options": [
+        "200",
+        "4",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: f′=3(x−5)(x−7). Test both stationary points and interval endpoints: x=4, 5, 7, 8 give values 196, 200, 196, 200. Largest minus smallest = 200−(196)=4.\n\nShort trick: Absolute extrema on a compact interval require testing both endpoints as well as stationary points.",
+      "id": "c12-mock-04-q16"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x ln(x²+5) dx.",
+      "options": [
+        "−5·ln(5)/2 − 1/2 + 3·ln(6)",
+        "ln(6)/2",
+        "−5·ln(5)/2 + 3·ln(6)",
+        "−5·ln(5) − 1 + 6·ln(6)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Put u=x²+5, du=2x dx. Bounds 5 to 6; I=½∫ln u du. Use integration by parts, ∫ln u du=u ln u−u. Evaluating gives −5·ln(5)/2 − 1/2 + 3·ln(6).\n\nShort trick: Substitution reduces the integrand to ln u; integrate by parts once.",
+      "id": "c12-mock-04-q17"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[5, 1; 2, 7]. Compute tr(A³) without expanding its cube.",
+      "options": [
+        "540",
+        "936",
+        "1728",
+        "35937"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: For any 2×2 A, direct multiplication gives A²−tr(A)A+det(A)I=0. Multiply by A and take traces: tr(A³)=tr(A)tr(A²)−det(A)tr(A). Also tr(A²)=tr(A)²−2det(A). Substitute trace=12, determinant=33: result=540.\n\nShort trick: A 2×2 characteristic identity reduces high powers to A and I.",
+      "id": "c12-mock-04-q18"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x² exp(5x) dx.",
+      "options": [
+        "2/125 + 17·exp(5)/125",
+        "exp(5)/5",
+        "1/25 + 4·exp(5)/25",
+        "−2/125 + 17·exp(5)/125"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Integrate by parts twice. First ∫x²e^(ax)dx=x²e^(ax)/a−(2/a)∫xe^(ax)dx. The inner integral=e^(ax)(ax−1)/a². Therefore primitive=e^(ax)(a²x²−2ax+2)/a³, with a=5. Evaluating 1 minus 0 gives −2/125 + 17·exp(5)/125.\n\nShort trick: Repeated integration by parts reduces the polynomial degree by one each time.",
+      "id": "c12-mock-04-q19"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "Let f(x)=(x^6−15625)/(x−5) for x≠5, and f(5)=c. If f is continuous at 5, evaluate c+f′(5).",
+      "options": [
+        "37500",
+        "28125",
+        "9375",
+        "18750"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Factor x^6−5^6. After dividing by x−5, the quotient is a polynomial of 6 terms. At 5, each contributes 3125, so c=18750. Differentiating that polynomial and evaluating at 5 gives (1+⋯+(6−1))·5^4=9375. Sum=28125.\n\nShort trick: The extended difference quotient has value p a^(p−1) and derivative p(p−1)a^(p−2)/2.",
+      "id": "c12-mock-04-q20"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Positive x,y satisfy x+y=16. Find the maximum of xy².",
+      "options": [
+        "16384/27",
+        "8192/27",
+        "512",
+        "16411/27"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: With y=16−x, F=x(16−x)² on [0,16]. F′=(16−x)(16−3x). Interior critical point x=16/3, y=32/3. F increases before and decreases after that point; endpoints give 0. Max=16384/27.\n\nShort trick: Weighted product x·y² is optimized at y=2x for a fixed sum.",
+      "id": "c12-mock-04-q21"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x³/(x²+5)² dx.",
+      "options": [
+        "−1/6 + ln(6/5)",
+        "ln(6/5)/2",
+        "1/12 + ln(6/5)/2",
+        "−1/12 + ln(6/5)/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Substitute u=x²+5, so x³dx=(u−5)du/2. Limits 5 to 6. Integral=½∫(1/u−5/u²)du=½[ln u+5/u] at the endpoints. Result=−1/12 + ln(6/5)/2.\n\nShort trick: Rewrite x² as u−a after substituting u=x²+a; this yields two elementary integrals.",
+      "id": "c12-mock-04-q22"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "Evaluate determinant [1, 5, 25; 1, 10, 100; 1, 16, 256] using row operations.",
+      "options": [
+        "55",
+        "−330",
+        "800",
+        "330"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Subtract row 1 from rows 2 and 3. Factor 5 and 11, using b²−a²=(b−a)(b+a). The residual 2×2 determinant is (16+5)−(10+5)=6. Product=330.\n\nShort trick: Vandermonde structure: factor each pairwise difference exactly once.",
+      "id": "c12-mock-04-q23"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the total bounded area between y=x² and y=5|x|.",
+      "options": [
+        "25",
+        "250/3",
+        "125/6",
+        "125/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Intersections are x=−5,0,5. The two lobes are symmetric, and on [0,5] the upper curve is y=5x. Therefore total area = 2∫₀^5(5x−x²)dx = 2(5³/2−5³/3)=125/3.\n\nShort trick: Exploit even symmetry and integrate just the positive-x lobe.",
+      "id": "c12-mock-04-q24"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "f(x)=x²+7x+6 for x≤5 and mx+n for x>5. If f is differentiable at 5, find m+n.",
+      "options": [
+        "17",
+        "−2",
+        "−19",
+        "23"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Equal derivatives at x=5: m=2·5+7=17. Continuity gives 5²+7·5+6=m·5+n, hence n=-19. Their sum = -2.\n\nShort trick: Match the slopes first, then match function values at the join.",
+      "id": "c12-mock-04-q25"
+    },
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Find the shortest distance between lines r=(1, 5, 0)+λ(1, 2, 0) and r=(7, 1, 3)+μ(0, 1, 5).",
+      "options": [
+        "83·√(14)/42",
+        "83",
+        "83/126",
+        "√(61)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Common perpendicular direction d×e=(10, −5, 1)≠0. Project displacement B−A=(6, −4, 3) onto it. Numerator absolute triple product=83, denominator |d×e|=√(126). Distance=83·√(14)/42.\n\nShort trick: Shortest distance of skew lines is the absolute scalar projection onto their common normal.",
+      "id": "c12-mock-04-q26"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "For which k does x+y+z=6, x+(k−5)y+2z=8, x+2y+(k−5)z=4 have infinitely many solutions?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Subtract the first equation from each of the last two. The determinant is (k−5−1)²−1=(k−5)(k−7), so singular values are 5 and 7. At k=5, reduced coefficient rows are negatives and RHS 2,−2 is compatible. At k=7, rows agree but RHS do not. Thus k=5, rank 2<3.\n\nShort trick: A zero determinant is necessary; check consistency at each singular value.",
+      "id": "c12-mock-04-q27"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[1, 5; 0, 2]. Find the entry in row 1, column 2 of A^6.",
+      "options": [
+        "63",
+        "320",
+        "30",
+        "315"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Induction gives A^r=[[1,5(2^r−1)],[0,2^r]]: multiplying by A updates the off-diagonal entry to 5+2·old. At r=6, entry=5(2^6−1)=315.\n\nShort trick: For a triangular matrix, the off-diagonal term is a geometric sum.",
+      "id": "c12-mock-04-q28"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "Minimise Z=3x+4y subject to x+2y≥17, 2x+y≥16, x,y≥0.",
+      "options": [
+        "33/2",
+        "64",
+        "39",
+        "115"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Feasible region is above both lines in the first quadrant. Boundary vertices are (0, 16), (5, 6), (17, 0), with Z values 64, 39, 51. Because both objective coefficients are positive, sublevel sets Z≤c in the first quadrant are bounded; the minimum occurs at a vertex. Least=39.\n\nShort trick: Unbounded feasible region can still have a finite minimum if objective increases along unbounded rays.",
+      "id": "c12-mock-04-q29"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "Three adjacent edges of a parallelepiped are u=(5, 1, 0), v=(1, 6, 2), w=(2, −1, 5). Find its volume.",
+      "options": [
+        "159",
+        "945",
+        "11",
+        "53/2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Volume=|[u v w]|=|(u×v)·w|. Compute u×v=(2, −10, 29). Dot with w gives 159; take absolute value 159.\n\nShort trick: Scalar triple product gives parallelepiped volume; divide by 6 only for a tetrahedron.",
+      "id": "c12-mock-04-q30"
+    }
+  ]
+}

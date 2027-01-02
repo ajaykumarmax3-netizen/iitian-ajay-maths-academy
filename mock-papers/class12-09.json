@@ -1,0 +1,398 @@
+{
+  "id": "class12-09",
+  "title": "Class 12 Mock Test 09",
+  "course": "class12",
+  "minutes": 60,
+  "questions": [
+    {
+      "topic": "Determinants",
+      "prompt": "The triangle with vertices (5,0), (0,6), (t,t) has area 30 square units. If t>0, find t.",
+      "options": [
+        "30/11",
+        "90/11",
+        "−30/11",
+        "60/11"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Twice the area is |det([[5,0,1],[0,6,1],[t,t,1]])|=|30−11t|. Set equal to 60. Two possibilities give t=90/11 or −30/11. Positivity selects 90/11.\n\nShort trick: Solve the absolute determinant equation, then use the sign condition.",
+      "id": "c12-mock-09-q01"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "Find f′(1) for f(x)=arctan[5x/(1−6x²)].",
+      "options": [
+        "1/26",
+        "7/10",
+        "−25/74",
+        "1/10"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Let u=5x/(1−6x²). Quotient rule gives u′=5(1+6x²)/(1−6x²)². Since f′=u′/(1+u²), cancel the common squared denominator: f′=5(1+6x²)/[(1−6x²)²+25x²]. Substitute x=1, where the original denominator is nonzero, giving 7/10.\n\nShort trick: Simplify u′/(1+u²) algebraically before substituting to avoid complex fractions.",
+      "id": "c12-mock-09-q02"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "Maximise Z=3x+2y subject to x+y≤10, 2x+y≤13, x≤5, x,y≥0.",
+      "options": [
+        "35",
+        "23",
+        "39",
+        "20"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Intersect all boundary pairs and discard infeasible intersections. Feasible vertices: (0, 0), (0, 10), (3, 7), (5, 0), (5, 3). Z at these is 0, 20, 23, 15, 21. Since convex polygon is bounded, maximum is 23.\n\nShort trick: A third constraint can cut off the old optimum; verify each candidate against every inequality.",
+      "id": "c12-mock-09-q03"
+    },
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Lines pass through P=(5, 1, 2), Q=(7, 4, 1) and R=(1, 5, 3), S=(3, 6, 7), respectively. Find cos²θ for the angle θ between these lines.",
+      "options": [
+        "95/98",
+        "√(6)/14",
+        "3/98",
+        "1/98"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Directions are Q−P=(2, 3, −1) and S−R=(2, 1, 4). cos²θ=(d·e)²/(|d|²|e|²)=3²/(14·21)=3/98.\n\nShort trick: Use direction differences, then square the dot-product ratio; the acute/obtuse convention no longer matters.",
+      "id": "c12-mock-09-q04"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "For u=(5, 1, 2), v=(1, 5, −1), determine the minimum possible value of |u+kv|² over all real k.",
+      "options": [
+        "64/27",
+        "30",
+        "746/27",
+        "57"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Expand |u+kv|²=|v|²k²+2(u·v)k+|u|². It is strictly convex because |v|²=27>0. Complete the square; its minimum occurs at k=−(u·v)/|v|²=−8/27. Value=|u|²−(u·v)²/|v|²=746/27.\n\nShort trick: At the minimizing k, u+kv is perpendicular to v; its squared length is the squared perpendicular component of u.",
+      "id": "c12-mock-09-q05"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "A=[5, 1, 0; 0, 6, 1; 1, 0, 7]. Matrix B is formed by adding 3 times row 1 to row 2, interchanging rows 1 and 3, then multiplying row 2 by −2. Find det B.",
+      "options": [
+        "1266",
+        "−422",
+        "422",
+        "211"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Adding a row multiple does not affect determinant. Interchanging two rows changes its sign, and multiplying one row by −2 multiplies determinant by −2. Net factor +2. Compute det A=211 (diagonal product plus 1), so det B=422.\n\nShort trick: Track determinant multipliers through row operations instead of recomputing the full matrix.",
+      "id": "c12-mock-09-q06"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "Let f(x)=(5x+9)/(1−5x) and g(x)=5x+4. For the composition on its natural real domain, solve (f∘g)(x)=6.",
+      "options": [
+        "−143/175",
+        "137/175",
+        "−3/35",
+        "−3/155"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: First let u=g(x). Equation (5u+9)/(1−5u)=6 gives u=(6−9)/(5+5·6)=−3/35. It is not the forbidden value 1/5. Now 5x+4=u, so x=−143/175.\n\nShort trick: Undo the outer function first, then the inner; rejected denominators must be checked.",
+      "id": "c12-mock-09-q07"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x²/(x+5) dx.",
+      "options": [
+        "−9/2 + 5·ln(6/5)",
+        "1/2 + 25·ln(6/5)",
+        "−25·ln(6/5) − 9/2",
+        "−9/2 + 25·ln(6/5)"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Polynomial division gives x²/(x+5)=x−5+25/(x+5). Integrate term by term on [0,1]: 1/2−5+25ln[(5+1)/5]=−9/2 + 25·ln(6/5).\n\nShort trick: Divide an improper rational function before partial fractions or substitution.",
+      "id": "c12-mock-09-q08"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Find the unique real x satisfying arcsin(x)=2arctan(5/8).",
+      "options": [
+        "39/89",
+        "5/8",
+        "80/89",
+        "80/39"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Since 0<5/8<1, arctan(5/8)∈(0,π/4), and twice this is inside the principal arcsin range. Take sine: x=sin(2θ)=2tanθ/(1+tan²θ)=80/89. The range check ensures the solution is valid and unique.\n\nShort trick: Never apply sin to an inverse-sine equation without confirming the intended angle is principal.",
+      "id": "c12-mock-09-q09"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "Let f(x)=5x+k and g(x)=7x+6 on ℝ. Find k for which f∘g=g∘f on all of ℝ.",
+      "options": [
+        "6",
+        "9",
+        "4",
+        "30/7"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Compute f(g(x))=35x+30+k, and g(f(x))=35x+7k+6. Slopes already match. Equality of constants requires (7−1)k=(5−1)·6, yielding 4.\n\nShort trick: For affine compositions, commutativity reduces to matching the constant terms.",
+      "id": "c12-mock-09-q10"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "For A=[5, 1; 1, 6], let X be a 2×2 matrix satisfying AX=[31, 17; 12, 44]. Find tr(X).",
+      "options": [
+        "3",
+        "13",
+        "11",
+        "75"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: det A=29≠0, hence X=A⁻¹·[31, 17; 12, 44]. Using A⁻¹=adj(A)/det(A) yields X=[6, 2; 1, 7]. Sum of its diagonal elements is 13.\n\nShort trick: Solve AX=B by multiplying by A⁻¹ on the left, not on the right.",
+      "id": "c12-mock-09-q11"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "If y=(x²+5)^(6x), evaluate y′/y at x=1.",
+      "options": [
+        "2 + 6·ln(6)",
+        "ln(6) + 2",
+        "6·ln(6)",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Since x²+5>0, ln y=6x ln(x²+5). Differentiate by product and chain rules: y′/y=6ln(x²+5)+12x²/(x²+5). At x=1 obtain 2 + 6·ln(6).\n\nShort trick: When both base and exponent vary, logarithmic differentiation needs two terms.",
+      "id": "c12-mock-09-q12"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the area enclosed by x=y², x=5y and the horizontal line y=1, in the region 1≤y≤5.",
+      "options": [
+        "56/3",
+        "112/3",
+        "125/6",
+        "25/2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The curves intersect at y=0 and y=5; the given region uses 1≤y≤5. With horizontal strips, right-hand x=5y, left-hand x=y². Area=∫₁^5(5y−y²)dy=[5y²/2−y³/3]₁^5=56/3.\n\nShort trick: Integrate right minus left with respect to y when curves are given as x=f(y).",
+      "id": "c12-mock-09-q13"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "For k>0, maximise Z=kx+y subject to 4x+y≤26, 5x+y≤31, x,y≥0. Find the sum of the distinct k values for which the maximum is attained at infinitely many points.",
+      "options": [
+        "20",
+        "4",
+        "9",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The two sloping boundary segments meet at (5,6), in the first quadrant. They are both active edges, each with nonzero length. A linear objective has infinitely many maxima exactly when its level lines coincide with an optimal edge. For k>0, the only possible optimal edges are these two sloping edges; therefore k=4 or 5. Their sum=9.\n\nShort trick: The coefficients of an objective giving multiple optima must be proportional to an active edge normal.",
+      "id": "c12-mock-09-q14"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 6 of x^5/[x^5+(6−x)^5] dx.",
+      "options": [
+        "6/5",
+        "3",
+        "6",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Let I be the integral. Substitute t=6−x: I=∫₀^6 (6−t)^5/[t^5+(6−t)^5]dt. Adding the original and transformed integral gives 2I=∫₀^61 dx=6. So I=3.\n\nShort trick: If f(x)+f(a−x)=1, then its integral from 0 to a is a/2.",
+      "id": "c12-mock-09-q15"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of 1/[(x+5)(x+7)] dx.",
+      "options": [
+        "ln(21/20)/2",
+        "−ln(21/20)/2",
+        "ln(21/20)",
+        "ln(3/4)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Partial fractions give 1/[(7−5)]·[1/(x+5)−1/(x+7)]. Integrate as [ln((x+5)/(x+7))]/2. Subtract endpoints 1 and 0, giving ln(21/20)/2.\n\nShort trick: Use logarithms of the ratio and combine definite endpoint terms into one logarithm.",
+      "id": "c12-mock-09-q16"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the combined area of all bounded regions between y=x(x−5)(x−8) and the x-axis.",
+      "options": [
+        "117/4",
+        "1375/12",
+        "863/6",
+        "256/3"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Roots 0,5,8 split the curve into two bounded lobes. The cubic is positive on (0,5) and negative on (5,8). Primitive F=x⁴/4−(13)x³/3+40x²/2. First area=1375/12, second=117/4. Add=863/6.\n\nShort trick: Split at every zero and integrate absolute area rather than the signed total.",
+      "id": "c12-mock-09-q17"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "Solve for y(1) if y′+5y=6exp(−5x) and y(0)=7.",
+      "options": [
+        "7·exp(−5)",
+        "13·exp(−5)",
+        "7·exp(−5) + 6",
+        "6·exp(−5)"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: IF=exp(5x). Multiplying yields d[y exp(5x)]/dx=6. Integrate: y exp(5x)=6x+C. At x=0 C=7; hence y(1)=(6+7)exp(−5)=13·exp(−5).\n\nShort trick: When RHS is reciprocal of the integrating factor, multiplication makes the integral elementary.",
+      "id": "c12-mock-09-q18"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Evaluate arcsin(sin(13·π/12)) + arccos(cos(35·π/18)).",
+      "options": [
+        "109·π/36",
+        "5·π/36",
+        "π/36",
+        "−π/36"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: First angle lies in (π,3π/2), hence principal arcsin(sin θ)=π−θ=−π/12. The second angle lies in (π,2π); principal arccos(cos φ)=2π−φ=π/18. Add: −π/36.\n\nShort trick: Fold each angle into its own principal range; arcsin and arccos have different ranges.",
+      "id": "c12-mock-09-q19"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "Find |u+v|²|u−v|²−[(u+v)·(u−v)]² for u=(5, 1, 2), v=(1, 6, −1).",
+      "options": [
+        "2118",
+        "1140",
+        "1059",
+        "4236"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Use Lagrange’s identity: the expression equals |(u+v)×(u−v)|². Bilinearity and v×u=−u×v give −2u×v. Since u×v=(−13, 7, 29), the squared magnitude is 4·1059=4236.\n\nShort trick: Recognize the Lagrange identity, then simplify the cross product before calculating.",
+      "id": "c12-mock-09-q20"
+    },
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Lines r=(1, 5, 0)+λ(2, 1, 1) and r=(6, 18, −8)+μ(1, −1, 2) intersect at P. Find OP².",
+      "options": [
+        "26",
+        "424",
+        "326",
+        "30"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Equate components: A+λd=B+μe. Solving the first two equations gives λ=6, μ=7. The third agrees, so P=(13, 11, 6). Then OP²=sum of coordinate squares=326.\n\nShort trick: Solve two component equations, and verify the unused equation before calculating the intersection.",
+      "id": "c12-mock-09-q21"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Given A=[5, 6; 12, 6], decompose A=S+K with S symmetric and K skew-symmetric. Find tr(K²).",
+      "options": [
+        "−18",
+        "72",
+        "18",
+        "−3"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: K=(A−Aᵀ)/2=[0, −3; 3, 0]. If its upper-right entry is t=−3, then K²=−t²I. Hence the sum of diagonal entries is −2t²=−18.\n\nShort trick: Square the standard 2×2 skew-symmetric form rather than squaring a general matrix.",
+      "id": "c12-mock-09-q22"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Find the least real k such that f(x)=x³−15x²+3kx is nondecreasing on ℝ.",
+      "options": [
+        "25",
+        "5",
+        "26",
+        "−25"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Derivative f′=3(x²−10x+k)=3[(x−5)²+k−25]. Nondecreasing everywhere requires f′≥0 everywhere. The minimum derivative occurs at x=5; inequality gives k≥25. Least k=25.\n\nShort trick: Complete the square in the derivative and impose its global minimum ≥0.",
+      "id": "c12-mock-09-q23"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "For x≥1, dy/dx=y/x−5(y/x)², y(1)=1. Determine y(e).",
+      "options": [
+        "e/4",
+        "e/6",
+        "0.166666666666667",
+        "6·e"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Set v=y/x, so y′=v+xv′. Equation reduces to xv′=−5v². Integrate dv/v²=−5dx/x: −1/v=−5ln x+C. Since v(1)=1, 1/v=1+5ln x. Therefore y=x/(1+5ln x), giving y(e)=e/6.\n\nShort trick: For homogeneous y′=F(y/x), put y=vx and cancel the linear v term.",
+      "id": "c12-mock-09-q24"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "A=[5, 1, 2; 0, 6, 3; 1, 0, 7]. Find det(adj A).",
+      "options": [
+        "40401",
+        "−40401",
+        "201",
+        "8120601"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Compute det(A) by expansion: 201. From A·adj(A)=det(A)I, take determinants: det(A)det(adj A)=det(A)³. A is nonsingular, so det(adj A)=det(A)²=40401.\n\nShort trick: For an n×n nonsingular matrix, det(adj A)=det(A)^(n−1).",
+      "id": "c12-mock-09-q25"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Random variable X takes values 0,1,3 with probabilities in the ratio 5:6:7. Find Var(X).",
+      "options": [
+        "23/6",
+        "19/12",
+        "7/3",
+        "3/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Normalize probabilities by their sum 18: P(0)=5/18, P(1)=1/3, P(3)=7/18. E(X)=3/2, E(X²)=23/6. Variance = E(X²)−[E(X)]² = 19/12.\n\nShort trick: Normalize first, then calculate the first two raw moments.",
+      "id": "c12-mock-09-q26"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "In 7 independent trials, success probability per trial is 5/8. Given at least one success occurred, find the probability of exactly two successes.",
+      "options": [
+        "2094965/2097152",
+        "127575/2097152",
+        "5103/418993",
+        "25515/418993"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: If X counts successes, P(X=2)=C(7,2)p²(1−p)^(7−2)=127575/2097152. Since X=2 implies X≥1, conditional probability = P(X=2)/P(X≥1). Denominator 1−(1−p)^7=2094965/2097152. Ratio=25515/418993.\n\nShort trick: Conditioning on a nonzero binomial count means divide by one minus its zero probability.",
+      "id": "c12-mock-09-q27"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "An urn has 7 red and 6 blue balls. Two are drawn uniformly without replacement. Given that at least one is red, find the probability both are red.",
+      "options": [
+        "7/26",
+        "7/13",
+        "1/2",
+        "1/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The conditioning event excludes the all-blue pairs: total eligible unordered pairs=C(13,2)−C(6,2). Both red gives C(7,2). Divide these counts to obtain 1/3.\n\nShort trick: Condition on the restricted sample space, not on the original total.",
+      "id": "c12-mock-09-q28"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Find the perpendicular distance from the origin to the tangent to y=x²+6 at x=5.",
+      "options": [
+        "√(101)",
+        "19",
+        "31·√(101)/101",
+        "19·√(101)/101"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: y′=2x, so slope at x=5 is 10. Point is (5, 31). Tangent y=10x+(-19), or 10x−y+(-19)=0. Distance from origin = |-19|/√(101)=19·√(101)/101.\n\nShort trick: Compute the tangent intercept by y₀−mx₀, then use point-to-line distance.",
+      "id": "c12-mock-09-q29"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the area under the upper half of the ellipse x²/25+y²/36=1 between x=0 and x=5/2.",
+      "options": [
+        "15·√(3)/4",
+        "15·π/2",
+        "5·π/2",
+        "15·√(3)/4 + 5·π/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Upper branch y=6√(1−x²/25). Set x=5sinθ; dx=5cosθ dθ, bounds θ=0 to π/6. Area=30∫₀^(π/6)cos²θ dθ=30[θ/2+sin2θ/4] evaluated at π/6, yielding 15·√(3)/4 + 5·π/2.\n\nShort trick: Use x=a sinθ on an ellipse to reduce the area integral to cos²θ.",
+      "id": "c12-mock-09-q30"
+    }
+  ]
+}

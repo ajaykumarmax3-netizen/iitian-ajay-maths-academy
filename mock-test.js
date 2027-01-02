@@ -1,13 +1,19 @@
 "use strict";
 (() => {
   const MAX=100, MINUTES=2, BATCH=50;
-  const FIXED=Object.freeze(Array.from({length:10},(_,i)=>Object.freeze({id:"class11-"+String(i+1).padStart(2,"0"),title:"Class 11 Mock Test "+String(i+1).padStart(2,"0"),course:"class11",minutes:60,count:30})));
+  const FIXED=Object.freeze([
+    {course:"class11",name:"Class 11",prefix:"c11",chapters:14},
+    {course:"class12",name:"Class 12",prefix:"c12",chapters:13}
+  ].flatMap(group=>Array.from({length:10},(_,i)=>{
+    const number=String(i+1).padStart(2,"0");
+    return Object.freeze({id:group.course+"-"+number,title:group.name+" Mock Test "+number,course:group.course,questionPrefix:group.prefix,chapters:group.chapters,minutes:60,count:30});
+  })));
   const fixedSpec=(id,course)=>FIXED.find(p=>p.id===id&&p.course===course)||null;
   function validatePaper(raw,spec,topics){
-    if(!spec||!raw||raw.id!==spec.id||raw.title!==spec.title||raw.course!==spec.course||raw.minutes!==spec.minutes||!Array.isArray(raw.questions)||raw.questions.length!==spec.count||topics.length!==14)throw Error("Invalid fixed test paper.");
+    if(!spec||!raw||raw.id!==spec.id||raw.title!==spec.title||raw.course!==spec.course||raw.minutes!==spec.minutes||!Array.isArray(raw.questions)||raw.questions.length!==spec.count||topics.length!==spec.chapters)throw Error("Invalid fixed test paper.");
     const seen=new Set(),prompts=new Set(),coverage=new Map();
     for(const q of raw.questions){
-      if(!q||typeof q.id!=="string"||!q.id.startsWith("c11-mock-"+spec.id.slice(-2)+"-q")||seen.has(q.id)||typeof q.prompt!=="string"||!q.prompt.trim()||prompts.has(q.prompt.trim())||!topics.includes(q.topic)||!Array.isArray(q.options)||q.options.length!==4||q.options.some(v=>typeof v!=="string"||!v.trim())||new Set(q.options).size!==4||!Number.isInteger(q.correct_index)||q.correct_index<0||q.correct_index>3||typeof q.explanation!=="string"||!q.explanation.includes("Solution:")||!q.explanation.includes("Short trick:"))throw Error("Invalid question in fixed test paper.");
+      if(!q||typeof q.id!=="string"||!q.id.startsWith(spec.questionPrefix+"-mock-"+spec.id.slice(-2)+"-q")||seen.has(q.id)||typeof q.prompt!=="string"||!q.prompt.trim()||prompts.has(q.prompt.trim())||!topics.includes(q.topic)||!Array.isArray(q.options)||q.options.length!==4||q.options.some(v=>typeof v!=="string"||!v.trim())||new Set(q.options).size!==4||!Number.isInteger(q.correct_index)||q.correct_index<0||q.correct_index>3||typeof q.explanation!=="string"||!q.explanation.includes("Solution:")||!q.explanation.includes("Short trick:"))throw Error("Invalid question in fixed test paper.");
       seen.add(q.id);prompts.add(q.prompt.trim());coverage.set(q.topic,(coverage.get(q.topic)||0)+1);
     }
     if(topics.some(t=>(coverage.get(t)||0)<2))throw Error("Incomplete fixed paper coverage.");
@@ -70,6 +76,7 @@
     paperSelect.value=choices.some(p=>p.id===preferred)?preferred:"";
     paperSelect.disabled=!choices.length;
     paperField.hidden=!choices.length;paperNote.hidden=!choices.length;
+    if(choices.length)paperNote.textContent=courseNames[course.value]+": choose one of "+choices.length+" fixed, full-syllabus papers (30 questions, 60 minutes) or a random mock.";
     if(selectedFixed())marking.value="negative";
   }
   const ready=()=>!!loadedCourse&&loadedCourse===course.value&&(selectedFixed()?loadedPaper?.id===selectedFixed().id&&Number(count.value)===selectedFixed().count:!loadedPaper&&sizes(groups).includes(Number(count.value)));
@@ -86,7 +93,7 @@
     const key=++generation,c=course.value;
     const spec=selectedFixed();
     resetConfig(spec?"Loading "+spec.title+"…":"Checking published question bank…");
-    if(modeNote)modeNote.textContent=spec?"Fixed paper: all 14 Class 11 chapters, at least two questions per chapter, detailed solutions and short tricks after submission. This is an academy self-test, not an official exam. Don't refresh or close the page during the test.":"Questions are drawn across all available chapters without repeats. This is a mathematics self-test, not an official exam. Don't refresh or close the page during your test.";
+    if(modeNote)modeNote.textContent=spec?"Fixed paper: all "+spec.chapters+" chapters, at least two questions per chapter, detailed solutions and short tricks after submission. This is an academy self-test, not an official exam. Don't refresh or close the page during the test.":"Questions are drawn across all available chapters without repeats. This is a mathematics self-test, not an official exam. Don't refresh or close the page during your test.";
     accountNote();
     const topics=[...new Set((window.ACADEMY_CHAPTERS?.[c]||[]).map(x=>x[0]))];
     if(spec){
@@ -97,7 +104,7 @@
         if(key!==generation)return;
         loadedPaper=raw;loadedCourse=c;
         const option=node("option",String(spec.count));option.value=String(spec.count);count.replaceChildren(option);count.disabled=true;
-        coverage.textContent="All 14 chapters covered · "+spec.count+" questions · "+spec.minutes+" minutes.";
+        coverage.textContent="All "+spec.chapters+" chapters covered · "+spec.count+" questions · "+spec.minutes+" minutes.";
         updateConfig();
       }catch(e){if(key===generation){resetConfig("Could not load the fixed paper. Check your connection and retry.");retry.hidden=false;}}
       return;
@@ -161,7 +168,7 @@
       s={course:c,paper:paper?{id:paper.id,title:paper.title}:null,questions,answers:Array(n).fill(null),marked:new Set(),index:0,negative,full,owner,ownerInvalid:false,begun,deadline:begun+minutes*60000,done:false,interval:null};
       setup.hidden=true;session.hidden=false;result.hidden=true;buildSession();s.interval=setInterval(tick,250);tick();session.scrollIntoView({block:"start"});
     }catch(e){coverage.textContent="Unable to start: the question bank or account may have changed. Retry loading and try again.";retry.hidden=false;}
-    finally{starting=false;course.disabled=false;count.disabled=!!selectedFixed()||!sizes(groups).length;marking.disabled=false;if(paperSelect)paperSelect.disabled=course.value!=="class11";updateConfig();}
+    finally{starting=false;course.disabled=false;count.disabled=!!selectedFixed()||!sizes(groups).length;marking.disabled=false;if(paperSelect)paperSelect.disabled=!FIXED.some(p=>p.course===course.value);updateConfig();}
   });
   let ui={};
   function buildSession(){

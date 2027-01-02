@@ -1,0 +1,398 @@
+{
+  "id": "class12-02",
+  "title": "Class 12 Mock Test 02",
+  "course": "class12",
+  "minutes": 60,
+  "questions": [
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "f(x)=x²+5x+4 for x≤3 and mx+n for x>3. If f is differentiable at 3, find m+n.",
+      "options": [
+        "11",
+        "6",
+        "−5",
+        "15"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Equal derivatives at x=3: m=2·3+5=11. Continuity gives 3²+5·3+4=m·3+n, hence n=-5. Their sum = 6.\n\nShort trick: Match the slopes first, then match function values at the join.",
+      "id": "c12-mock-02-q01"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "A={1, 2, 3, 4, 5}. How many bijections f:A→A satisfy f(1)≠1 and f(2)≠2?",
+      "options": [
+        "72",
+        "96",
+        "6",
+        "78"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: All bijections: 5!. Fixing f(1)=1 leaves (4)! and fixing f(2)=2 also leaves (4)!. The overlap fixes both and leaves (3)!. Inclusion–exclusion: 5!−2(4)!+(3)!=78.\n\nShort trick: Use inclusion–exclusion on the forbidden fixed points.",
+      "id": "c12-mock-02-q02"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[3, 1; 2, 5]. Compute tr(A³) without expanding its cube.",
+      "options": [
+        "512",
+        "304",
+        "2197",
+        "200"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: For any 2×2 A, direct multiplication gives A²−tr(A)A+det(A)I=0. Multiply by A and take traces: tr(A³)=tr(A)tr(A²)−det(A)tr(A). Also tr(A²)=tr(A)²−2det(A). Substitute trace=8, determinant=13: result=200.\n\nShort trick: A 2×2 characteristic identity reduces high powers to A and I.",
+      "id": "c12-mock-02-q03"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "Let f(x)=(x^4−81)/(x−3) for x≠3, and f(3)=c. If f is continuous at 3, evaluate c+f′(3).",
+      "options": [
+        "162",
+        "108",
+        "216",
+        "54"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Factor x^4−3^4. After dividing by x−3, the quotient is a polynomial of 4 terms. At 3, each contributes 27, so c=108. Differentiating that polynomial and evaluating at 3 gives (1+⋯+(4−1))·3^2=54. Sum=162.\n\nShort trick: The extended difference quotient has value p a^(p−1) and derivative p(p−1)a^(p−2)/2.",
+      "id": "c12-mock-02-q04"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "Maximise Z=3x+4y subject to x+2y≤13, 2x+y≤14, x,y≥0.",
+      "options": [
+        "26",
+        "31",
+        "54",
+        "21"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Find corner points by intersecting the boundary lines: (0, 0), (0, 13/2), (5, 4), (7, 0). Compute Z at each: 0, 26, 31, 21. Largest is 31, since the feasible polygon is closed and bounded.\n\nShort trick: Use the intersection of active constraints and check axis vertices, not just one line.",
+      "id": "c12-mock-02-q05"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "Evaluate determinant [1, 3, 9; 1, 6, 36; 1, 10, 100] using row operations.",
+      "options": [
+        "180",
+        "−84",
+        "21",
+        "84"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Subtract row 1 from rows 2 and 3. Factor 3 and 7, using b²−a²=(b−a)(b+a). The residual 2×2 determinant is (10+3)−(6+3)=4. Product=84.\n\nShort trick: Vandermonde structure: factor each pairwise difference exactly once.",
+      "id": "c12-mock-02-q06"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Evaluate sin(arcsin(1/2)+arccos(1/2)).",
+      "options": [
+        "−1/2",
+        "1/4",
+        "3/4",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Take α=arcsin(1/2) and β=arccos(1/2), both acute. Then sinα=1/2, cosα=√(1−(1/2)²), cosβ=1/2, sinβ=√(1−(1/2)²). Apply the sine-addition formula: sinαcosβ+cosαsinβ=1.\n\nShort trick: Use principal ranges to choose the positive square roots before adding angles.",
+      "id": "c12-mock-02-q07"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[1, 3; 0, 2]. Find the entry in row 1, column 2 of A^4.",
+      "options": [
+        "12",
+        "15",
+        "45",
+        "48"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Induction gives A^r=[[1,3(2^r−1)],[0,2^r]]: multiplying by A updates the off-diagonal entry to 3+2·old. At r=4, entry=3(2^4−1)=45.\n\nShort trick: For a triangular matrix, the off-diagonal term is a geometric sum.",
+      "id": "c12-mock-02-q08"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "For u=(3, 1, 2) and v=(1, 4, −1), find the squared length of the orthogonal projection of u onto v.",
+      "options": [
+        "25",
+        "5/18",
+        "25/14",
+        "25/18"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Scalar projection of u on v is (u·v)/|v|. Dot product=5 and |v|²=18. Squared length=(u·v)²/|v|²=25/18.\n\nShort trick: Projection vector=(u·v)v/|v|²; its squared norm cancels one factor |v|².",
+      "id": "c12-mock-02-q09"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "On a 6-element set A containing distinct a,b, how many equivalence relations have exactly two equivalence classes with a and b in different classes?",
+      "options": [
+        "32",
+        "31",
+        "16",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: An equivalence relation is determined by its partition. Label the two classes by the elements a and b, forcing both to be nonempty. Each of the remaining 4 elements independently joins either class. Number=16. No division by 2 is needed because a and b label the classes.\n\nShort trick: Label classes using the distinguished elements before assigning the rest.",
+      "id": "c12-mock-02-q10"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the area enclosed by y=x² and y=8x−12.",
+      "options": [
+        "35/3",
+        "16",
+        "64/3",
+        "32/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Intersection equation x²−8x+12=0 has roots 2,6. Between them, line lies above parabola since gap=(x−2)(6−x). Integrate gap between 2 and 6: area=32/3 square units.\n\nShort trick: For a monic quadratic gap (x−a)(b−x), the enclosed area is (b−a)³/6.",
+      "id": "c12-mock-02-q11"
+    },
+    {
+      "topic": "Determinants",
+      "prompt": "For which k does x+y+z=4, x+(k−3)y+2z=6, x+2y+(k−3)z=2 have infinitely many solutions?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Subtract the first equation from each of the last two. The determinant is (k−3−1)²−1=(k−3)(k−5), so singular values are 3 and 5. At k=3, reduced coefficient rows are negatives and RHS 2,−2 is compatible. At k=5, rows agree but RHS do not. Thus k=3, rank 2<3.\n\nShort trick: A zero determinant is necessary; check consistency at each singular value.",
+      "id": "c12-mock-02-q12"
+    },
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Point P=(4, 1, 3) and line r=(1, 3, 3)+t(2, 1, 3) are given. Find the squared perpendicular distance from P to the line.",
+      "options": [
+        "197/7",
+        "13",
+        "166",
+        "83/7"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Foot F=A+td satisfies (P−A−td)·d=0, so t=2/7. Thus F=(11/7, 23/7, 27/7) and distance squared |P−F|²=83/7.\n\nShort trick: Use |(P−A)×d|²/|d|² for squared point-to-line distance.",
+      "id": "c12-mock-02-q13"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Independent events A,B have P(A)=1/2 and P(B)=1/2. Find P(A∩B | A∪B).",
+      "options": [
+        "3/4",
+        "1/3",
+        "4/3",
+        "1/4"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Independence gives P(A∩B)=pq=1/4. Union probability=p+q−pq=3/4. Since the intersection is a subset of the union, conditional probability is their ratio, 1/3.\n\nShort trick: For C⊆D, P(C|D)=P(C)/P(D).",
+      "id": "c12-mock-02-q14"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "Given dy/dx=3x(y+1), y(0)=4. Find y(1).",
+      "options": [
+        "5·exp(3/2)",
+        "−1 + 5·exp(3)",
+        "−1 + 5·exp(3/2)",
+        "4·exp(3/2)"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Separate: dy/(y+1)=3x dx. Integrate to ln|y+1|=3x²/2+C. The initial condition fixes y+1=(4+1)exp(3x²/2), since y(0)+1>0. At x=1 subtract 1, obtaining −1 + 5·exp(3/2).\n\nShort trick: Separate y+1 as one variable, then use the initial value to determine the multiplicative constant.",
+      "id": "c12-mock-02-q15"
+    },
+    {
+      "topic": "Inverse Trigonometric Functions",
+      "prompt": "Express arctan(3)+arctan(3/2) as a single principal arctan plus an integer multiple of π.",
+      "options": [
+        "π−arctan(−9/7)",
+        "π+arctan(−9/7)",
+        "−π+arctan(−9/7)",
+        "arctan(−9/7)"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Both arctangents lie in (0,π/2), and the product 9/2>1. Thus their sum lies in (π/2,π). Tangent of the sum is (3+3/2)/(1−9/2)=−9/7<0. Principal arctan of that is negative, so add π: π+arctan(−9/7).\n\nShort trick: Check the quadrant before using the tangent addition formula.",
+      "id": "c12-mock-02-q16"
+    },
+    {
+      "topic": "Continuity & Differentiability",
+      "prompt": "For f(x)=√(x²+3x+4), find f″(1).",
+      "options": [
+        "7·√(2)/128",
+        "5·√(2)/8",
+        "−7·√(2)/128",
+        "√(2)/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: f′=(2x+3)/[2√(x²+3x+4)]. Differentiate: f″=1/√g−(2x+3)²/(4g^(3/2)), with g=x²+3x+4. At x=1, g=8; combine to obtain 7·√(2)/128.\n\nShort trick: For √g, f″=(2gg″−(g′)²)/(4g^(3/2)); here g is quadratic.",
+      "id": "c12-mock-02-q17"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Boxes I and II are chosen with probabilities in ratio 3:1. Box I contains 4 red and 3 blue balls; Box II contains 5 red and 5 blue balls. From the chosen box, two balls are drawn without replacement. Given both are red, find P(Box I was chosen).",
+      "options": [
+        "9/16",
+        "27/34",
+        "2/7",
+        "3/4"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Prior P(I)=3/4, P(II)=1/4. Red-pair likelihoods are C(4,2)/C(7,2)=2/7 and C(5,2)/C(10,2)=2/9. Bayes gives P(I|RR)=(3/4·2/7)/[(3/4·2/7)+(1/4·2/9)]=27/34.\n\nShort trick: Combine each prior with its full likelihood, then normalize; without replacement means dependent draws.",
+      "id": "c12-mock-02-q18"
+    },
+    {
+      "topic": "Vector Algebra",
+      "prompt": "Three adjacent edges of a parallelepiped are u=(3, 1, 0), v=(1, 4, 2), w=(2, −1, 3). Find its volume.",
+      "options": [
+        "7",
+        "43",
+        "161",
+        "43/6"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Volume=|[u v w]|=|(u×v)·w|. Compute u×v=(2, −6, 11). Dot with w gives 43; take absolute value 43.\n\nShort trick: Scalar triple product gives parallelepiped volume; divide by 6 only for a tetrahedron.",
+      "id": "c12-mock-02-q19"
+    },
+    {
+      "topic": "Matrices",
+      "prompt": "Let A=[3, 1; 2, 4] and B=A²−7A. Find B₁₁+B₂₂.",
+      "options": [
+        "0",
+        "−20",
+        "20",
+        "−10"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Multiply A by itself; its trace coefficient is 7. Direct multiplication gives A²−7A=−det(A)I, with det(A)=10. Thus both diagonal entries are −10; their sum is -20.\n\nShort trick: For a 2×2 matrix, A²−tr(A)A=−det(A)I (can be checked by multiplication).",
+      "id": "c12-mock-02-q20"
+    },
+    {
+      "topic": "Applications of Integrals",
+      "prompt": "Find the total bounded area between y=x² and y=3|x|.",
+      "options": [
+        "10",
+        "18",
+        "9",
+        "9/2"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Intersections are x=−3,0,3. The two lobes are symmetric, and on [0,3] the upper curve is y=3x. Therefore total area = 2∫₀^3(3x−x²)dx = 2(3³/2−3³/3)=9.\n\nShort trick: Exploit even symmetry and integrate just the positive-x lobe.",
+      "id": "c12-mock-02-q21"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Find the difference between the absolute maximum and absolute minimum of f(x)=x³−(12)x²+45x on [2,6].",
+      "options": [
+        "3",
+        "54",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: f′=3(x−3)(x−5). Test both stationary points and interval endpoints: x=2, 3, 5, 6 give values 50, 54, 50, 54. Largest minus smallest = 54−(50)=4.\n\nShort trick: Absolute extrema on a compact interval require testing both endpoints as well as stationary points.",
+      "id": "c12-mock-02-q22"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x² exp(3x) dx.",
+      "options": [
+        "exp(3)/3",
+        "1/9 + 2·exp(3)/9",
+        "−2/27 + 5·exp(3)/27",
+        "2/27 + 5·exp(3)/27"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Integrate by parts twice. First ∫x²e^(ax)dx=x²e^(ax)/a−(2/a)∫xe^(ax)dx. The inner integral=e^(ax)(ax−1)/a². Therefore primitive=e^(ax)(a²x²−2ax+2)/a³, with a=3. Evaluating 1 minus 0 gives −2/27 + 5·exp(3)/27.\n\nShort trick: Repeated integration by parts reduces the polynomial degree by one each time.",
+      "id": "c12-mock-02-q23"
+    },
+    {
+      "topic": "Linear Programming",
+      "prompt": "Minimise Z=3x+4y subject to x+2y≥11, 2x+y≥10, x,y≥0.",
+      "options": [
+        "40",
+        "73",
+        "21/2",
+        "25"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Feasible region is above both lines in the first quadrant. Boundary vertices are (0, 10), (3, 4), (11, 0), with Z values 40, 25, 33. Because both objective coefficients are positive, sublevel sets Z≤c in the first quadrant are bounded; the minimum occurs at a vertex. Least=25.\n\nShort trick: Unbounded feasible region can still have a finite minimum if objective increases along unbounded rays.",
+      "id": "c12-mock-02-q24"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x³/(x²+3)² dx.",
+      "options": [
+        "−1/8 + ln(4/3)/2",
+        "ln(4/3)/2",
+        "−1/4 + ln(4/3)",
+        "1/8 + ln(4/3)/2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Substitute u=x²+3, so x³dx=(u−3)du/2. Limits 3 to 4. Integral=½∫(1/u−3/u²)du=½[ln u+3/u] at the endpoints. Result=−1/8 + ln(4/3)/2.\n\nShort trick: Rewrite x² as u−a after substituting u=x²+a; this yields two elementary integrals.",
+      "id": "c12-mock-02-q25"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "For f(x)=x³/3−(10/2)x²+21x+4, subtract its local minimum value from its local maximum value.",
+      "options": [
+        "64/3",
+        "4",
+        "32/3",
+        "16"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Differentiate: f′=(x−3)(x−7). Sign changes + to − at x=3, and − to + at x=7. Thus the required difference is f(3)−f(7)=32/3. Alternatively integrate −f′ over [3,7].\n\nShort trick: The drop between stationary points of a cubic with f′=(x−a)(x−b) is (b−a)³/6.",
+      "id": "c12-mock-02-q26"
+    },
+    {
+      "topic": "Differential Equations",
+      "prompt": "For x>0, xy′+3y=x^4 and y(1)=5. Find y(2).",
+      "options": [
+        "81/28",
+        "16/7",
+        "5/8",
+        "51/7"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Divide by x: y′+(3/x)y=x^3. Integrating factor x^3. Thus (x^3y)′=x^6, and y=x^4/7+C/x^3. Use y(1)=5, so C=34/7. At x=2, y=81/28.\n\nShort trick: Use the integrating factor x^a; the initial condition at x=1 simplifies C.",
+      "id": "c12-mock-02-q27"
+    },
+    {
+      "topic": "Integrals",
+      "prompt": "Evaluate ∫ from 0 to 1 of x ln(x²+3) dx.",
+      "options": [
+        "−3·ln(3)/2 − 1/2 + 2·ln(4)",
+        "ln(4)/2",
+        "−3·ln(3)/2 + 2·ln(4)",
+        "−3·ln(3) − 1 + 4·ln(4)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Put u=x²+3, du=2x dx. Bounds 3 to 4; I=½∫ln u du. Use integration by parts, ∫ln u du=u ln u−u. Evaluating gives −3·ln(3)/2 − 1/2 + 2·ln(4).\n\nShort trick: Substitution reduces the integrand to ln u; integrate by parts once.",
+      "id": "c12-mock-02-q28"
+    },
+    {
+      "topic": "Applications of Derivatives",
+      "prompt": "Positive x,y satisfy x+y=12. Find the maximum of xy².",
+      "options": [
+        "256",
+        "257",
+        "216",
+        "128"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: With y=12−x, F=x(12−x)² on [0,12]. F′=(12−x)(12−3x). Interior critical point x=4, y=8. F increases before and decreases after that point; endpoints give 0. Max=256.\n\nShort trick: Weighted product x·y² is optimized at y=2x for a fixed sum.",
+      "id": "c12-mock-02-q29"
+    },
+    {
+      "topic": "Three Dimensional Geometry",
+      "prompt": "Find the shortest distance between lines r=(1, 3, 0)+λ(1, 2, 0) and r=(5, 1, 3)+μ(0, 1, 3).",
+      "options": [
+        "33",
+        "33/46",
+        "33·√(46)/46",
+        "√(29)"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Common perpendicular direction d×e=(6, −3, 1)≠0. Project displacement B−A=(4, −2, 3) onto it. Numerator absolute triple product=33, denominator |d×e|=√(46). Distance=33·√(46)/46.\n\nShort trick: Shortest distance of skew lines is the absolute scalar projection onto their common normal.",
+      "id": "c12-mock-02-q30"
+    }
+  ]
+}
