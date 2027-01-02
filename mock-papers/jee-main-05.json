@@ -1,0 +1,308 @@
+{
+  "id": "jee-main-05",
+  "title": "JEE Main Mock Test 05",
+  "course": "jee",
+  "minutes": 75,
+  "questions": [
+    {
+      "topic": "Trigonometry",
+      "prompt": "Find the maximum of 3cos²x+4sin x cos x over real x.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Rewrite as 3/2+(3/2)cos 2x+2sin 2x. The variable part has amplitude √(9/4+4)=5/2, so the maximum is 3/2+5/2=4. It is attained because 2x ranges over all real angles.\n\nShort trick: Transform a quadratic expression in sin and cos to a constant plus a single sinusoidal term.",
+      "id": "jee-main-05-q01"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(x→0) [e^(sin x)−e^x]/x³.",
+      "options": [
+        "−1/2",
+        "0",
+        "1/6",
+        "−1/6"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write e^(sin x)−e^x=e^x[e^(sin x−x)−1]. Since sin x−x=−x³/6+O(x⁵), the bracket divided by sin x−x tends to 1, and (sin x−x)/x³→−1/6. The exponential prefactor tends to 1.\n\nShort trick: Factor the common exponential and use (e^u−1)/u→1.",
+      "id": "jee-main-05-q02"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(2,−1,2), b=(1,2,−2) are given. Find the value of t for which |a+tb| is minimized.",
+      "options": [
+        "2/9",
+        "4/9",
+        "4/3",
+        "−4/9"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Expand |a+tb|²=|a|²+2t(a·b)+t²|b|²=9−8t+9t². This upward-opening quadratic has its minimum at t=8/18=4/9.\n\nShort trick: The closest point on the vector line occurs when a+tb is perpendicular to b; t=−(a·b)/|b|².",
+      "id": "jee-main-05-q03"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For the sequence aₙ=n(n+2), evaluate Σ from n=1 to 30 of 1/aₙ.",
+      "options": [
+        "15/31",
+        "30/31",
+        "3/4",
+        "1425/1984"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Use 1/[n(n+2)]=(1/2)(1/n−1/(n+2)). All interior terms cancel, leaving (1/2)(1+1/2−1/31−1/32)=1425/1984.\n\nShort trick: A factorization n(n+k) leads to cancellation with a gap of k indices.",
+      "id": "jee-main-05-q04"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The solution of dy/dx+2y/x=x² for x>0 satisfies y(1)=2. Find y(2).",
+      "options": [
+        "41/20",
+        "47/20",
+        "49/20",
+        "79/40"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The integrating factor is e^(∫2/x dx)=x². Thus (x²y)′=x⁴, so x²y=x⁵/5+C. From y(1)=2, C=9/5. At x=2, y=(32/5+9/5)/4=41/20.\n\nShort trick: A linear differential equation with P(x)=m/x has integrating factor xᵐ.",
+      "id": "jee-main-05-q05"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A success occurs independently in each trial with probability 1/4. Given at least one success in four trials, find the probability that there is exactly one success.",
+      "options": [
+        "27/64",
+        "27/175",
+        "108/175",
+        "81/175"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The probability of exactly one success is C(4,1)(1/4)(3/4)³=27/64. At least one success has probability 1−(3/4)⁴=175/256. Their ratio is (108/256)/(175/256)=108/175.\n\nShort trick: Use the complement for at least one success, then divide the exactly-one probability by that quantity.",
+      "id": "jee-main-05-q06"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the product of the x-coordinates of the two points on y=x³−6x²+11x+1 where the tangent is parallel to y=2x−4.",
+      "options": [
+        "6",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The slope is y′=3x²−12x+11. Equating it to 2 gives 3x²−12x+9=0, hence x²−4x+3=0. Its two roots are 1 and 3; their product is 3.\n\nShort trick: A slope condition on a cubic gives a quadratic; use Vieta when only product or sum is asked.",
+      "id": "jee-main-05-q07"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Two fair dice are rolled. Let X=1 if their sum is even and X=0 otherwise; let Y=1 if the dice show the same face and Y=0 otherwise. Find E(XY).",
+      "options": [
+        "1/2",
+        "1/12",
+        "1/3",
+        "1/6"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The product XY=1 precisely when the sum is even and both faces are equal. Equal faces automatically give an even sum. There are six equal-face pairs out of 36 equally likely outcomes, so E(XY)=6/36=1/6.\n\nShort trick: For indicator variables, the product is the indicator of the intersection; do not assume independence.",
+      "id": "jee-main-05-q08"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Two groups of 10 and 15 observations have respective means 4 and 8 and population variances 9 and 4. Find the population variance of the combined group.",
+      "options": [
+        "251/25",
+        "246/25",
+        "196/25",
+        "221/25"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The combined mean is (10·4+15·8)/25=32/5. The second moment is [10(9+16)+15(4+64)]/25=1270/25. Subtract (32/5)²: (1270−1024)/25=246/25.\n\nShort trick: Combine raw moments with weights proportional to group sizes; averaging variances alone omits between-group variation.",
+      "id": "jee-main-05-q09"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(x→0) [sin(2x)−2sin x]/[x(1−cos x)].",
+      "options": [
+        "−1",
+        "2",
+        "−2",
+        "−4"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Use sin(2x)=2sin x cos x. The numerator becomes −2sin x(1−cos x). For sufficiently small nonzero x, cancel 1−cos x. The expression is −2sin x/x, tending to −2.\n\nShort trick: Factor a trigonometric limit before using expansions.",
+      "id": "jee-main-05-q10"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A focal chord of y²=16x has one endpoint with parameter t=2. Find its length.",
+      "options": [
+        "25",
+        "24",
+        "16",
+        "20"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Here a=4 and the endpoints of a focal chord have parameters t₁t₂=−1. The second parameter is −1/2. The endpoints are (16,16) and (1,−4). Their distance is √(15²+20²)=25.\n\nShort trick: If a chord passes through the focus of y²=4ax, its endpoint parameters multiply to −1.",
+      "id": "jee-main-05-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "If the roots of x²−4x+1=0 are α and β, find (α⁵+β⁵)/(α³+β³).",
+      "options": [
+        "181/13",
+        "181/12",
+        "14",
+        "180/13"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let Sₙ=αⁿ+βⁿ. Since each root satisfies r²=4r−1, Sₙ=4Sₙ₋₁−Sₙ₋₂. With S₀=2 and S₁=4 we get S₂=14, S₃=52, S₄=194, S₅=724. The ratio is 181/13.\n\nShort trick: Use the power-sum recurrence instead of explicitly expanding irrational roots.",
+      "id": "jee-main-05-q12"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "For 0<θ<π/2 and tan θ=2, evaluate sin(3θ).",
+      "options": [
+        "−√(5)/5",
+        "−2·√(5)/25",
+        "2·√(5)/5",
+        "2·√(5)/25"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: From the reference triangle, sin θ=2/√5. Then sin3θ=3sinθ−4sin³θ=6/√5−32/(5√5)=−2/(5√5)=−2√5/25. The negative sign is consistent with 3θ>π.\n\nShort trick: Use the triple-angle sine identity rather than extracting sine from a tangent value with an uncertain quadrant.",
+      "id": "jee-main-05-q13"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Let z be a complex number satisfying |z−1|=2|z+2|. Find the squared radius of the circle described by this locus.",
+      "options": [
+        "1",
+        "16",
+        "9",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write z=x+iy. Squaring yields (x−1)²+y²=4[(x+2)²+y²]. Simplify to x²+y²+6x+5=0, hence (x+3)²+y²=4. The radius squared is 4.\n\nShort trick: An Apollonius locus with distance ratio not equal to 1 is a circle; complete squares after squaring the distances.",
+      "id": "jee-main-05-q14"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Find the squared shortest distance from P=(5,1,0) to the line r=(1,0,2)+t(2,−1,2).",
+      "options": [
+        "176/9",
+        "20",
+        "185/9",
+        "21"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The vector from the line point to P is w=(4,1,−2). Its squared norm is 21, and w·d=8−1−4=3, |d|²=9. The perpendicular component has squared norm |w|²−(w·d)²/|d|²=21−1=20.\n\nShort trick: Distance squared to a line equals squared norm minus squared scalar projection.",
+      "id": "jee-main-05-q15"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(x→0) [ln(1+x+x²)−x]/x².",
+      "options": [
+        "−1/2",
+        "0",
+        "1/2",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Take u=x+x². Then ln(1+u)=u−u²/2+O(u³)=x+x²/2+O(x³). Subtract x, divide by x² and let x→0. The answer is 1/2.\n\nShort trick: In a second-order logarithmic limit, keep both the quadratic term of the inner expression and the quadratic term of the log expansion.",
+      "id": "jee-main-05-q16"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The circle through (0,0), (4,0) and (0,6) has center C. A line through C perpendicular to the segment joining (4,0) to (0,6) intersects the x-axis at (a,0). Find a.",
+      "options": [
+        "−3/2",
+        "5/2",
+        "3/2",
+        "−5/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The given triangle is right-angled at the origin, so its circumcenter is the midpoint C=(2,3) of the hypotenuse. That hypotenuse has slope −3/2; the perpendicular has slope 2/3. Set y=0 in y−3=(2/3)(x−2), giving x=−5/2.\n\nShort trick: For a right triangle the circumcenter is the midpoint of the hypotenuse.",
+      "id": "jee-main-05-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The circle x²+y²−4x+6y+c=0 is tangent to the line 3x−4y+2=0. Find c.",
+      "options": [
+        "−7",
+        "3",
+        "−3",
+        "17"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The center is (2,−3) and radius squared is 13−c. The distance to the line is |6+12+2|/5=4. Tangency gives 13−c=16, hence c=−3.\n\nShort trick: Tangency is the equality of the center-to-line distance and the radius.",
+      "id": "jee-main-05-q18"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Seven identical prizes are distributed among four distinct students, with no student receiving more than three. How many allocations are possible if students may receive zero prizes?",
+      "options": [
+        "48",
+        "36",
+        "40",
+        "44"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Without the upper bound there are C(10,3)=120 weak compositions. For any specified student with at least 4, allocate 4 first; the remaining 3 give C(6,3)=20. Two students cannot both receive at least 4. Subtract 4·20, leaving 40.\n\nShort trick: Apply stars and bars followed by inclusion–exclusion on the violated upper bounds.",
+      "id": "jee-main-05-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let Q be the reflection of P=(3,1,4) in the line r=(1,2,0)+t(1,−1,2), meaning the perpendicular foot is the midpoint of PQ. Find the sum of coordinates of Q.",
+      "options": [
+        "16/3",
+        "22/3",
+        "25/3",
+        "19/3"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let the midpoint foot be H=A+td with A=(1,2,0), d=(1,−1,2). Then t=(P−A)·d/|d|²=(2+1+8)/6=11/6. The sum of H’s coordinates is 3+2t=20/3. Since Q=2H−P and the coordinate sum of P is 8, the requested sum is 40/3−8=16/3.\n\nShort trick: Reflect in a line by projecting first and then doubling the foot minus the original point.",
+      "id": "jee-main-05-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many 3-element subsets of {1,2,…,20} contain no two consecutive integers and have an even element sum?",
+      "type": "integer",
+      "correct_value": 408,
+      "explanation": "Solution: Write the ordered elements a₁<a₂<a₃. The gaps are at least two. Set b₁=a₁, b₂=a₂−1, b₃=a₃−2. This gives a bijection to ordinary triples from 1 to 18. Since Σaᵢ=Σbᵢ+3, the b-sum must be odd. There are 9 odd and 9 even possibilities; an odd sum requires either one odd and two evens or three odds. Count=9·C(9,2)+C(9,3)=408.\n\nShort trick: Compress successive gaps by subtracting 0,1,2. Then parity is an ordinary combination count.",
+      "id": "jee-main-05-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The curves y=x³−16x²+63x and y=0 enclose two bounded regions. If S is the sum of their areas, find 12S.",
+      "type": "integer",
+      "correct_value": 3901,
+      "explanation": "Solution: Factor the cubic as x(x−7)(x−9); its roots are 0,7,9. It is positive on (0,7) and negative on (7,9). A scaled antiderivative is H(x)=3x⁴−64x³+378x², so H′=12y. Therefore 12S=H(7)−H(0)−[H(9)−H(7)]=2·(3773)−(3645)=3901.\n\nShort trick: Find all intersections before integrating; subtract the negative lobe rather than letting signed areas cancel.",
+      "id": "jee-main-05-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "All distinct normals to y²=8x passing through (90,84) touch it at three points. Find the sum of the x-coordinates of these contact points.",
+      "type": "integer",
+      "correct_value": 172,
+      "explanation": "Solution: The normal at (2t²,4t) is y=−tx+4t+2t³. Substituting (90,84) gives t³−43t−42=0. Its factorization is (t+6)(t+1)(t−7), with three distinct real roots. Vieta gives Σt=0, Σtᵢtⱼ=−43, hence Σt²=2·43. Sum of x-coordinates=2Σt²=172.\n\nShort trick: Use the normal-parameter cubic and Vieta: no need to individually compute the contact coordinates.",
+      "id": "jee-main-05-q23"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let U and W be the closest points on the skew lines r=(6,2,1)+s(1,1,0) and r=(1,6,13)+t(0,1,1). If their midpoint is (a,b,c), find 6(a+b+c).",
+      "type": "integer",
+      "correct_value": -15,
+      "explanation": "Solution: UW is perpendicular to both direction vectors. With U−W=(5+s, -4+s−t, −12−t), the equations are 2s−t=−1 and s−2t=16. Solve: s=-6, t=-11. The midpoint is (U+W)/2; 6(a+b+c)=3[(29)+2s+2t]. Thus 3[29+2(-6)+2(-11)]=-15.\n\nShort trick: Use perpendicularity of the shortest connector to both direction vectors; solve a 2×2 system rather than minimizing in two variables.",
+      "id": "jee-main-05-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Four distinct integers are selected uniformly from 1 to 26. Given exactly two are odd, the probability their sum is divisible by 4 equals p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 253,
+      "explanation": "Solution: The residue counts modulo 4 for 0,1,2,3 are 6,7,7,6. An even pair sums to 0 mod 4 in 36 ways (same residue), to 2 in 42 ways (mixed). An odd pair sums to 0 in 42 ways (mixed), to 2 in 36 ways (same residue). Both pair sums must match modulo 4. Favorable=36·42+42·36=3024; conditional total=C(13,2)²=6084. Thus probability=84/169, so p+q=253.\n\nShort trick: Separate the conditioned sample space into even and odd pairs; combine their residues instead of listing all four-element sets.",
+      "id": "jee-main-05-q25"
+    }
+  ]
+}

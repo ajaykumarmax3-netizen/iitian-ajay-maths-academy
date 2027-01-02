@@ -1,0 +1,330 @@
+{
+  "id": "jee-advanced-02",
+  "title": "JEE Advanced Mock Test 02",
+  "course": "jee",
+  "minutes": 90,
+  "questions": [
+    {
+      "topic": "Algebra",
+      "prompt": "Find the coefficient of x⁸ in (1−x)⁷(1+x)¹¹.",
+      "options": [
+        "−175",
+        "154",
+        "−140",
+        "−154"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Rewrite as (1−x²)⁷(1+x)⁴. Only degrees (4,4),(6,2),(8,0) can combine to make degree 8. Their contributions are C(7,2)C(4,4)=21, −C(7,3)C(4,2)=−210 and C(7,4)C(4,0)=35. Total=21−210+35=−154.\n\nShort trick: Pair the positive and negative binomials so only even degrees from the larger factor need consideration.",
+      "id": "jee-advanced-02-q01"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "The line through P=(1,2,3) with direction (2,1,−1) meets the plane x−2y+2z=7 at Q. Find the square of the cosine of angle POQ, where O is the origin.",
+      "options": [
+        "18/119",
+        "12/119",
+        "36/49",
+        "36/119"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write Q=(1+2t,2+t,3−t). Substitution into the plane gives 3−2t=7, so t=−2 and Q=(−3,0,5). The position vectors of P,Q have dot product −3+0+15=12 and squared norms 14 and 34. Therefore cos²∠POQ=12²/(14·34)=36/119.\n\nShort trick: Find the line-plane intersection using a single parameter; taking the squared cosine of the position vectors avoids unnecessary radicals.",
+      "id": "jee-advanced-02-q02"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For A=[[2,1],[3,2]], find the trace of A⁴+A⁻⁴ (trace means sum of diagonal entries).",
+      "options": [
+        "392",
+        "376",
+        "194",
+        "388"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Direct multiplication gives A²−4A+I=0 and det A=1. Hence A+A⁻¹=4I. Let Bₙ=Aⁿ+A⁻ⁿ; then B₀=2I, B₁=4I and Bₙ=4Bₙ₋₁−Bₙ₋₂. Successive factors are 14,52,194 for n=2,3,4. Therefore B₄=194I and its trace is 388.\n\nShort trick: A unimodular 2×2 matrix often reduces Aⁿ+A⁻ⁿ to a scalar recurrence.",
+      "id": "jee-advanced-02-q03"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A circle x²+y²=25 is cut by all chords whose midpoint lies on the line x+y=3. Find the greatest possible squared chord length.",
+      "options": [
+        "82",
+        "72",
+        "64",
+        "91"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: If M is the midpoint of a chord in this circle, the squared chord length is 4(25−OM²), since the radius to the midpoint is perpendicular to the chord. Among points on x+y=3, OM is minimized at the perpendicular foot (3/2,3/2), where OM²=9/2. The foot is inside the circle, so the chord exists. Maximum squared length=4(25−9/2)=82.\n\nShort trick: Longest chord under a midpoint constraint occurs at the feasible midpoint nearest the center.",
+      "id": "jee-advanced-02-q04"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "A tetrahedron has vertices O=(0,0,0), A=(2,0,0), B=(0,3,0), C=(1,1,k). Its volume is 4 and k>0. Find the squared distance from C to line AB.",
+      "options": [
+        "16",
+        "209/13",
+        "233/13",
+        "224/13"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The determinant of A,B,C is 6k, so the volume is k and k=4. Now C−A=(−1,1,4), B−A=(−2,3,0). Their cross product equals (−12,−8,−1), whose squared length is 144+64+1=209. Therefore the squared distance to AB is 209/(4+9)=209/13.\n\nShort trick: Use volume to recover the unknown coordinate before calculating a point-to-line distance using the cross product.",
+      "id": "jee-advanced-02-q05"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "For x>0, y solves dy/dx−y/x=x ln x with y(1)=1. Find y(e)/e.",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The integrating factor is 1/x. Thus (y/x)′=ln x. Integrating directly between 1 and e gives y(e)/e−y(1)=∫₁ᵉ ln x dx=[x ln x−x]₁ᵉ=1. Since y(1)=1, the answer is 2.\n\nShort trick: Recognize the derivative of y/x; integrate between the initial and requested points to avoid an arbitrary constant.",
+      "id": "jee-advanced-02-q06"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the area common to the interiors of x²+y²≤4 and (x−2)²+y²≤4.",
+      "options": [
+        "4·π/3",
+        "−4·√(3) + 8·π/3",
+        "−2·√(3) + 8·π/3",
+        "−√(3) + 4·π/3"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The equal circles have radius 2 and center distance 2. Their intersections lie on x=1 at y=±√3. From each center, the chord subtends angle 2arccos(1/2)=2π/3. One circular segment has sector area (1/2)·4·2π/3=4π/3 minus triangle area (1/2)·4·sin(2π/3)=√3. The common lens consists of two such segments, hence 8π/3−2√3.\n\nShort trick: Find the common chord using symmetry; the lens is the sum of two sector-minus-triangle segments.",
+      "id": "jee-advanced-02-q07"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many x in [0,2π) satisfy tan x+tan 2x+tan 3x=tan x tan 2x tan 3x, with every tangent defined?",
+      "options": [
+        "8",
+        "4",
+        "6",
+        "12"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Multiply by cos x cos2x cos3x, all nonzero in the allowed domain. The resulting identity is sin(x+2x+3x)=sin6x=0, i.e. x=kπ/6 for k=0,…,11. For these candidates cos3x=cos(kπ/2) vanishes precisely when k is odd; these six values must be excluded. For even k neither cos x nor cos2x vanishes. Therefore six solutions remain.\n\nShort trick: Convert a three-tangent sum-product relation into sin of the sum; filter forbidden tangent poles before counting.",
+      "id": "jee-advanced-02-q08"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(n→∞) Σ from r=1 to n of r/(n²+r²).",
+      "options": [
+        "ln(2)/2",
+        "1/2",
+        "ln(2)",
+        "π/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Each term is (1/n)(r/n)/(1+(r/n)²). The function t/(1+t²) is continuous on [0,1], and these are right-endpoint Riemann sums for its integral. Thus the limit is ∫₀¹ t/(1+t²)dt=(1/2)ln(1+t²)|₀¹=(ln 2)/2.\n\nShort trick: Factor an explicit 1/n and express each term in r/n; recognize a Riemann sum.",
+      "id": "jee-advanced-02-q09"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Find the maximum of (1+sin x)/(2+cos x) over x∈ℝ.",
+      "options": [
+        "4/3",
+        "2",
+        "3/2",
+        "1"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let the expression have value r. Since 2+cos x>0, rearrange to sin x−r cos x=2r−1. The left side ranges over [−√(1+r²),√(1+r²)]. Hence r is attainable exactly when (2r−1)²≤1+r², i.e. 3r²−4r≤0. This gives 0≤r≤4/3. The maximum is 4/3, because the amplitude endpoint is attainable.\n\nShort trick: For a ratio of affine sine-cosine expressions, introduce the desired value as a parameter and impose an amplitude inequality.",
+      "id": "jee-advanced-02-q10"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The line y=x+c meets x²/9+y²/4=1 in a chord whose midpoint has x-coordinate −9/13. Find the squared chord length.",
+      "options": [
+        "2592/169",
+        "864/169",
+        "3456/169",
+        "1728/169"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Substitute y=x+c: 13x²+18cx+9c²−36=0. The midpoint x-coordinate is half the sum of roots, −9c/13. Thus c=1. Now the discriminant is 18²−4·13(−27)=1728, so (x₁−x₂)²=1728/169. Along y=x+1, y₁−y₂=x₁−x₂. Therefore squared chord length=2·1728/169=3456/169.\n\nShort trick: For line-conic intersections, the quadratic root sum gives the midpoint and its discriminant gives chord length.",
+      "id": "jee-advanced-02-q11"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "For f(x)=|x²−1|(x²+ax+b), differentiability is required at both x=1 and x=−1. Under this condition, find f′(2).",
+      "options": [
+        "12",
+        "24",
+        "16",
+        "32"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: At x=1 the absolute-value factor has opposite one-sided slopes ±2; equality of product derivatives requires 1+a+b=0. At −1 the same argument requires 1−a+b=0. Thus a=0,b=−1. For x>1, f=(x²−1)², whose derivative is 4x(x²−1). At x=2 this equals 24.\n\nShort trick: At a simple cusp of |g(x)|, multiplying by a smooth factor removes the first-derivative jump only when that factor vanishes at the cusp.",
+      "id": "jee-advanced-02-q12"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Events A,B,C are pairwise independent, with P(A)=1/2, P(B)=2/3, P(C)=3/4. Mutual independence is not assumed. Find the length of the set of all possible P(A∩B∩C).",
+      "options": [
+        "1/12",
+        "1/8",
+        "1/24",
+        "1/6"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let t=P(A∩B∩C). Pairwise intersections are 1/3,3/8,1/2. The probabilities of only A, only B, only C are t−5/24, t−1/6, t−1/8, respectively, forcing t≥5/24. The pair-only atoms are 1/3−t,3/8−t,1/2−t, so t≤1/3. The atom with none occurring is 1−(1/2+2/3+3/4)+(1/3+3/8+1/2)−t=7/24−t, hence t≤7/24. Conversely all eight atoms are nonnegative for 5/24≤t≤7/24 and sum to 1, realizing every such t. Length=2/24=1/12.\n\nShort trick: Pairwise independence fixes pair intersections, not the triple; enforce nonnegativity of all eight disjoint atoms.",
+      "id": "jee-advanced-02-q13"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Let A=[[1,2],[3,4]] and let X be a real 2×2 matrix satisfying AX+XA=[[8,14],[6,14]]. Find det X.",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Write X=[[p,q],[r,s]]. Equating entries gives 2p+3q+2r=8, 2p+5q+2s=14, 3p+5r+3s=6 and 3q+2r+8s=14. Subtract the first equation from the fourth to get p=4s−3. Substitution into the second and third equations gives q=4−2s and r=3−3s. The first equation then reduces to 12−4s=8, so s=1,p=1,q=2,r=0. Hence det X=1·1−2·0=1.\n\nShort trick: Entry equations in AX+XA often share mixed terms; subtract the equations that contain the same mixed expression first.",
+      "id": "jee-advanced-02-q14"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Three fair dice are rolled. Given that the sum of their faces is 10, find the probability that all three faces are distinct.",
+      "options": [
+        "1/2",
+        "5/9",
+        "3/5",
+        "2/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: List the unordered triples summing to 10 with faces between 1 and 6: (1,3,6),(1,4,5),(2,2,6),(2,3,5),(2,4,4),(3,3,4). The three all-distinct triples contribute 6 orders each; the three with a repeated face contribute 3 orders each. Thus the conditioned sample space has 18+9=27 equally likely ordered outcomes, of which 18 are favorable. Probability=18/27=2/3.\n\nShort trick: Partition the conditioned sum into unordered triples, then weight each by its permutation multiplicity.",
+      "id": "jee-advanced-02-q15"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "A complex number z satisfies |z−3|=2|z+3|. Which statements about its locus are correct?",
+      "type": "multiple",
+      "options": [
+        "The minimum of Re(z²) is -7/2.",
+        "The minimum of |z| is 2.",
+        "The maximum of |z| is 9.",
+        "Its center is (-5,0) and radius is 5."
+      ],
+      "correct_indices": [
+        0,
+        2
+      ],
+      "explanation": "Solution: Squaring gives 3(x²+y²)+30x+27=0; the center is (-5,0), radius 4. The radial range is |center|±radius=[1,9]. Parameterize x=c+r cosθ,y=r sinθ. Then Re(z²)=c²−r²+2cru+2r²u² with u=cosθ∈[−1,1]. Minimum occurs at u=−c/(2r)=5/8 and equals c²/2−r²=-7/2. The minimum-modulus statement is false.\n\nShort trick: Square the modulus equation, then parameterize the circle to turn Re(z²) into a one-variable quadratic.",
+      "id": "jee-advanced-02-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Let f(x)=|x²−16|(x−4) for all real x. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "f is differentiable at x=4, with f′(4)=0.",
+        "f is not differentiable at x=−4.",
+        "x=4 is a strict local maximum point.",
+        "x=−4/3 is a strict local minimum point."
+      ],
+      "correct_indices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Solution: Put g(x)=(x−4)²(x+4); f=g outside [−4,4] and f=−g inside it. Since g′=(x−4)(3x+4), left and right derivatives at 4 are zero; at −4 they are 64 and −64, so no derivative. Inside, f′=−(x−4)(3x+4), negative before −4/3 and positive afterward: strict local minimum. At 4, f crosses from negative to positive, with a horizontal tangent, so it is not a local maximum.\n\nShort trick: Replace |x²−a²| piecewise before differentiating. A repeated zero can smooth a cusp but does not imply an extremum.",
+      "id": "jee-advanced-02-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "From T=(14,0), tangents are drawn to x²/49+y²/16=1 with contact points P,Q. Let F₁,F₂ be the ellipse's foci. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "The area of triangle TPQ is 21√3.",
+        "PF₁·PF₂=65/2.",
+        "PQ=4√3.",
+        "The chord of contact has equation x=7/3."
+      ],
+      "correct_indices": [
+        0,
+        2
+      ],
+      "explanation": "Solution: The chord of contact is 2x/7=1, so x=7/2, y=±2√3. PQ=4√3. The perpendicular distance from T to PQ is 21/2; hence area=21√3. With eccentricity e=√(a²−b²)/a, focal distances are a±ex, so their product is a²−(a²−b²)/4=163/4, not 65/2.\n\nShort trick: Use the polar equation to obtain both contact points at once. Focal distances on an ellipse are a±ex.",
+      "id": "jee-advanced-02-q18"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Let x range over [0,2π). Consider cos(2x)+(-1/3)sin x=2/3. Which statements about all its distinct solutions are correct?",
+      "type": "multiple",
+      "options": [
+        "The product of sin x over those solutions is -1/6.",
+        "There are exactly 4 distinct solutions.",
+        "The sum of cos²x over those solutions is 59/18.",
+        "The sum of all the solutions is 4π."
+      ],
+      "correct_indices": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Solution: With u=sin x, use cos2x=1−2u². The equation becomes (u−(-1/2))(u−(1/3))=0. Both roots are strictly between −1 and 1, one positive and one negative, each giving two solutions. The positive-sine pair sums to π, the negative-sine pair to 3π: all sum to 4π. Sum cos²x=2(1−(-1/2)²)+2(1−(1/3)²)=59/18. Product sin x=(-1/2)²(1/3)²=1/36, not -1/6.\n\nShort trick: Solve the quadratic in sin x; exploit the symmetry of each pair on one full period.",
+      "id": "jee-advanced-02-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(3,1,0), b=(0,1,1), p=(1,3,2) are given. Let M be the minimum of |p−sa−tb|² over real s,t. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "M=23/19.",
+        "At the minimum the residual p−sa−tb is parallel to (1,−3,3).",
+        "The squared area of the parallelogram spanned by a,b is 20.",
+        "a·(b×p)=-2."
+      ],
+      "correct_indices": [
+        1,
+        3
+      ],
+      "explanation": "Solution: a×b=(1,−3,3), squared norm=19. The scalar triple product p·(a×b)=-2; by cyclicity this equals a·(b×p). Orthogonal projection onto span(a,b) makes the residual perpendicular to both vectors, i.e. parallel to a×b. Its squared length is (p·(a×b))²/|a×b|²=4/19. The squared parallelogram area is 19, not 20.\n\nShort trick: The shortest residual lies in the one-dimensional perpendicular complement; use the scalar triple product rather than solving for s,t.",
+      "id": "jee-advanced-02-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the number of onto functions f:{1,2,…,7}→{1,2,3,4} such that f(1)=f(2) and exactly two domain elements map to 1.",
+      "type": "integer",
+      "correct_value": 510,
+      "explanation": "Solution: Let T(j)=3ʲ−3·2ʲ+3 count onto functions from j distinct objects to three labels (inclusion–exclusion). If f(1)=f(2)=1, the remaining 5 elements must cover 2,3,4: T(5)=150 ways. Otherwise choose two of the remaining 5 elements for image 1. Treat {1,2} as one object; there are 4 remaining objects, which must cover 2,3,4. This gives C(5,2)T(4)=360 ways. Total=510.\n\nShort trick: Compress forced equal images into one object, but count the preimage size before compression.",
+      "id": "jee-advanced-02-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define F(x)=∫ from x to 2x of (t−4)² dt for real x. Let α,β be the distinct real stationary abscissas of F. Find 49(α²+β²).",
+      "type": "integer",
+      "correct_value": 352,
+      "explanation": "Solution: Leibniz's rule gives F′(x)=2(2x−4)²−(x−4)²=7x²−24x+16. Its discriminant is 8·16>0. Vieta: α+β=24/7, αβ=16/7. Therefore 49(α²+β²)=49[(α+β)²−2αβ]=36·16−14·16=352.\n\nShort trick: For moving limits, differentiate the endpoints before expanding the integral; use Vieta to avoid radical roots.",
+      "id": "jee-advanced-02-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two tangents to the parabola y²=16x meet at T=(−4,24). If their contact points are P,Q and the area of triangle TPQ is S, find S².",
+      "type": "integer",
+      "correct_value": 4096000,
+      "explanation": "Solution: The tangent ty=x+4t² passes through T iff t²−6t−1=0. Its roots u,v satisfy uv=−1, u+v=6; (u−v)²=4(3²+1). The tangent intersection is (4uv,4(u+v)), and contact points are (4u²,8u), (4v²,8v). Subtract T from each: P−T=4(u−v)(u,1), Q−T=−4(u−v)(v,1). The determinant magnitude is 16|u−v|³, so S²=256(u−v)⁶/4=16·256·(10)³=4096000.\n\nShort trick: Area from a tangent intersection is a²|u−v|³/2; use the tangent-parameter discriminant directly.",
+      "id": "jee-advanced-02-q23"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct real x in [0,2π) satisfy cos(10x)+cos(2x)=0?",
+      "type": "integer",
+      "correct_value": 20,
+      "explanation": "Solution: Product-to-sum gives 2cos(6x)cos(4x)=0. On [0,2π), the two factors have 12 and 8 zeros. Shared zeros satisfy (2i+1)/(2·6)=(2j+1)/(2·4), so compare odd numerators after reducing. The shared x/π values are none (0 shared zeros). Inclusion–exclusion gives 12+8−0=20.\n\nShort trick: Count zeros of the two cosine factors separately, then subtract their common zeros; parity after gcd reduction quickly gives the overlap.",
+      "id": "jee-advanced-02-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A permutation of 1,…,6 is chosen uniformly. Given that 1 and 2 are adjacent, the probability that either 2 and 3 are adjacent or 3 and 4 are adjacent (or both) is p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 31,
+      "explanation": "Solution: Let A,B,C denote adjacency of (1,2),(2,3),(3,4). |A|=2(5)!. For A∩B, the three labels form 123 or 321, giving 2(4)!. For A∩C, use two independently reversible blocks: 4(4)!. For A∩B∩C, the block 1234 or 4321 gives 2(3)!. Thus P(B∪C|A)=[6(4)!−2(3)!]/[2(5)!]=11/20. Sum=31.\n\nShort trick: Overlapping adjacencies form a single chain block, whereas disjoint pairs give independently reversible blocks. Apply inclusion–exclusion.",
+      "id": "jee-advanced-02-q25"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "id": "jee-advanced-01",
+  "title": "JEE Advanced Mock Test 01",
+  "course": "jee",
+  "minutes": 90,
+  "questions": [
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct x in [0,2π) satisfy sin 2x=cos 3x?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "10"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Write cos3x=sin(π/2−3x). Equality of sines gives either 2x=π/2−3x+2kπ, i.e. x=π/10+2kπ/5, or 2x=π−(π/2−3x)+2kπ, i.e. x=−π/2−2kπ. The first family contributes five values in [0,2π); the second contributes x=3π/2. This value is not in the first family. Total=6.\n\nShort trick: Convert sine-cosine equality to two sine families and explicitly remove overlapping solutions.",
+      "id": "jee-advanced-01-q01"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "For x>0 the differential equation dy/dx+y/x²=1/x² has solution satisfying y(1)=0. Find y(2).",
+      "options": [
+        "1 − e^(−1/2)",
+        "e^(−1/2)",
+        "1 − e^(1/2)",
+        "−1 + e^(1/2)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Write y′=(1−y)/x². Separation gives −ln|1−y|=−1/x+C. The initial condition gives C=1. On the solution through y=0, 1−y remains positive, so ln(1−y)=1/x−1 and y=1−e^(1/x−1). At x=2 this is 1−e^(−1/2).\n\nShort trick: Recognize a separable equation even when it is written in the linear standard form; choose the sign branch using the initial condition.",
+      "id": "jee-advanced-01-q02"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Consider all circles through the two intersections of x²+y²−4x=0 and x²+y²−4y=0 which are tangent to x=3. Find the sum of their squared radii.",
+      "options": [
+        "40",
+        "36",
+        "44",
+        "48"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The two given circles intersect at O=(0,0) and (2,2). Any circle through these points has center (h,2−h) on the perpendicular bisector x+y=2, with r²=h²+(2−h)². Tangency to x=3 imposes (3−h)²=r², simplifying to h²+2h−5=0. The two real distinct h have sum −2 and squared sum 4+10=14. The sum of r²=2h²−4h+4 over both centers is 2·14−4(−2)+8=44.\n\nShort trick: The centers of a pencil of circles through two points lie on their perpendicular bisector; impose tangency there.",
+      "id": "jee-advanced-01-q03"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the total area between x=y² and x=4y within the horizontal strip 1≤y≤5.",
+      "options": [
+        "20/3",
+        "34/3",
+        "25/3",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The curves intersect when y²=4y, giving y=0,4. Inside the strip, the right-hand curve is x=4y for 1≤y≤4 and x=y² for 4≤y≤5. Hence area=∫₁⁴(4y−y²)dy+∫₄⁵(y²−4y)dy. The first part is [2y²−y³/3]₁⁴=9 and the second is [y³/3−2y²]₄⁵=7/3. Total=34/3.\n\nShort trick: Use horizontal widths and split at the internal intersection, where the roles of right and left boundaries switch.",
+      "id": "jee-advanced-01-q04"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let L be the intersection of the planes x+y+z=4 and 2x−y+z=1. Find the squared distance from the origin to L.",
+      "options": [
+        "9/2",
+        "11/2",
+        "83/14",
+        "29/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The nearest point’s position vector is perpendicular to the direction of L and thus is in the span of the two plane normals. Write r=λ(1,1,1)+μ(2,−1,1). The plane equations become 3λ+2μ=4 and 2λ+6μ=1, yielding λ=11/7, μ=−5/14. Since r·n₁=4 and r·n₂=1, |r|²=λ(r·n₁)+μ(r·n₂)=44/7−5/14=83/14.\n\nShort trick: Express the nearest point using the plane normals; its squared norm can be found directly from the constraint values.",
+      "id": "jee-advanced-01-q05"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A box is selected uniformly from I (4 red,2 blue) and II (3 red,3 blue). Two balls drawn without replacement contain one of each color. From the same box, two more balls are drawn without replacement. Find the probability that these latter two have the same color.",
+      "options": [
+        "5/12",
+        "1/2",
+        "8/17",
+        "7/17"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The likelihoods of observing mixed colors are C(4,1)C(2,1)/C(6,2)=8/15 for I, and C(3,1)²/C(6,2)=9/15 for II. Equal priors give posterior probabilities 8/17 and 9/17. Remaining compositions are (3R,1B) for I and (2R,2B) for II. The same-color chances are C(3,2)/C(4,2)=1/2 and [2C(2,2)]/C(4,2)=1/3, respectively. Average with posterior weights: (8/17)(1/2)+(9/17)(1/3)=7/17.\n\nShort trick: Update the box probabilities using the observed pair, then use the updated ball counts for a predictive Bayes calculation.",
+      "id": "jee-advanced-01-q06"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A fair die is rolled repeatedly. The game stops when either a 6 appears or two odd faces have appeared, not necessarily consecutively. What is the probability that a 6 occurs before the second odd face?",
+      "options": [
+        "7/16",
+        "9/16",
+        "3/8",
+        "1/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Rolls of 2 or 4 are neutral and do not affect the competition. Conditional on a relevant roll, the chance of 6 is (1/6)/(4/6)=1/4, and the chance of an odd face is 3/4. The game is lost only if the first two relevant rolls are odd, which has probability (3/4)²=9/16. Thus the desired chance is 7/16.\n\nShort trick: Remove neutral outcomes by conditioning on the next relevant roll; then the stopping condition becomes a two-step problem.",
+      "id": "jee-advanced-01-q07"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two lines through the origin pass through the points where x+y=3 intersects x²+y²=5. Find the squared tangent of the acute angle between these two lines.",
+      "options": [
+        "1/4",
+        "4/9",
+        "16/9",
+        "9/16"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: From (x+y)²=9 and x²+y²=5, xy=2. Thus the intersection points are (1,2) and (2,1). The slopes of their joining lines to the origin are 2 and 1/2. The acute-angle tangent magnitude is |(2−1/2)/(1+2·1/2)|=3/4, so its square is 9/16.\n\nShort trick: Find symmetric intersections from x+y and xy, then calculate the angle between their position vectors.",
+      "id": "jee-advanced-01-q08"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to π/2 of x sin x cos x/(sin x+cos x)² dx.",
+      "options": [
+        "π/16",
+        "π·(−2 + π)/16",
+        "π²/16",
+        "π·(−2 + π)/8"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Let g(x)=sin x cos x/(sin x+cos x)². It is unchanged by x→π/2−x, hence the requested integral I=(π/4)∫₀^(π/2)g(x)dx. Since 2sin x cos x=(sin x+cos x)²−1, g=1/2−1/[2(sin x+cos x)²]. Now sin x+cos x=√2 cos(x−π/4), and ∫₀^(π/2)dx/(sin x+cos x)²=(1/2)[tan(x−π/4)]₀^(π/2)=1. Thus ∫g=π/4−1/2, giving I=π(π−2)/16.\n\nShort trick: Reflect x about the midpoint to eliminate the factor x, then write the remaining fraction as a constant minus a squared secant.",
+      "id": "jee-advanced-01-q09"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "For a=(1,2,0), b=(2,−1,1), c=(1,1,3), find t such that a+tb, b+c and c−a are coplanar.",
+      "options": [
+        "0",
+        "−1",
+        "1",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Let D=a·(b×c). It is nonzero: the determinant of the three vectors is −14. By multilinearity, (a+tb)·[(b+c)×(c−a)]=D−tD=(1−t)D. Terms having repeated vectors vanish. Coplanarity requires this product to be zero; thus t=1.\n\nShort trick: Use triple-product multilinearity to cancel repeated-vector terms before doing any component calculation.",
+      "id": "jee-advanced-01-q10"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "How many distinct positive real x satisfy x^(1/x)=√2?",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Take logarithms: h(x)=ln x/x=(ln2)/2. Its derivative is (1−ln x)/x², positive for x<e and negative for x>e. Thus each of the intervals (0,e) and (e,∞) admits at most one solution. Direct substitution shows x=2 and x=4 are solutions, one in each interval. There are no others.\n\nShort trick: Prove uniqueness on either side of the extremum, then look for simple exact roots.",
+      "id": "jee-advanced-01-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For real m, the quadratics x²−(m+2)x+2m=0 and x²−3x+m²−1=0 have at least one common root. Find the sum of squares of all distinct admissible m.",
+      "options": [
+        "45/4",
+        "13/2",
+        "29/4",
+        "37/4"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The first polynomial factors as (x−2)(x−m). If x=2 is common, substitution in the second gives m²−3=0, hence m=±√3. If x=m is common, substitution gives 2m²−3m−1=0. These two roots are real and distinct; neither equals ±√3 (substitute m²=3 in the second condition to check). For the latter pair the sum of squares is (3/2)²−2(−1/2)=13/4. The first pair contributes 6; total 37/4.\n\nShort trick: Factor one equation, split the common-root cases, and use Vieta to aggregate the parameter values.",
+      "id": "jee-advanced-01-q12"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Evaluate Σ from n=1 to 12 of n/[(n+1)(n+2)(n+3)].",
+      "options": [
+        "1/4",
+        "12/49",
+        "13/70",
+        "39/140"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Write n=(n+3)−3. Then the summand is 1/[(n+1)(n+2)]−3/[(n+1)(n+2)(n+3)]. The first sum telescopes to 1/2−1/14=3/7. The three-factor sum equals (1/2)[1/(2·3)−1/(14·15)]=17/210. Thus 3/7−3·17/210=13/70.\n\nShort trick: Decompose the numerator so both resulting sums telescope.",
+      "id": "jee-advanced-01-q13"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "In a triangle ABC, assume A=2B and b=5,c=7, where b,c are the opposite side lengths. Find a².",
+      "options": [
+        "84",
+        "49",
+        "60",
+        "70"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: By the sine rule, a/b=sin2B/sin B=2cos B. Also C=π−3B, so c/b=sin3B/sin B=3−4sin²B=4cos²B−1. Therefore 7/5=4cos²B−1, giving cos²B=3/5. Since a=2b cos B, a²=4·25·3/5=60. The resulting B is between 0 and π/3, so a valid triangle exists.\n\nShort trick: Use both the double- and triple-angle sine formulas in the sine rule; eliminate the angle before calculating the side.",
+      "id": "jee-advanced-01-q14"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Let A=[[2,1],[1,2]]. Find det(A⁴−2A²+3I), where I is the 2×2 identity.",
+      "options": [
+        "198",
+        "132",
+        "66",
+        "264"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Acting on (1,1), A multiplies by 3; acting on (1,−1), A multiplies by 1. These two vectors are independent and form an invertible change-of-coordinate matrix P. Thus P⁻¹(A⁴−2A²+3I)P is diagonal with entries 3⁴−2·3²+3=66 and 1−2+3=2. Determinants are unchanged by this conjugation, giving 66·2=132. Alternatively compute A²=[[5,4],[4,5]] and A⁴=[[41,40],[40,41]], then take the determinant of [[34,32],[32,34]].\n\nShort trick: For a symmetric 2×2 matrix with equal diagonals, sum and difference vectors diagonalize all its polynomial expressions; a direct row calculation gives the same result.",
+      "id": "jee-advanced-01-q15"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "A complex number z satisfies |z−2|=2|z+2|. Which statements about its locus are correct?",
+      "type": "multiple",
+      "options": [
+        "The minimum of Re(z²) is -14/9.",
+        "The maximum of |z| is 6.",
+        "Its center is (-10/3,0) and radius is 8/3.",
+        "The minimum of |z| is 4/3."
+      ],
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Solution: Squaring gives 3(x²+y²)+20x+12=0; the center is (-10/3,0), radius 8/3. The radial range is |center|±radius=[2/3,6]. Parameterize x=c+r cosθ,y=r sinθ. Then Re(z²)=c²−r²+2cru+2r²u² with u=cosθ∈[−1,1]. Minimum occurs at u=−c/(2r)=5/8 and equals c²/2−r²=-14/9. The minimum-modulus statement is false.\n\nShort trick: Square the modulus equation, then parameterize the circle to turn Re(z²) into a one-variable quadratic.",
+      "id": "jee-advanced-01-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Let f(x)=|x²−9|(x−3) for all real x. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "x=3 is a strict local maximum point.",
+        "x=−1 is a strict local minimum point.",
+        "f is differentiable at x=3, with f′(3)=1.",
+        "f is not differentiable at x=−3."
+      ],
+      "correct_indices": [
+        1,
+        3
+      ],
+      "explanation": "Solution: Put g(x)=(x−3)²(x+3); f=g outside [−3,3] and f=−g inside it. Since g′=(x−3)(3x+3), left and right derivatives at 3 are zero; at −3 they are 36 and −36, so no derivative. Inside, f′=−(x−3)(3x+3), negative before −1 and positive afterward: strict local minimum. At 3, f crosses from negative to positive, with a horizontal tangent, so it is not a local maximum.\n\nShort trick: Replace |x²−a²| piecewise before differentiating. A repeated zero can smooth a cusp but does not imply an extremum.",
+      "id": "jee-advanced-01-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "From T=(12,0), tangents are drawn to x²/36+y²/9=1 with contact points P,Q. Let F₁,F₂ be the ellipse's foci. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "PF₁·PF₂=45/2.",
+        "The area of triangle TPQ is 27/2√3.",
+        "PQ=3√3.",
+        "The chord of contact has equation x=3."
+      ],
+      "correct_indices": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Solution: The chord of contact is 2x/6=1, so x=3, y=±3/2√3. PQ=3√3. The perpendicular distance from T to PQ is 9; hence area=27/2√3. With eccentricity e=√(a²−b²)/a, focal distances are a±ex, so their product is a²−(a²−b²)/4=117/4, not 45/2.\n\nShort trick: Use the polar equation to obtain both contact points at once. Focal distances on an ellipse are a±ex.",
+      "id": "jee-advanced-01-q18"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Let x range over [0,2π). Consider cos(2x)+(-2/3)sin x=5/6. Which statements about all its distinct solutions are correct?",
+      "type": "multiple",
+      "options": [
+        "The product of sin x over those solutions is -1/12.",
+        "The sum of all the solutions is 4π.",
+        "There are exactly 6 distinct solutions.",
+        "The sum of cos²x over those solutions is 31/9."
+      ],
+      "correct_indices": [
+        1,
+        3
+      ],
+      "explanation": "Solution: With u=sin x, use cos2x=1−2u². The equation becomes (u−(-1/2))(u−(1/6))=0. Both roots are strictly between −1 and 1, one positive and one negative, each giving two solutions. The positive-sine pair sums to π, the negative-sine pair to 3π: all sum to 4π. Sum cos²x=2(1−(-1/2)²)+2(1−(1/6)²)=31/9. Product sin x=(-1/2)²(1/6)²=1/144, not -1/12.\n\nShort trick: Solve the quadratic in sin x; exploit the symmetry of each pair on one full period.",
+      "id": "jee-advanced-01-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(2,1,0), b=(0,1,1), p=(1,2,2) are given. Let M be the minimum of |p−sa−tb|² over real s,t. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "The squared area of the parallelogram spanned by a,b is 10.",
+        "M=1/9.",
+        "a·(b×p)=1.",
+        "At the minimum the residual p−sa−tb is parallel to (1,−2,2)."
+      ],
+      "correct_indices": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Solution: a×b=(1,−2,2), squared norm=9. The scalar triple product p·(a×b)=1; by cyclicity this equals a·(b×p). Orthogonal projection onto span(a,b) makes the residual perpendicular to both vectors, i.e. parallel to a×b. Its squared length is (p·(a×b))²/|a×b|²=1/9. The squared parallelogram area is 9, not 10.\n\nShort trick: The shortest residual lies in the one-dimensional perpendicular complement; use the scalar triple product rather than solving for s,t.",
+      "id": "jee-advanced-01-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the number of onto functions f:{1,2,…,6}→{1,2,3,4} such that f(1)=f(2) and exactly two domain elements map to 1.",
+      "type": "integer",
+      "correct_value": 72,
+      "explanation": "Solution: Let T(j)=3ʲ−3·2ʲ+3 count onto functions from j distinct objects to three labels (inclusion–exclusion). If f(1)=f(2)=1, the remaining 4 elements must cover 2,3,4: T(4)=36 ways. Otherwise choose two of the remaining 4 elements for image 1. Treat {1,2} as one object; there are 3 remaining objects, which must cover 2,3,4. This gives C(4,2)T(3)=36 ways. Total=72.\n\nShort trick: Compress forced equal images into one object, but count the preimage size before compression.",
+      "id": "jee-advanced-01-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define F(x)=∫ from x to 2x of (t−3)² dt for real x. Let α,β be the distinct real stationary abscissas of F. Find 49(α²+β²).",
+      "type": "integer",
+      "correct_value": 198,
+      "explanation": "Solution: Leibniz's rule gives F′(x)=2(2x−3)²−(x−3)²=7x²−18x+9. Its discriminant is 8·9>0. Vieta: α+β=18/7, αβ=9/7. Therefore 49(α²+β²)=49[(α+β)²−2αβ]=36·9−14·9=198.\n\nShort trick: For moving limits, differentiate the endpoints before expanding the integral; use Vieta to avoid radical roots.",
+      "id": "jee-advanced-01-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two tangents to the parabola y²=12x meet at T=(−3,12). If their contact points are P,Q and the area of triangle TPQ is S, find S².",
+      "type": "integer",
+      "correct_value": 162000,
+      "explanation": "Solution: The tangent ty=x+3t² passes through T iff t²−4t−1=0. Its roots u,v satisfy uv=−1, u+v=4; (u−v)²=4(2²+1). The tangent intersection is (3uv,3(u+v)), and contact points are (3u²,6u), (3v²,6v). Subtract T from each: P−T=3(u−v)(u,1), Q−T=−3(u−v)(v,1). The determinant magnitude is 9|u−v|³, so S²=81(u−v)⁶/4=16·81·(5)³=162000.\n\nShort trick: Area from a tangent intersection is a²|u−v|³/2; use the tangent-parameter discriminant directly.",
+      "id": "jee-advanced-01-q23"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct real x in [0,2π) satisfy cos(8x)+cos(2x)=0?",
+      "type": "integer",
+      "correct_value": 14,
+      "explanation": "Solution: Product-to-sum gives 2cos(5x)cos(3x)=0. On [0,2π), the two factors have 10 and 6 zeros. Shared zeros satisfy (2i+1)/(2·5)=(2j+1)/(2·3), so compare odd numerators after reducing. The shared x/π values are 1/2, 3/2 (2 shared zeros). Inclusion–exclusion gives 10+6−2=14.\n\nShort trick: Count zeros of the two cosine factors separately, then subtract their common zeros; parity after gcd reduction quickly gives the overlap.",
+      "id": "jee-advanced-01-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A permutation of 1,…,5 is chosen uniformly. Given that 1 and 2 are adjacent, the probability that either 2 and 3 are adjacent or 3 and 4 are adjacent (or both) is p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 5,
+      "explanation": "Solution: Let A,B,C denote adjacency of (1,2),(2,3),(3,4). |A|=2(4)!. For A∩B, the three labels form 123 or 321, giving 2(3)!. For A∩C, use two independently reversible blocks: 4(3)!. For A∩B∩C, the block 1234 or 4321 gives 2(2)!. Thus P(B∪C|A)=[6(3)!−2(2)!]/[2(4)!]=2/3. Sum=5.\n\nShort trick: Overlapping adjacencies form a single chain block, whereas disjoint pairs give independently reversible blocks. Apply inclusion–exclusion.",
+      "id": "jee-advanced-01-q25"
+    }
+  ]
+}

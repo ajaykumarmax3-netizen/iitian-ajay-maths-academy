@@ -1,0 +1,308 @@
+{
+  "id": "jee-main-02",
+  "title": "JEE Main Mock Test 02",
+  "course": "jee",
+  "minutes": 75,
+  "questions": [
+    {
+      "topic": "Algebra",
+      "prompt": "How many onto functions exist from a set of five elements to a set of three elements, if one specified domain element must map to a specified codomain element?",
+      "options": [
+        "48",
+        "60",
+        "54",
+        "50"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Fix the image of the specified element. The remaining four images have 3⁴ possibilities. Each of the other two codomain elements must appear: exclude 2·2⁴, then add back 1 for missing both. The result is 81−32+1=50.\n\nShort trick: Fix the required assignment before applying inclusion–exclusion to the remaining required images.",
+      "id": "jee-main-02-q01"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "A solution of dy/dx=(x+1)(y+2) passes through (0,−1). At what value of y does it pass when x=2?",
+      "options": [
+        "−2 + e^(2)",
+        "−2 + 2·e^(4)",
+        "2 + e^(4)",
+        "−2 + e^(4)"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Separate: dy/(y+2)=(x+1)dx. Since y(0)+2=1>0, ln(y+2)=x²/2+x+C with C=0. At x=2, ln(y+2)=4, so y=e⁴−2.\n\nShort trick: Use definite integration from the initial point to eliminate an arbitrary integration constant.",
+      "id": "jee-main-02-q02"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "For a=(1,2,−2), b=(2,−1,1), find the squared area of the parallelogram whose adjacent sides are 2a+b and a−3b.",
+      "options": [
+        "2450",
+        "2401",
+        "490",
+        "1225"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Their cross product is (2a+b)×(a−3b)=−7(a×b). Now |a|²=9, |b|²=6 and a·b=−2. Thus |a×b|²=54−4=50. The squared area is 49·50=2450.\n\nShort trick: For two linear combinations of a,b, their cross product scales by the determinant of the coefficient matrix.",
+      "id": "jee-main-02-q03"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "For x≥0, find the minimum of (x²+1)/(x+1).",
+      "options": [
+        "−2 + 2·√(2)",
+        "−1 + √(2)",
+        "1",
+        "−1 + 2·√(2)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Divide to obtain f(x)=x−1+2/(x+1). Set u=x+1≥1. Then f=u+2/u−2. By AM–GM, f≥2√2−2, with equality at u=√2, which is in the allowed domain.\n\nShort trick: Algebraic division can transform a rational-function minimum into an AM–GM expression.",
+      "id": "jee-main-02-q04"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "The equation 2sin x+√3 cos x=k has exactly one distinct solution x in [0,2π) for which positive value of k?",
+      "options": [
+        "√(3)",
+        "√(7)",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Write the left side as R sin(x+φ) where R=√(2²+(√3)²)=√7. The equation has two solutions for 0<k<R, one at k=R, and none for k>R. Therefore k=√7.\n\nShort trick: An expression A sin x+B cos x has amplitude √(A²+B²); one preimage on a full period occurs only at an extreme.",
+      "id": "jee-main-02-q05"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct x in [0,2π) satisfy cos 3x=cos 2x?",
+      "options": [
+        "6",
+        "5",
+        "8",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Equality of cosines gives 3x=2kπ+2x or 3x=2kπ−2x. The first gives x=2kπ (only 0 in the interval); the second gives x=2kπ/5 for k=0,1,2,3,4. Zero belongs to both families, so there are five distinct solutions.\n\nShort trick: Generate both angle families and remove their overlap.",
+      "id": "jee-main-02-q06"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of 1/[(x+1)(x+2)(x+3)] dx.",
+      "options": [
+        "ln(4/3)/2",
+        "ln(32/27)",
+        "ln(9/8)/2",
+        "ln(32/27)/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Partial fractions give 1/[2(x+1)]−1/(x+2)+1/[2(x+3)]. The antiderivative is (1/2)ln[(x+1)(x+3)/(x+2)²]. The ratio inside the log changes from 3/4 to 8/9. Hence the integral is (1/2)ln(32/27).\n\nShort trick: Combine the logarithms first to minimize endpoint arithmetic.",
+      "id": "jee-main-02-q07"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A fair coin is tossed six times. Given exactly three heads occur, what is the probability that no two heads are adjacent?",
+      "options": [
+        "1/5",
+        "1/4",
+        "2/5",
+        "1/10"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The conditioned sample space contains C(6,3)=20 equally likely strings. Arrange the three tails TTT; there are four gaps around and between them. Choose three gaps in C(4,3)=4 ways and place one head in each to ensure no adjacency. Probability=4/20=1/5.\n\nShort trick: After fixing the head count, use the gap method rather than independent-toss multiplication.",
+      "id": "jee-main-02-q08"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Two distinct integers are chosen uniformly from {1,2,…,15}. Find the probability that their product is odd and their sum is divisible by 4.",
+      "options": [
+        "4/15",
+        "8/105",
+        "16/105",
+        "4/35"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: For an odd product both integers are odd. Of the eight odd integers, four are 1 mod 4 and four are 3 mod 4. The sum is 0 mod 4 only when the pair uses one from each group. Favorable pairs=4·4=16, total pairs=C(15,2)=105.\n\nShort trick: Translate the product condition into parity, then classify by residues modulo 4.",
+      "id": "jee-main-02-q09"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Five observations have mean 8 and population variance 10. Each is transformed using y=(3x−4)/2, and one additional observation y=18 is appended. Find the population variance of the resulting six values.",
+      "options": [
+        "995/18",
+        "995/36",
+        "45/2",
+        "1873/12"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The five transformed values have mean (3·8−4)/2=10 and variance (3/2)²·10=45/2. Their sum is 50 and squared sum is 5(100+45/2)=1225/2. After appending 18, sum=68 and squared sum=1225/2+324=1873/2. Hence variance=1873/12−(68/6)²=995/36.\n\nShort trick: First transform the mean and variance, then convert to raw sums before adding a new value.",
+      "id": "jee-main-02-q10"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The tangent to x²/25+y²/9=1 at the point (3,12/5) intersects the coordinate axes at A and B. Find the area of triangle OAB.",
+      "options": [
+        "75/4",
+        "75/8",
+        "125/8",
+        "125/16"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The tangent is 3x/25+(12/5)y/9=1, or 3x/25+4y/15=1. Its intercepts are 25/3 and 15/4. Thus area=(1/2)(25/3)(15/4)=125/8.\n\nShort trick: Use xx₁/a²+yy₁/b²=1 and read the intercepts directly.",
+      "id": "jee-main-02-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "A polynomial P(x) leaves remainder 2x+3 when divided by x²−1, and remainder 16 when divided by x−2. Find the remainder when P(x) is divided by (x²−1)(x−2), evaluated at x=3.",
+      "options": [
+        "36",
+        "24",
+        "30",
+        "33"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: A remainder of degree at most 2 satisfying the first congruence has the form R(x)=2x+3+c(x²−1). At x=2 it must equal 16, giving 7+3c=16, hence c=3. Thus R(3)=9+3·8=33.\n\nShort trick: Build the new remainder by adding a multiple of the first divisor; this automatically preserves the first congruence.",
+      "id": "jee-main-02-q12"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "The acute angle between lines with direction ratios (1,2,m) and (2,−1,2) is 60°. Find the product of all possible real m.",
+      "options": [
+        "−45/16",
+        "−5/7",
+        "45/7",
+        "−45/7"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Their dot product is 2m, and squared norms are 5+m² and 9. Since cos²60°=1/4, the equation is 4m²/[9(5+m²)]=1/4. Thus 16m²=45+9m², or m²=45/7. The two possible values have product −45/7.\n\nShort trick: Square the acute-angle cosine relation to handle both signs of the direction-vector dot product.",
+      "id": "jee-main-02-q13"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For real a, let A=[[a,1],[2,a]]. If det(A²−I)=0, what is the sum of squares of all distinct possible a?",
+      "options": [
+        "12",
+        "8",
+        "16",
+        "10"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Factor A²−I=(A−I)(A+I). Therefore (a−1)²−2=0 or (a+1)²−2=0. The four distinct values are 1±√2 and −1±√2. Their squares sum to 2(1+2)+2(1+2)=12.\n\nShort trick: Factor a matrix polynomial before expanding its determinant.",
+      "id": "jee-main-02-q14"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "For which real m does the magnitude of the projection of (m,1,−2) on (1,−2,2) equal 4/3? Find the sum of squares of all such m.",
+      "options": [
+        "104",
+        "64",
+        "68",
+        "100"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The dot product is m−2−4=m−6, and the direction vector has magnitude 3. Thus |m−6|/3=4/3, implying m−6=±4. Values are 2 and 10; their squared sum is 4+100=104.\n\nShort trick: A projection magnitude leads to an absolute-value equation, not just a single signed dot-product equation.",
+      "id": "jee-main-02-q15"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The circles x²+y²−6x+2y−6=0 and x²+y²+2x−4y−1=0 intersect in a common chord. Find the squared length of that chord.",
+      "options": [
+        "21",
+        "15",
+        "12",
+        "10"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Subtract the circle equations to obtain the common chord line 8x−6y+5=0. The first circle has center (3,−1), radius squared 16. The squared distance from the center to the line is 35²/100=49/4. Half the chord has squared length 16−49/4=15/4, so the chord length squared is 15.\n\nShort trick: Find the radical axis first, then use chord length = 2√(r²−d²).",
+      "id": "jee-main-02-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(n→∞) n[(1+2/n)^(3n)/(1+3/n)^(2n)−1].",
+      "options": [
+        "3",
+        "1",
+        "−3",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let Rₙ be the quotient. Its logarithm is 3n ln(1+2/n)−2n ln(1+3/n). Using ln(1+u)=u−u²/2+O(u³), we get ln Rₙ=(6−6/n)−(6−9/n)+O(1/n²)=3/n+O(1/n²). Exponentiating gives Rₙ=1+3/n+O(1/n²). Therefore n(Rₙ−1)→3.\n\nShort trick: When limiting exponentials cancel, expand their logarithms one order further to obtain the first correction.",
+      "id": "jee-main-02-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A point P=(t,2t+1) is equidistant from the lines 3x+4y−5=0 and 4x−3y+10=0. Find the sum of all possible t.",
+      "options": [
+        "−19/39",
+        "2/39",
+        "7/13",
+        "−2/39"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The normal lengths are both 5. Hence |11t−1|=|7−2t|. Equal signs yield 13t=8, while opposite signs yield 9t=−6. The sum is 8/13−2/3=−2/39.\n\nShort trick: Equal distance from two lines means the point lies on one of the two angle bisectors.",
+      "id": "jee-main-02-q18"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "If y=(x²+1)^x for x>0, calculate y′(1).",
+      "options": [
+        "2·ln(2) + 4",
+        "ln(2) + 2",
+        "ln(4)",
+        "2·ln(2) + 2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Take logs: ln y=x ln(x²+1). Thus y′/y=ln(x²+1)+2x²/(x²+1). At x=1, y=2 and the logarithmic derivative is ln2+1. Hence y′(1)=2(ln2+1).\n\nShort trick: Use logarithmic differentiation whenever both the base and exponent vary.",
+      "id": "jee-main-02-q19"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "If Σ from r=0 to n of r²·C(n,r)=11520, where n is a positive integer, find n.",
+      "options": [
+        "9",
+        "11",
+        "8",
+        "10"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Differentiate (1+x)ⁿ twice and evaluate at x=1 to get Σ r(r−1)C(n,r)=n(n−1)2ⁿ⁻². One differentiation gives Σ rC(n,r)=n2ⁿ⁻¹. Since r²=r(r−1)+r, the required sum is n(n+1)2ⁿ⁻². For n=9 it equals 9·10·128=11520; this expression increases strictly with positive integer n.\n\nShort trick: Rewrite r² as r(r−1)+r to use the first two differentiated binomial identities.",
+      "id": "jee-main-02-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many 3-element subsets of {1,2,…,14} contain no two consecutive integers and have an even element sum?",
+      "type": "integer",
+      "correct_value": 110,
+      "explanation": "Solution: Write the ordered elements a₁<a₂<a₃. The gaps are at least two. Set b₁=a₁, b₂=a₂−1, b₃=a₃−2. This gives a bijection to ordinary triples from 1 to 12. Since Σaᵢ=Σbᵢ+3, the b-sum must be odd. There are 6 odd and 6 even possibilities; an odd sum requires either one odd and two evens or three odds. Count=6·C(6,2)+C(6,3)=110.\n\nShort trick: Compress successive gaps by subtracting 0,1,2. Then parity is an ordinary combination count.",
+      "id": "jee-main-02-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The curves y=x³−10x²+24x and y=0 enclose two bounded regions. If S is the sum of their areas, find 12S.",
+      "type": "integer",
+      "correct_value": 592,
+      "explanation": "Solution: Factor the cubic as x(x−4)(x−6); its roots are 0,4,6. It is positive on (0,4) and negative on (4,6). A scaled antiderivative is H(x)=3x⁴−40x³+144x², so H′=12y. Therefore 12S=H(4)−H(0)−[H(6)−H(4)]=2·(512)−(432)=592.\n\nShort trick: Find all intersections before integrating; subtract the negative lobe rather than letting signed areas cancel.",
+      "id": "jee-main-02-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "All distinct normals to y²=8x passing through (30,24) touch it at three points. Find the sum of the x-coordinates of these contact points.",
+      "type": "integer",
+      "correct_value": 52,
+      "explanation": "Solution: The normal at (2t²,4t) is y=−tx+4t+2t³. Substituting (30,24) gives t³−13t−12=0. Its factorization is (t+3)(t+1)(t−4), with three distinct real roots. Vieta gives Σt=0, Σtᵢtⱼ=−13, hence Σt²=2·13. Sum of x-coordinates=2Σt²=52.\n\nShort trick: Use the normal-parameter cubic and Vieta: no need to individually compute the contact coordinates.",
+      "id": "jee-main-02-q23"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let U and W be the closest points on the skew lines r=(3,2,1)+s(1,1,0) and r=(1,3,7)+t(0,1,1). If their midpoint is (a,b,c), find 6(a+b+c).",
+      "type": "integer",
+      "correct_value": 3,
+      "explanation": "Solution: UW is perpendicular to both direction vectors. With U−W=(2+s, -1+s−t, −6−t), the equations are 2s−t=−1 and s−2t=7. Solve: s=-3, t=-5. The midpoint is (U+W)/2; 6(a+b+c)=3[(17)+2s+2t]. Thus 3[17+2(-3)+2(-5)]=3.\n\nShort trick: Use perpendicularity of the shortest connector to both direction vectors; solve a 2×2 system rather than minimizing in two variables.",
+      "id": "jee-main-02-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Four distinct integers are selected uniformly from 1 to 14. Given exactly two are odd, the probability their sum is divisible by 4 equals p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 73,
+      "explanation": "Solution: The residue counts modulo 4 for 0,1,2,3 are 3,4,4,3. An even pair sums to 0 mod 4 in 9 ways (same residue), to 2 in 12 ways (mixed). An odd pair sums to 0 in 12 ways (mixed), to 2 in 9 ways (same residue). Both pair sums must match modulo 4. Favorable=9·12+12·9=216; conditional total=C(7,2)²=441. Thus probability=24/49, so p+q=73.\n\nShort trick: Separate the conditioned sample space into even and odd pairs; combine their residues instead of listing all four-element sets.",
+      "id": "jee-main-02-q25"
+    }
+  ]
+}

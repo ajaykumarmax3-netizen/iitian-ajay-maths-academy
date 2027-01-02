@@ -1,0 +1,308 @@
+{
+  "id": "jee-main-01",
+  "title": "JEE Main Mock Test 01",
+  "course": "jee",
+  "minutes": 75,
+  "questions": [
+    {
+      "topic": "Trigonometry",
+      "prompt": "Find the sum of all distinct solutions in [0,2π) of cos 2x=sin x.",
+      "options": [
+        "5·π/2",
+        "3·π",
+        "2·π",
+        "4·π"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Use cos2x=1−2sin²x. The resulting equation 2sin²x+sin x−1=0 factors as (2sin x−1)(sin x+1)=0. Thus x=π/6,5π/6,3π/2. Their sum is 5π/2.\n\nShort trick: Solve the algebraic equation in sin x first, then list angles in the specified interval.",
+      "id": "jee-main-01-q01"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let a=(1,2,1), b=(2,−1,1). Find the squared magnitude of the vector a×(a×b).",
+      "options": [
+        "35",
+        "105",
+        "210",
+        "216"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The vector triple-product identity gives a×(a×b)=a(a·b)−b|a|²=a−6b. Since |a|²=|b|²=6 and a·b=1, its squared norm is 6+36·6−12·1=210.\n\nShort trick: The vector triple product differs from a scalar triple product; a×(a×b)=a(a·b)−b(a·a).",
+      "id": "jee-main-01-q02"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to π/4 of x sec²x dx.",
+      "options": [
+        "−ln(2)/2 + π/4",
+        "ln(2)/2",
+        "π/8",
+        "ln(2)/2 + π/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Integrate by parts with u=x and dv=sec²x dx. The antiderivative is x tan x−∫tan x dx=x tan x+ln|cos x|. At π/4 it gives π/4+ln(1/√2)=π/4−(ln2)/2, and at zero it gives 0.\n\nShort trick: In integration by parts, differentiate the algebraic factor x and integrate the derivative of tan x.",
+      "id": "jee-main-01-q03"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct solutions in [0,2π) satisfy sin²x+sin x cos x=1?",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Rewrite as sin x cos x=cos²x, or cos x(sin x−cos x)=0. The first factor gives x=π/2,3π/2; the second gives x=π/4,5π/4. No overlap occurs, so there are four solutions.\n\nShort trick: Factor before dividing by a trigonometric expression; division by cos x would discard two solutions.",
+      "id": "jee-main-01-q04"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Let f(x)=sin x/x for x≠0 and f(0)=1. Find f″(0).",
+      "options": [
+        "0",
+        "1/3",
+        "−1/3",
+        "−1/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The expansion sin x/x=1−x²/6+O(x⁴) shows f′(0)=0. For nonzero x, f′(x)=(x cos x−sin x)/x². Then f″(0)=lim f′(x)/x=lim(x cos x−sin x)/x³=−1/3.\n\nShort trick: The coefficient of x² in a smooth expansion is f″(0)/2!, not f″(0).",
+      "id": "jee-main-01-q05"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(1,2,3) and b=(3,0,1) are given. Find the squared norm of (a×b)/|a+b|.",
+      "options": [
+        "13/9",
+        "26/9",
+        "14/9",
+        "26/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Compute a×b=(2,8,−6), with squared norm 4+64+36=104. Also a+b=(4,2,4), with squared norm 36. Hence the answer is 104/36=26/9.\n\nShort trick: Square the numerator and denominator norms separately; avoid evaluating square roots.",
+      "id": "jee-main-01-q06"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "For the hyperbola x²/16−y²/9=1, let P=(5,9/4) lie on its right branch. Find the product of distances from P to the two foci.",
+      "options": [
+        "369/16",
+        "441/16",
+        "325/16",
+        "225/16"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Here c=√(16+9)=5, so the foci are (5,0) and (−5,0). Distances from P are 9/4 and √(100+81/16)=41/4. Their product is 369/16.\n\nShort trick: The difference of focal distances is 2a=8; obtain the second distance from the first without a square root.",
+      "id": "jee-main-01-q07"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For A=[[2,1],[1,1]], compute tr(A⁵), where tr denotes the sum of diagonal entries.",
+      "options": [
+        "99",
+        "89",
+        "144",
+        "123"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: A²−3A+I=0 (direct multiplication). Thus Tₙ=tr(Aⁿ) satisfies Tₙ=3Tₙ₋₁−Tₙ₋₂ with T₀=2,T₁=3. This gives 7,18,47,123 for n=2,3,4,5.\n\nShort trick: Use the quadratic matrix identity to reduce powers of a 2×2 matrix to a simple recurrence.",
+      "id": "jee-main-01-q08"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "For k>1, the circle (x−k)²+(y−3)²=(k−1)² is externally tangent to x²+y²=4. Find k.",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The centers are (k,3) and (0,0). Their separation is √(k²+9); the sum of radii is (k−1)+2=k+1. Equality leads to k²+9=(k+1)², so 2k=8, k=4. It satisfies k>1 and the original unsquared equality.\n\nShort trick: Use external tangency first, then square the equation and check that the candidate obeys the radius constraint.",
+      "id": "jee-main-01-q09"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Box A contains 3 red and 1 blue ball; box B contains 2 red and 4 blue balls. A coin with P(H)=2/3 selects A on heads and B otherwise. Two balls are drawn without replacement from the chosen box. Given both are red, find the probability that A was chosen.",
+      "options": [
+        "3/4",
+        "5/6",
+        "15/16",
+        "7/8"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The likelihoods of two reds are C(3,2)/C(4,2)=1/2 for A and C(2,2)/C(6,2)=1/15 for B. Bayes gives (2/3·1/2)/[(2/3·1/2)+(1/3·1/15)]=(1/3)/(16/45)=15/16.\n\nShort trick: Multiply each prior by its likelihood; normalize only after combining the two possible origins.",
+      "id": "jee-main-01-q10"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The lines x+2y=7 and 2x−y=4 intersect at P. The line through P with equal positive intercepts on both axes cuts off a triangle with the axes. Find its area.",
+      "options": [
+        "25/2",
+        "10",
+        "12",
+        "18"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Solving the two equations gives P=(3,2). A line with equal positive intercepts has form x+y=d. Passing through P gives d=5. The intercept triangle has legs 5 and 5, so area=25/2.\n\nShort trick: Equal intercepts mean the sum x+y is constant; no slope calculation is needed.",
+      "id": "jee-main-01-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For how many integer values of m does x²−(m+1)x+m−1=0 have two real roots of opposite signs, both lying strictly between −3 and 3?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Opposite signs require m−1<0, so m<1. For the upward-opening quadratic with opposite-sign roots, both are inside (−3,3) exactly when f(−3)>0 and f(3)>0. These are 11+4m>0 and 5−2m>0. Thus −11/4<m<1, giving m=−2,−1,0.\n\nShort trick: If f(0)<0 and the leading coefficient is positive, positive endpoint values force one root on each side of zero inside the interval.",
+      "id": "jee-main-01-q12"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the area enclosed between y=x²−2x and y=2x−x².",
+      "options": [
+        "16/3",
+        "4/3",
+        "8/3",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The curves intersect when 2x²−4x=0, so x=0,2. Between them, y=2x−x² is the upper curve. Integrate their difference 4x−2x² on [0,2]: [2x²−2x³/3]₀²=8/3.\n\nShort trick: The area between curves is the integral of upper minus lower, not the integral of only one curve.",
+      "id": "jee-main-01-q13"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "If w is a non-real cube root of unity, evaluate |(2+w)⁵−(2+w²)⁵|².",
+      "options": [
+        "243",
+        "324",
+        "729",
+        "81"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The numbers 2+w and 2+w² are conjugates with modulus √3 and arguments ±π/6 (in either order). Their fifth powers differ by 2i(√3)⁵sin(5π/6), up to sign. Squaring the modulus gives 4·3⁵·(1/2)²=243.\n\nShort trick: For conjugate polar numbers r e^(±iθ), the modulus of the difference of kth powers equals 2rᵏ|sin(kθ)|.",
+      "id": "jee-main-01-q14"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Events A and B are independent with P(A∩B)=1/6 and P(A∪B)=2/3. Find the larger of P(A) and P(B).",
+      "options": [
+        "2/3",
+        "1/3",
+        "5/6",
+        "1/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let P(A)=p,P(B)=q. Independence gives pq=1/6; the union formula gives p+q=2/3+1/6=5/6. The roots of t²−(5/6)t+1/6=0 are 1/2 and 1/3, so the larger is 1/2.\n\nShort trick: Treat unknown probabilities as roots of a quadratic using their sum and product.",
+      "id": "jee-main-01-q15"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "If x²+xy+y²=7 and y is a differentiable function of x near (1,2), find d²y/dx² at (1,2).",
+      "options": [
+        "−21/125",
+        "42/125",
+        "−42/125",
+        "−24/125"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: First differentiation gives 2x+y+(x+2y)y′=0, so y′=−4/5 at (1,2). Differentiate again: 2+2y′+2(y′)²+(x+2y)y″=0. Substitute to get y″=−[2−8/5+32/25]/5=−42/125.\n\nShort trick: Differentiate the unsolved first-derivative equation; this often avoids a long quotient-rule expansion.",
+      "id": "jee-main-01-q16"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "If log₂x+logₓ2=5/2 for x>0, x≠1, find the product of all possible x.",
+      "options": [
+        "4",
+        "8",
+        "4·√(2)",
+        "√(2)"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Put u=log₂x, so logₓ2=1/u. Then 2u²−5u+2=0, giving u=2 or 1/2. Hence x=4 or √2, with product 4√2.\n\nShort trick: Use reciprocal logarithms to obtain a quadratic in a single variable.",
+      "id": "jee-main-01-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The normal to y²=8x at (2t²,4t) passes through (10,0). Find the sum of the squared y-coordinates of all distinct points of contact.",
+      "options": [
+        "32",
+        "96",
+        "48",
+        "64"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: For y²=4ax with a=2, the normal is y=−tx+4t+2t³. Substituting (10,0) gives 0=2t(t²−3). Thus t=0,±√3. The squared y-coordinates are 0,48,48, totaling 96.\n\nShort trick: The normal equation is cubic in t; for an axis point t=0 is one root.",
+      "id": "jee-main-01-q18"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define f(x)=ax+b for x≤2 and f(x)=x²−4 ln(x/2) for x>2. If f is differentiable at 2, find a+b.",
+      "options": [
+        "6",
+        "2",
+        "0",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Continuity at 2 gives 2a+b=4. Equality of derivatives gives a=2x−4/x at x=2, hence a=2. Thus b=0 and a+b=2.\n\nShort trick: For differentiability at a junction, impose both value matching and slope matching.",
+      "id": "jee-main-01-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Unit vectors a,b satisfy |2a−b|=√3. Find |3a+2b|².",
+      "options": [
+        "15",
+        "13",
+        "19",
+        "17"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Squaring the given norm yields 4+1−4(a·b)=3, so a·b=1/2. The requested square is 9+4+12(a·b)=13+6=19.\n\nShort trick: Extract the unknown dot product from one given norm and substitute into the second norm.",
+      "id": "jee-main-01-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many 3-element subsets of {1,2,…,12} contain no two consecutive integers and have an even element sum?",
+      "type": "integer",
+      "correct_value": 60,
+      "explanation": "Solution: Write the ordered elements a₁<a₂<a₃. The gaps are at least two. Set b₁=a₁, b₂=a₂−1, b₃=a₃−2. This gives a bijection to ordinary triples from 1 to 10. Since Σaᵢ=Σbᵢ+3, the b-sum must be odd. There are 5 odd and 5 even possibilities; an odd sum requires either one odd and two evens or three odds. Count=5·C(5,2)+C(5,3)=60.\n\nShort trick: Compress successive gaps by subtracting 0,1,2. Then parity is an ordinary combination count.",
+      "id": "jee-main-01-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The curves y=x³−8x²+15x and y=0 enclose two bounded regions. If S is the sum of their areas, find 12S.",
+      "type": "integer",
+      "correct_value": 253,
+      "explanation": "Solution: Factor the cubic as x(x−3)(x−5); its roots are 0,3,5. It is positive on (0,3) and negative on (3,5). A scaled antiderivative is H(x)=3x⁴−32x³+90x², so H′=12y. Therefore 12S=H(3)−H(0)−[H(5)−H(3)]=2·(189)−(125)=253.\n\nShort trick: Find all intersections before integrating; subtract the negative lobe rather than letting signed areas cancel.",
+      "id": "jee-main-01-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "All distinct normals to y²=8x passing through (18,12) touch it at three points. Find the sum of the x-coordinates of these contact points.",
+      "type": "integer",
+      "correct_value": 28,
+      "explanation": "Solution: The normal at (2t²,4t) is y=−tx+4t+2t³. Substituting (18,12) gives t³−7t−6=0. Its factorization is (t+2)(t+1)(t−3), with three distinct real roots. Vieta gives Σt=0, Σtᵢtⱼ=−7, hence Σt²=2·7. Sum of x-coordinates=2Σt²=28.\n\nShort trick: Use the normal-parameter cubic and Vieta: no need to individually compute the contact coordinates.",
+      "id": "jee-main-01-q23"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let U and W be the closest points on the skew lines r=(2,2,1)+s(1,1,0) and r=(1,2,5)+t(0,1,1). If their midpoint is (a,b,c), find 6(a+b+c).",
+      "type": "integer",
+      "correct_value": 9,
+      "explanation": "Solution: UW is perpendicular to both direction vectors. With U−W=(1+s, 0+s−t, −4−t), the equations are 2s−t=−1 and s−2t=4. Solve: s=-2, t=-3. The midpoint is (U+W)/2; 6(a+b+c)=3[(13)+2s+2t]. Thus 3[13+2(-2)+2(-3)]=9.\n\nShort trick: Use perpendicularity of the shortest connector to both direction vectors; solve a 2×2 system rather than minimizing in two variables.",
+      "id": "jee-main-01-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Four distinct integers are selected uniformly from 1 to 10. Given exactly two are odd, the probability their sum is divisible by 4 equals p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 37,
+      "explanation": "Solution: The residue counts modulo 4 for 0,1,2,3 are 2,3,3,2. An even pair sums to 0 mod 4 in 4 ways (same residue), to 2 in 6 ways (mixed). An odd pair sums to 0 in 6 ways (mixed), to 2 in 4 ways (same residue). Both pair sums must match modulo 4. Favorable=4·6+6·4=48; conditional total=C(5,2)²=100. Thus probability=12/25, so p+q=37.\n\nShort trick: Separate the conditioned sample space into even and odd pairs; combine their residues instead of listing all four-element sets.",
+      "id": "jee-main-01-q25"
+    }
+  ]
+}

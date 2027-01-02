@@ -1,0 +1,331 @@
+{
+  "id": "jee-advanced-05",
+  "title": "JEE Advanced Mock Test 05",
+  "course": "jee",
+  "minutes": 90,
+  "questions": [
+    {
+      "topic": "Algebra",
+      "prompt": "How many six-digit numbers using distinct digits from {0,1,2,3,4,5,6} have exactly three even digits, end in an odd digit, and have no consecutive even digits?",
+      "options": [
+        "144",
+        "72",
+        "108",
+        "216"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: All three odds 1,3,5 occur. Because the last digit is odd, three nonadjacent evens must fill the three gaps before these odds, forcing E,O,E,O,E,O. Arrange odds in 3!=6 ways. If 0 is omitted, the even digits have 3!=6 orders. If 0 is included, choose its two companions in C(3,2)=3 ways; each selection has 3!−2!=4 orders not beginning with zero. Total=6(6+3·4)=108.\n\nShort trick: Fix the parity pattern before counting digit orders; subtract the leading-zero cases only when 0 is selected.",
+      "id": "jee-advanced-05-q01"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Let X be the number of distinct faces seen in four fair die rolls. Find P(X=3 | the first and last rolls are different).",
+      "options": [
+        "4/9",
+        "5/9",
+        "1/2",
+        "2/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Condition on fixed distinct first and last faces A,B. The middle two rolls still have 36 equally likely ordered outcomes. To obtain exactly three distinct faces, choose the new face C in four ways. For each C, the middle rolls must be from {A,B,C} with at least one C. This gives 3²−2²=5 orders, all producing exactly three distinct faces. The conditional chance is 4·5/36=5/9, independent of the actual endpoints.\n\nShort trick: Fix the conditioned distinct faces first; count new face choices and exclude the interior sequences with no new face.",
+      "id": "jee-advanced-05-q02"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The lines through P=(2,3) that cut off an area of 24 from the positive coordinate axes have x-intercepts a₁,a₂. Find a₁+a₂.",
+      "options": [
+        "16",
+        "18",
+        "12",
+        "20"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let the intercepts be a,b>0. Area ab/2=24 gives ab=48. Since P lies on the line, 2/a+3/b=1; multiplying by ab gives 2b+3a=48. Substitute b=48/a to get 3a²−48a+96=0, or a²−16a+32=0. Both roots are positive and distinct, giving valid positive b. Their sum is 16.\n\nShort trick: Combine intercept form and the area-product constraint to obtain a quadratic; use Vieta rather than computing both lines.",
+      "id": "jee-advanced-05-q03"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "For how many real t is the system x+y+z=1, x+ty+2z=2, x+2y+tz=2 consistent but not uniquely solvable?",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Subtract the first row from the other rows to get (t−1)y+z=1 and y+(t−1)z=1. The determinant of this pair is (t−1)²−1=t(t−2). A nonunique system can therefore occur only at t=0 or 2. At t=0 the reduced equations are −y+z=1 and y−z=1, inconsistent. At t=2 they coincide: y+z=1, leaving infinitely many solutions with x=0. So exactly one t qualifies.\n\nShort trick: A zero determinant is only a candidate: the right-hand sides decide consistency.",
+      "id": "jee-advanced-05-q04"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Evaluate [Σ from r=0 to 7 of r(r−1) C(10,r)C(8,7−r)] / C(18,7).",
+      "options": [
+        "105/17",
+        "210/17",
+        "120/17",
+        "35/17"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Use r(r−1)C(10,r)=90C(8,r−2). Set j=r−2; Vandermonde’s convolution gives Σ C(8,j)C(8,5−j)=C(16,5). Thus the ratio is 90 C(16,5)/C(18,7)=90·7·6/(18·17)=210/17.\n\nShort trick: A falling-factorial weight shifts the binomial index; Vandermonde then collapses the sum.",
+      "id": "jee-advanced-05-q05"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define F(x)=∫ from x to x² of (1−t)dt for real x. Find the sum of squares of all real stationary abscissas of F.",
+      "options": [
+        "3/2",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Both integration endpoints depend on x. By the fundamental theorem, F′(x)=2x(1−x²)−(1−x)=−2x³+3x−1. Setting this to zero gives 2x³−3x+1=(x−1)(2x²+2x−1)=0. The quadratic has positive discriminant 12 and neither root equals 1, so all three roots are real and distinct. Their sum is zero and sum of pairwise products is −3/2. Thus the squared sum is 0²−2(−3/2)=3.\n\nShort trick: Differentiate both variable limits with their signs; prove all roots are real, then use Vieta for the squared sum.",
+      "id": "jee-advanced-05-q06"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two circles with centers (0,0) and (8,6), and radii 3 and 4, have direct and transverse common tangents. Let Ld and Lt be the lengths of the tangent segments between their respective contact points. Find (Ld·Lt)².",
+      "options": [
+        "2601",
+        "5100",
+        "9801",
+        "5049"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Center distance is 10, larger than the sum of radii 7, so both types exist. The perpendicular normal displacement between contact radii is |4−3|=1 for direct tangents but 4+3=7 for transverse tangents. By the right-triangle relation, Ld²=100−1=99 and Lt²=100−49=51. Thus (Ld·Lt)²=99·51=5049.\n\nShort trick: Direct tangents use the difference of radii; transverse tangents use their sum. Multiply squared lengths to avoid radicals.",
+      "id": "jee-advanced-05-q07"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of x⁴/(1+x²)² dx.",
+      "options": [
+        "5/4 − 3·π/8",
+        "3/4 − π/8",
+        "1 − π/4",
+        "π/8"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Write x⁴=[(1+x²)−1]², so the integrand is 1−2/(1+x²)+1/(1+x²)². For the last integral put x=tan θ; it becomes ∫₀^(π/4) cos²θ dθ=π/8+1/4. The middle integral contributes −π/2 and the constant gives 1. Total=5/4−3π/8.\n\nShort trick: Rewrite the numerator as a polynomial in the denominator’s inner factor before using x=tan θ.",
+      "id": "jee-advanced-05-q08"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Six distinct integers are selected from {0,1,…,10} so that their mean is 5. Let M and m be the largest and smallest achievable population variances. Find M−m.",
+      "options": [
+        "38/3",
+        "10",
+        "12",
+        "14"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Use deviations d=x−5. The six distinct integers d lie in [−5,5] and sum to zero. To maximize Σd², take the six largest available squares, achieved by ±5,±4,±3; sum=100 and this set has zero sum. To minimize, if 0 is absent, the six smallest available nonzero squares are achieved by ±1,±2,±3, sum=28 with zero sum. If 0 is included, the five nonzero deviations cannot all lie in ±1,±2,±3, because omitting one of those six nonzero values destroys their zero sum. Hence at least one with |d|≥4 occurs. The other four contribute at least 1+1+4+4=10. Equality with |d|=4 would force ±1,±2 whose sum is zero and could not offset ±4. If their squares are not the four smallest, their sum is at least 1+1+4+9=15; if |d|≥5, its square plus the other four smallest nonzero squares is at least 25+10=35. Thus any feasible set containing 0 has square sum greater than 28. So M=100/6,m=28/6, and M−m=12.\n\nShort trick: Work with deviations and enforce distinctness plus the zero-sum constraint; naive selection of six smallest squares does not respect the mean.",
+      "id": "jee-advanced-05-q09"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Evaluate cos(π/17)cos(2π/17)cos(4π/17)cos(8π/17).",
+      "options": [
+        "−1/16",
+        "1/8",
+        "1/32",
+        "1/16"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Repeatedly use sin2θ=2sinθ cosθ. Multiplying four stages gives 16 sin θ cos θ cos2θ cos4θ cos8θ=sin16θ. At θ=π/17, sin16θ=sin(π−θ)=sin θ≠0. Dividing gives the product 1/16.\n\nShort trick: Doubling-angle products telescope to a ratio of two sines, which can be equal by supplementary-angle symmetry.",
+      "id": "jee-advanced-05-q10"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of x[ln(1+x²)]² dx.",
+      "options": [
+        "ln(2)²",
+        "(1 − ln(2))²",
+        "1 − ln(2)",
+        "(1 − ln(2))²/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Substitute u=1+x², so du=2x dx and the limits are 1,2. The integral is (1/2)∫₁²(ln u)²du. Integrate by parts: ∫ln²u du=u ln²u−2∫ln u du=u[(ln u)²−2ln u+2]. Evaluation gives ln²2−2ln2+1=(1−ln2)².\n\nShort trick: Substitution exposes a standard logarithm integral; a second integration by parts completes the square in the final value.",
+      "id": "jee-advanced-05-q11"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Evaluate arctan(1/2)+arctan(1/5)+arctan(1/8) using principal inverse tangents.",
+      "options": [
+        "π/3",
+        "3·π/8",
+        "π/4",
+        "π/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Let A,B,C be the three positive inverse tangents. Tan(A+B)=(1/2+1/5)/(1−1/10)=7/9. Since A+B<π/2 (both positive and the cosine product factor 1−1/10 is positive), use tan(A+B+C)=(7/9+1/8)/(1−7/72)=1. Also 1−7/72>0 implies A+B+C<π/2. Hence the required sum is π/4.\n\nShort trick: For inverse-tangent addition, a positive denominator together with positive acute summands establishes the correct branch.",
+      "id": "jee-advanced-05-q12"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Two lines r=(1,0,2)+s(2,1,−1) and r=(3,k,0)+t(1,−1,2) are coplanar. Find k.",
+      "options": [
+        "−8/5",
+        "5/8",
+        "4/5",
+        "8/5"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Coplanarity of nonparallel lines requires zero triple product of their directions and the displacement between base points. The cross product (2,1,−1)×(1,−1,2)=(1,−5,−3), while the displacement is (2,k,−2). Their dot product is 2−5k+6=8−5k. Therefore k=8/5.\n\nShort trick: For two nonparallel lines, intersection is equivalent to coplanarity, testable by one scalar triple product.",
+      "id": "jee-advanced-05-q13"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "The line r=(1,2,3)+t(1,−1,2) intersects x+y+z=10 at P. Find the squared area of triangle OAP, where O=(0,0,0) and A=(1,2,3).",
+      "options": [
+        "59/4",
+        "59",
+        "236",
+        "118"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Substituting into x+y+z=10 gives 6+2t=10, so t=2. Write P=A+2d with d=(1,−1,2). The area is |A×P|/2=|2A×d|/2=|A×d|. Now A×d=(7,1,−3), hence the area squared is 49+1+9=59.\n\nShort trick: Use the parametric representation P=A+td and factor the scalar t out of the area cross product.",
+      "id": "jee-advanced-05-q14"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 3 of |x²−3x+2|/(x+1) dx.",
+      "options": [
+        "12 ln(4/3) − 5/2",
+        "12 ln(4/3) − 2",
+        "6 ln(2) − 5/2",
+        "6 ln(4/3) − 1/2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The numerator factors as (x−1)(x−2), positive on [0,1] and [2,3], negative on [1,2]. On the positive-sign intervals the quotient is x−4+6/(x+1), with antiderivative F=x²/2−4x+6ln(x+1). Therefore the required integral is [F(1)−F(0)]−[F(2)−F(1)]+[F(3)−F(2)]=2F(1)−2F(2)+F(3)−F(0). Substituting F(1)=−7/2+6ln2,F(2)=−6+6ln3,F(3)=−15/2+6ln4,F(0)=0 gives 12ln(4/3)−5/2.\n\nShort trick: Split the absolute-value integral at the two roots, then reuse just one antiderivative with alternating signs.",
+      "id": "jee-advanced-05-q15"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "A complex number z satisfies |z−6|=2|z+6|. Which statements about its locus are correct?",
+      "type": "multiple",
+      "options": [
+        "The minimum of |z| is 4.",
+        "Its center is (-10,0) and radius is 8.",
+        "The minimum of Re(z²) is -14.",
+        "The maximum of |z| is 18."
+      ],
+      "correct_indices": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Solution: Squaring gives 3(x²+y²)+60x+108=0; the center is (-10,0), radius 8. The radial range is |center|±radius=[2,18]. Parameterize x=c+r cosθ,y=r sinθ. Then Re(z²)=c²−r²+2cru+2r²u² with u=cosθ∈[−1,1]. Minimum occurs at u=−c/(2r)=5/8 and equals c²/2−r²=-14. The minimum-modulus statement is false.\n\nShort trick: Square the modulus equation, then parameterize the circle to turn Re(z²) into a one-variable quadratic.",
+      "id": "jee-advanced-05-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Let f(x)=|x²−49|(x−7) for all real x. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "f is differentiable at x=7, with f′(7)=1.",
+        "f is not differentiable at x=−7.",
+        "x=−7/3 is a strict local minimum point.",
+        "x=7 is a strict local maximum point."
+      ],
+      "correct_indices": [
+        1,
+        2
+      ],
+      "explanation": "Solution: Put g(x)=(x−7)²(x+7); f=g outside [−7,7] and f=−g inside it. Since g′=(x−7)(3x+7), left and right derivatives at 7 are zero; at −7 they are 196 and −196, so no derivative. Inside, f′=−(x−7)(3x+7), negative before −7/3 and positive afterward: strict local minimum. At 7, f crosses from negative to positive, with a horizontal tangent, so it is not a local maximum.\n\nShort trick: Replace |x²−a²| piecewise before differentiating. A repeated zero can smooth a cusp but does not imply an extremum.",
+      "id": "jee-advanced-05-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "From T=(20,0), tangents are drawn to x²/100+y²/49=1 with contact points P,Q. Let F₁,F₂ be the ellipse's foci. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "The chord of contact has equation x=5.",
+        "PQ=7√3.",
+        "PF₁·PF₂=149/2.",
+        "The area of triangle TPQ is 105/2√3."
+      ],
+      "correct_indices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Solution: The chord of contact is 2x/10=1, so x=5, y=±7/2√3. PQ=7√3. The perpendicular distance from T to PQ is 15; hence area=105/2√3. With eccentricity e=√(a²−b²)/a, focal distances are a±ex, so their product is a²−(a²−b²)/4=349/4, not 149/2.\n\nShort trick: Use the polar equation to obtain both contact points at once. Focal distances on an ellipse are a±ex.",
+      "id": "jee-advanced-05-q18"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Let x range over [0,2π). Consider cos(2x)+(2/3)sin x=1/6. Which statements about all its distinct solutions are correct?",
+      "type": "multiple",
+      "options": [
+        "There are exactly 6 distinct solutions.",
+        "The sum of all the solutions is 4π.",
+        "The product of sin x over those solutions is -5/12.",
+        "The sum of cos²x over those solutions is 19/9."
+      ],
+      "correct_indices": [
+        1,
+        3
+      ],
+      "explanation": "Solution: With u=sin x, use cos2x=1−2u². The equation becomes (u−(-1/2))(u−(5/6))=0. Both roots are strictly between −1 and 1, one positive and one negative, each giving two solutions. The positive-sine pair sums to π, the negative-sine pair to 3π: all sum to 4π. Sum cos²x=2(1−(-1/2)²)+2(1−(5/6)²)=19/9. Product sin x=(-1/2)²(5/6)²=25/144, not -5/12.\n\nShort trick: Solve the quadratic in sin x; exploit the symmetry of each pair on one full period.",
+      "id": "jee-advanced-05-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(6,1,0), b=(0,1,1), p=(1,6,2) are given. Let M be the minimum of |p−sa−tb|² over real s,t. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "a·(b×p)=-23.",
+        "The squared area of the parallelogram spanned by a,b is 74.",
+        "At the minimum the residual p−sa−tb is parallel to (1,−6,6).",
+        "M=529/73."
+      ],
+      "correct_indices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Solution: a×b=(1,−6,6), squared norm=73. The scalar triple product p·(a×b)=-23; by cyclicity this equals a·(b×p). Orthogonal projection onto span(a,b) makes the residual perpendicular to both vectors, i.e. parallel to a×b. Its squared length is (p·(a×b))²/|a×b|²=529/73. The squared parallelogram area is 73, not 74.\n\nShort trick: The shortest residual lies in the one-dimensional perpendicular complement; use the scalar triple product rather than solving for s,t.",
+      "id": "jee-advanced-05-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the number of onto functions f:{1,2,…,10}→{1,2,3,4} such that f(1)=f(2) and exactly two domain elements map to 1.",
+      "type": "integer",
+      "correct_value": 56364,
+      "explanation": "Solution: Let T(j)=3ʲ−3·2ʲ+3 count onto functions from j distinct objects to three labels (inclusion–exclusion). If f(1)=f(2)=1, the remaining 8 elements must cover 2,3,4: T(8)=5796 ways. Otherwise choose two of the remaining 8 elements for image 1. Treat {1,2} as one object; there are 7 remaining objects, which must cover 2,3,4. This gives C(8,2)T(7)=50568 ways. Total=56364.\n\nShort trick: Compress forced equal images into one object, but count the preimage size before compression.",
+      "id": "jee-advanced-05-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define F(x)=∫ from x to 2x of (t−7)² dt for real x. Let α,β be the distinct real stationary abscissas of F. Find 49(α²+β²).",
+      "type": "integer",
+      "correct_value": 1078,
+      "explanation": "Solution: Leibniz's rule gives F′(x)=2(2x−7)²−(x−7)²=7x²−42x+49. Its discriminant is 8·49>0. Vieta: α+β=42/7, αβ=49/7. Therefore 49(α²+β²)=49[(α+β)²−2αβ]=36·49−14·49=1078.\n\nShort trick: For moving limits, differentiate the endpoints before expanding the integral; use Vieta to avoid radical roots.",
+      "id": "jee-advanced-05-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two tangents to the parabola y²=28x meet at T=(−7,84). If their contact points are P,Q and the area of triangle TPQ is S, find S².",
+      "type": "integer",
+      "correct_value": 1945885648,
+      "explanation": "Solution: The tangent ty=x+7t² passes through T iff t²−12t−1=0. Its roots u,v satisfy uv=−1, u+v=12; (u−v)²=4(6²+1). The tangent intersection is (7uv,7(u+v)), and contact points are (7u²,14u), (7v²,14v). Subtract T from each: P−T=7(u−v)(u,1), Q−T=−7(u−v)(v,1). The determinant magnitude is 49|u−v|³, so S²=2401(u−v)⁶/4=16·2401·(37)³=1945885648.\n\nShort trick: Area from a tangent intersection is a²|u−v|³/2; use the tangent-parameter discriminant directly.",
+      "id": "jee-advanced-05-q23"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct real x in [0,2π) satisfy cos(16x)+cos(2x)=0?",
+      "type": "integer",
+      "correct_value": 30,
+      "explanation": "Solution: Product-to-sum gives 2cos(9x)cos(7x)=0. On [0,2π), the two factors have 18 and 14 zeros. Shared zeros satisfy (2i+1)/(2·9)=(2j+1)/(2·7), so compare odd numerators after reducing. The shared x/π values are 1/2, 3/2 (2 shared zeros). Inclusion–exclusion gives 18+14−2=30.\n\nShort trick: Count zeros of the two cosine factors separately, then subtract their common zeros; parity after gcd reduction quickly gives the overlap.",
+      "id": "jee-advanced-05-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A permutation of 1,…,9 is chosen uniformly. Given that 1 and 2 are adjacent, the probability that either 2 and 3 are adjacent or 3 and 4 are adjacent (or both) is p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 19,
+      "explanation": "Solution: Let A,B,C denote adjacency of (1,2),(2,3),(3,4). |A|=2(8)!. For A∩B, the three labels form 123 or 321, giving 2(7)!. For A∩C, use two independently reversible blocks: 4(7)!. For A∩B∩C, the block 1234 or 4321 gives 2(6)!. Thus P(B∪C|A)=[6(7)!−2(6)!]/[2(8)!]=5/14. Sum=19.\n\nShort trick: Overlapping adjacencies form a single chain block, whereas disjoint pairs give independently reversible blocks. Apply inclusion–exclusion.",
+      "id": "jee-advanced-05-q25"
+    }
+  ]
+}

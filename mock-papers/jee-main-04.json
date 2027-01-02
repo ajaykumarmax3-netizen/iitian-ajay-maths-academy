@@ -1,0 +1,308 @@
+{
+  "id": "jee-main-04",
+  "title": "JEE Main Mock Test 04",
+  "course": "jee",
+  "minutes": 75,
+  "questions": [
+    {
+      "topic": "Algebra",
+      "prompt": "Let A=[[1,2],[3,5]] and B=[[2,−1],[1,1]]. Find the sum of all entries of (AB)⁻¹.",
+      "options": [
+        "−2",
+        "2",
+        "5/3",
+        "−5/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Multiply to obtain AB=[[4,1],[11,2]]. Its determinant is −3, and inverse is (−1/3)[[2,−1],[−11,4]]. The sum is (−1/3)(−6)=2.\n\nShort trick: For a 2×2 inverse, its entry sum is (a+d−b−c)/determinant.",
+      "id": "jee-main-04-q01"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Tangents from P=(5,5) to x²+y²−2x−4y−4=0 touch at A and B. Find the length squared of AB.",
+      "options": [
+        "324/25",
+        "144/5",
+        "256/25",
+        "576/25"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The circle center is C=(1,2) and r=3. PC=5. Each tangent has length √(25−9)=4. Let M be the midpoint of the chord of contact. In the right triangle CAP, CM=CA²/CP=9/5. Therefore AM²=9−81/25=144/25. Thus AB²=4AM²=576/25.\n\nShort trick: For chord of contact from distance d, its length is 2r√(d²−r²)/d.",
+      "id": "jee-main-04-q02"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Find the squared shortest distance between r=(1,0,2)+t(1,2,−1) and r=(3,1,0)+s(2,−1,1).",
+      "options": [
+        "7/5",
+        "81/35",
+        "9/35",
+        "5/7"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The common perpendicular direction is d×e=(1,−3,−5), of squared length 35. The vector B−A=(2,1,−2) has dot product 2−3+10=9 with it. Therefore the shortest distance squared is 81/35.\n\nShort trick: For nonparallel lines, project the joining vector onto the common perpendicular direction.",
+      "id": "jee-main-04-q03"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of x³/(1+x²) dx.",
+      "options": [
+        "1/2 − ln(2)/2",
+        "ln(2)/2",
+        "1 − ln(2)",
+        "ln(2)/2 + 1/2"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Divide the integrand: x³/(1+x²)=x−x/(1+x²). The antiderivative is x²/2−ln(1+x²)/2. Evaluating at 1 and 0 gives (1−ln2)/2.\n\nShort trick: Use algebraic division to produce a simple polynomial plus a logarithmic derivative.",
+      "id": "jee-main-04-q04"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Suppose sin x−cos x=1/2. Find sin⁶x+cos⁶x.",
+      "options": [
+        "19/32",
+        "55/64",
+        "5/8",
+        "37/64"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Squaring gives 1−2sin x cos x=1/4, so sin x cos x=3/8. Use a³+b³=(a+b)³−3ab(a+b) with a=sin²x,b=cos²x. Then sin⁶x+cos⁶x=1−3·9/64=37/64.\n\nShort trick: Convert symmetric powers of sine and cosine into powers of their product.",
+      "id": "jee-main-04-q05"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Evaluate sin(π/18)sin(5π/18)sin(7π/18).",
+      "options": [
+        "1/8",
+        "1/4",
+        "1/16",
+        "1/6"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Use 4sin A sin(π/3−A) sin(π/3+A)=sin 3A, obtained by product-to-sum. Set A=π/18; the other angles become 5π/18 and 7π/18. Since sin(π/6)=1/2, the product is 1/8.\n\nShort trick: Three sine factors with angles 60°±A can collapse to one triple-angle sine.",
+      "id": "jee-main-04-q06"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to π/2 of sin⁵x cos³x dx.",
+      "options": [
+        "1/48",
+        "1/30",
+        "1/12",
+        "1/24"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write cos³x=cos x(1−sin²x). Substitute u=sin x, du=cos x dx. The limits are 0 and 1; the integral becomes ∫₀¹(u⁵−u⁷)du=1/6−1/8=1/24.\n\nShort trick: When an odd power of cosine appears, reserve one cos x dx and convert the remaining even power to sine.",
+      "id": "jee-main-04-q07"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "How many real solutions does the equation x³−3x+1=0 have in the open interval (−2,2)?",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: For g(x)=x³−3x+1, g′(x)=3(x²−1). The function is strictly increasing on (−2,−1), decreasing on (−1,1), and increasing on (1,2). The values at −2,−1,1,2 are −1,3,−1,3 respectively. Each interval has exactly one zero by continuity and strict monotonicity.\n\nShort trick: Use critical points to split a root-count question into monotone intervals.",
+      "id": "jee-main-04-q08"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Six observations have mean 10 and population variance 8. Four observations are 7,8,11,12. Find the absolute difference between the remaining two observations.",
+      "options": [
+        "2·√(14)",
+        "2·√(7)",
+        "√(14)",
+        "4·√(7)"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The total sum is 60 and the four known values sum to 38, so u+v=22. The total squared sum is 6(100+8)=648; the known squared sum is 49+64+121+144=378, hence u²+v²=270. Thus (u−v)²=2·270−22²=56, giving |u−v|=2√14.\n\nShort trick: Recover the squared difference from the first two raw moments without solving for either observation.",
+      "id": "jee-main-04-q09"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many five-digit positive integers formed from 0,1,2,3,4,5, without repetition, have exactly two even digits and are divisible by 5?",
+      "options": [
+        "96",
+        "120",
+        "108",
+        "84"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: A multiple of 5 ends in 0 or 5. Ending 0: choose one more even digit (2 or 4) and all three odd digits; arrange the first four in 2·4!=48 ways. Ending 5: choose two even digits from 0,2,4 and both 1 and 3. Pair {2,4} gives 24 arrangements; each of two pairs containing 0 gives 24−6=18. Total=48+24+36=108.\n\nShort trick: Split by the last digit first, then exclude a leading zero only where needed.",
+      "id": "jee-main-04-q10"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "The first three terms of an increasing geometric progression have sum 21 and the sum of their reciprocals is 7/12. Find the common ratio.",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "3/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Write the terms as a/r,a,ar. Their sum is a(1/r+1+r)=21; the reciprocal sum is (1/r+1+r)/a=7/12. Dividing yields a²=36. The positive sum implies a=6; then r+1/r=5/2. Solving 2r²−5r+2=0 gives 2 or 1/2. Increasing positive terms require r=2.\n\nShort trick: For three consecutive GP terms, product of the ordinary sum and reciprocal sum equals (r+1+1/r)².",
+      "id": "jee-main-04-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the coefficient of x³ in (2x−1)⁵(1+x)⁴.",
+      "options": [
+        "−84",
+        "84",
+        "−24",
+        "24"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The coefficients of x⁰,x¹,x²,x³ in (2x−1)⁵ are −1,10,−40,80, and those in (1+x)⁴ are 1,4,6,4. Collect degree 3: (−1)·4+10·6−40·4+80=−24.\n\nShort trick: Only pairs of degrees summing to 3 contribute; truncate both expansions at degree 3.",
+      "id": "jee-main-04-q12"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "The values 1,2,3,4,5 have frequencies 2,k,4,3,1 respectively. Their arithmetic mean is 39/14. Find the population variance.",
+      "options": [
+        "177/196",
+        "257/14",
+        "257/196",
+        "127/14"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The weighted mean gives (31+2k)/(10+k)=39/14. Cross-multiply: 434+28k=390+39k, hence k=4 and the total frequency is 14. The squared sum is 2+16+36+48+25=127. Thus variance=127/14−(39/14)²=(1778−1521)/196=257/196.\n\nShort trick: Use the mean equation to recover the missing frequency, then calculate variance using the two raw moments.",
+      "id": "jee-main-04-q13"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A discrete random variable X has probabilities proportional to 1,2,4,8 at the values 0,1,2,3 respectively. Find E(X²)−E(X).",
+      "options": [
+        "56/15",
+        "38/15",
+        "74/15",
+        "16/5"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Normalize by 1+2+4+8=15. Instead of calculating two moments separately, compute E[X(X−1)]. Values at 0,1,2,3 are 0,0,2,6, hence (4·2+8·6)/15=56/15.\n\nShort trick: Use linearity to directly compute the requested polynomial moment.",
+      "id": "jee-main-04-q14"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "A rectangle has its lower vertices on the x-axis and upper vertices on y=12−3x², symmetric about the y-axis. Find its maximum area squared.",
+      "options": [
+        "256",
+        "384",
+        "512",
+        "1024/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let the upper vertices have x-coordinates ±t, 0≤t≤2. Area A=2t(12−3t²)=24t−6t³. Its derivative is 24−18t², zero at t=2/√3. The area is increasing before and decreasing after that point; endpoints give zero. At t=2/√3, height=8 and width=4/√3, giving A²=1024/3.\n\nShort trick: Optimize the area, not its individual dimensions; then square only at the end.",
+      "id": "jee-main-04-q15"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A line passing through (2,3) has positive intercepts a,b on the coordinate axes with a=2b. Find the area of the triangle formed with the axes.",
+      "options": [
+        "20",
+        "8",
+        "12",
+        "16"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Using the intercept equation 2/a+3/b=1 and a=2b gives 1/b+3/b=1, hence b=4,a=8. The area is ab/2=16.\n\nShort trick: Use the intercept form directly when a relation between intercepts is given.",
+      "id": "jee-main-04-q16"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "For the triangle with vertices A=(1,2,−1), B=(2,0,3), C=(4,1,2), find the squared length of the altitude from C to AB.",
+      "options": [
+        "110/21",
+        "55/21",
+        "19/3",
+        "190/21"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: AB=(1,−2,4), AC=(3,−1,3). Their cross product is (−2,9,5), so its squared magnitude is 4+81+25=110. Since |AB|²=21, altitude squared is 110/21.\n\nShort trick: Use |AB×AC|=|AB|·altitude.",
+      "id": "jee-main-04-q17"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "A point Q on the line r=(1,0,1)+t(1,1,2) satisfies |QP|²=14, where P=(2,−1,3). Find the product of the two possible values of t.",
+      "options": [
+        "4/3",
+        "−2",
+        "−2/3",
+        "−4/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The squared distance is (t−1)²+(t+1)²+(2t−2)²=6t²−8t+6. Equate it to 14 to get 6t²−8t−8=0, which has two distinct real roots. Their product is −8/6=−4/3.\n\nShort trick: Substitute the line parameter into the distance equation and use Vieta; no need to solve the quadratic explicitly.",
+      "id": "jee-main-04-q18"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A hyperbola x²/a²−y²/b²=1 has an asymptote of slope 3/4 and latus rectum length 9/2. Find the product ab.",
+      "options": [
+        "9",
+        "12",
+        "16",
+        "15"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The slope gives b/a=3/4, so b²=9a²/16. Its latus rectum length is 2b²/a=9a/8. Equating to 9/2 gives a=4. Therefore b=3 and ab=12.\n\nShort trick: Use the asymptote to express b in terms of a before applying the latus rectum formula.",
+      "id": "jee-main-04-q19"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate lim(x→0) [√(1+x)−√(1−x)−x]/x³.",
+      "options": [
+        "1/4",
+        "1/16",
+        "1/8",
+        "−1/8"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Using the binomial expansion, √(1+x)=1+x/2−x²/8+x³/16+O(x⁴), while √(1−x)=1−x/2−x²/8−x³/16+O(x⁴). Their difference minus x is x³/8+O(x⁴). Division by x³ gives 1/8.\n\nShort trick: For g(x)−g(−x), even-order terms cancel automatically; retain only the odd terms.",
+      "id": "jee-main-04-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many 3-element subsets of {1,2,…,18} contain no two consecutive integers and have an even element sum?",
+      "type": "integer",
+      "correct_value": 280,
+      "explanation": "Solution: Write the ordered elements a₁<a₂<a₃. The gaps are at least two. Set b₁=a₁, b₂=a₂−1, b₃=a₃−2. This gives a bijection to ordinary triples from 1 to 16. Since Σaᵢ=Σbᵢ+3, the b-sum must be odd. There are 8 odd and 8 even possibilities; an odd sum requires either one odd and two evens or three odds. Count=8·C(8,2)+C(8,3)=280.\n\nShort trick: Compress successive gaps by subtracting 0,1,2. Then parity is an ordinary combination count.",
+      "id": "jee-main-04-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The curves y=x³−14x²+48x and y=0 enclose two bounded regions. If S is the sum of their areas, find 12S.",
+      "type": "integer",
+      "correct_value": 2272,
+      "explanation": "Solution: Factor the cubic as x(x−6)(x−8); its roots are 0,6,8. It is positive on (0,6) and negative on (6,8). A scaled antiderivative is H(x)=3x⁴−56x³+288x², so H′=12y. Therefore 12S=H(6)−H(0)−[H(8)−H(6)]=2·(2160)−(2048)=2272.\n\nShort trick: Find all intersections before integrating; subtract the negative lobe rather than letting signed areas cancel.",
+      "id": "jee-main-04-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "All distinct normals to y²=8x passing through (66,60) touch it at three points. Find the sum of the x-coordinates of these contact points.",
+      "type": "integer",
+      "correct_value": 124,
+      "explanation": "Solution: The normal at (2t²,4t) is y=−tx+4t+2t³. Substituting (66,60) gives t³−31t−30=0. Its factorization is (t+5)(t+1)(t−6), with three distinct real roots. Vieta gives Σt=0, Σtᵢtⱼ=−31, hence Σt²=2·31. Sum of x-coordinates=2Σt²=124.\n\nShort trick: Use the normal-parameter cubic and Vieta: no need to individually compute the contact coordinates.",
+      "id": "jee-main-04-q23"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let U and W be the closest points on the skew lines r=(5,2,1)+s(1,1,0) and r=(1,5,11)+t(0,1,1). If their midpoint is (a,b,c), find 6(a+b+c).",
+      "type": "integer",
+      "correct_value": -9,
+      "explanation": "Solution: UW is perpendicular to both direction vectors. With U−W=(4+s, -3+s−t, −10−t), the equations are 2s−t=−1 and s−2t=13. Solve: s=-5, t=-9. The midpoint is (U+W)/2; 6(a+b+c)=3[(25)+2s+2t]. Thus 3[25+2(-5)+2(-9)]=-9.\n\nShort trick: Use perpendicularity of the shortest connector to both direction vectors; solve a 2×2 system rather than minimizing in two variables.",
+      "id": "jee-main-04-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Four distinct integers are selected uniformly from 1 to 22. Given exactly two are odd, the probability their sum is divisible by 4 equals p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 181,
+      "explanation": "Solution: The residue counts modulo 4 for 0,1,2,3 are 5,6,6,5. An even pair sums to 0 mod 4 in 25 ways (same residue), to 2 in 30 ways (mixed). An odd pair sums to 0 in 30 ways (mixed), to 2 in 25 ways (same residue). Both pair sums must match modulo 4. Favorable=25·30+30·25=1500; conditional total=C(11,2)²=3025. Thus probability=60/121, so p+q=181.\n\nShort trick: Separate the conditioned sample space into even and odd pairs; combine their residues instead of listing all four-element sets.",
+      "id": "jee-main-04-q25"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "jee-main-03",
+  "title": "JEE Main Mock Test 03",
+  "course": "jee",
+  "minutes": 75,
+  "questions": [
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A committee of five is selected uniformly from 5 teachers and 6 students. Given it has more students than teachers, find the probability it contains exactly two teachers.",
+      "options": [
+        "40/57",
+        "200/281",
+        "75/281",
+        "2/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The condition allows 0,1,2 teachers. Their counts are C(5,0)C(6,5)=6, C(5,1)C(6,4)=75, and C(5,2)C(6,3)=200. Thus the probability is 200/(6+75+200)=200/281.\n\nShort trick: Find the restricted denominator first; do not divide by all committees after conditioning.",
+      "id": "jee-main-03-q01"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Three fair dice are rolled. Given that their minimum face value is exactly 3, find the probability that their maximum face value is exactly 5.",
+      "options": [
+        "9/37",
+        "18/37",
+        "12/37",
+        "25/37"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The denominator counts triples from {3,4,5,6} with at least one 3: 4³−3³=37. For the numerator, faces must be in {3,4,5}, with at least one 3 and one 5. Inclusion–exclusion gives 3³−2·2³+1³=12. The conditional probability is 12/37.\n\nShort trick: Condition on the exact minimum, then use inclusion–exclusion to force both endpoints of the desired range.",
+      "id": "jee-main-03-q02"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to π/2 of (3sin x+cos x)/(sin x+cos x) dx.",
+      "options": [
+        "π",
+        "3·π/4",
+        "π/2",
+        "2·π"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let I be the integral. Substitute x→π/2−x; then I is also the integral of (3cos x+sin x)/(cos x+sin x). Sum the two expressions: 2I=∫₀^(π/2)4 dx=2π. Thus I=π.\n\nShort trick: Pair a definite integral with its reflected version when sin and cos exchange under x→π/2−x.",
+      "id": "jee-main-03-q03"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "In a triangle ABC, sides opposite A,B,C are a=7,b=8,c=9. Find cos A+cos B+cos C.",
+      "options": [
+        "3/2",
+        "31/21",
+        "13/8",
+        "35/24"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The cosine rule gives cos A=(64+81−49)/(2·8·9)=2/3; cos B=(49+81−64)/(2·7·9)=11/21; cos C=(49+64−81)/(2·7·8)=2/7. The sum is 31/21.\n\nShort trick: Use the cosine rule directly; each denominator uses the two sides adjacent to the angle.",
+      "id": "jee-main-03-q04"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let A=(1,−2,3), B=(4,2,−1), P=(2,1,1). The foot of the perpendicular from P to line AB is A+t(B−A). Find t.",
+      "options": [
+        "23/41",
+        "18/41",
+        "9/16",
+        "23/32"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let d=B−A=(3,4,−4). The foot condition (P−A−td)·d=0 gives t=(P−A)·d/|d|². Here P−A=(1,3,−2); its dot product is 3+12+8=23 and |d|²=41. Thus t=23/41.\n\nShort trick: Use the projection parameter directly; the foot need not lie within the segment.",
+      "id": "jee-main-03-q05"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "The system x+y+z=3, 2x+3y+z=7, 3x+4y+kz=10 has infinitely many solutions for which k?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Adding the first two equations yields 3x+4y+2z=10. Thus k=2 makes the third equation redundant and the two remaining independent equations have one free parameter. For other k values, subtraction forces z=0 and then determines x,y uniquely.\n\nShort trick: Search for a simple linear relation among the rows; verify the right-hand sides obey the same relation.",
+      "id": "jee-main-03-q06"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "An ellipse centered at the origin has foci (±3,0) and latus rectum length 32/5. Find its area divided by π.",
+      "options": [
+        "12",
+        "20",
+        "15",
+        "25"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The focal relation is a²−b²=9. The latus rectum length is 2b²/a=32/5, giving b²=16a/5. Hence 5a²−16a−45=0=(a−5)(5a+9). The positive solution is a=5,b=4, and the area is πab=20π.\n\nShort trick: Use the focal relation and latus rectum equation to eliminate b².",
+      "id": "jee-main-03-q07"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of |2x−1|/(1+x) dx.",
+      "options": [
+        "ln(9/8)",
+        "ln(729/512)",
+        "ln(4/3)",
+        "ln(27/16)"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Split at x=1/2. On the left the integrand is −2+3/(1+x), and on the right it is 2−3/(1+x). Their integrals are −1+3ln(3/2) and 1−3ln(4/3). Adding gives 3ln(9/8)=ln(729/512).\n\nShort trick: The sign-change point of an absolute-value integrand is a mandatory split point.",
+      "id": "jee-main-03-q08"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "The parallel lines r=(1,−1,2)+t(2,1,−2) and r=(4,1,0)+s(4,2,−4) have distance d. Find 9d².",
+      "options": [
+        "3",
+        "9",
+        "12",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Their common direction can be taken as v=(2,1,−2). The joining vector w=(3,2,−2) has squared norm 17 and w·v=6+2+4=12. Thus d²=17−144/9=1, and 9d²=9.\n\nShort trick: For parallel lines use point-to-line distance, not the skew-line formula (which would have zero denominator).",
+      "id": "jee-main-03-q09"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "The mean of 12 observations is 15 and their population variance is 9. If one observation equal to 21 is removed, find the variance of the remaining observations.",
+      "options": [
+        "720/121",
+        "81/11",
+        "72/11",
+        "756/121"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Original sum=180 and squared sum=12(225+9)=2808. Removing 21 gives sum 159, squared sum 2367, and count 11. The new variance is 2367/11−(159/11)²=(26037−25281)/121=756/121.\n\nShort trick: Maintain the count, sum and squared sum; recompute the mean before computing variance.",
+      "id": "jee-main-03-q10"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the sum of all real values of t for which the determinant of [[t,2,2],[2,t,2],[2,2,t]] is zero, counting multiplicity only once.",
+      "options": [
+        "4",
+        "0",
+        "−2",
+        "−4"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Subtract the first row from the other two; factor (t−2) twice. The remaining determinant is t+4, so the original determinant is (t−2)²(t+4). The distinct roots 2 and −4 sum to −2.\n\nShort trick: For a matrix having diagonal t and off-diagonal a, the all-ones direction gives t+2a and the sum-zero directions give t−a.",
+      "id": "jee-main-03-q11"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the total area bounded by the curve y=x³−x and the x-axis between x=−1 and x=1.",
+      "options": [
+        "0",
+        "1",
+        "1/2",
+        "1/4"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The roots are −1,0,1. The curve is odd, so the positive lobe on [−1,0] and negative lobe on [0,1] have equal areas. Total area=2∫₀¹(x−x³)dx=2(1/2−1/4)=1/2.\n\nShort trick: Odd symmetry cancels a signed integral but doubles the geometric area.",
+      "id": "jee-main-03-q12"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Find sin(2arctan(1/3)+arctan(1/2)), where inverse tangents take their principal values.",
+      "options": [
+        "4/5",
+        "3/5",
+        "√(5)/5",
+        "2·√(5)/5"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let A=arctan(1/3), B=arctan(1/2). Then tan2A=(2/3)/(1−1/9)=3/4. Tan(2A+B)=(3/4+1/2)/(1−3/8)=2. All angles here sum to a first-quadrant angle since 2A+B<π/2; so sin=2/√5.\n\nShort trick: First combine inverse tangents via the tangent addition law, then use a reference triangle and check the quadrant.",
+      "id": "jee-main-03-q13"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A triangle has vertices A=(−1,2), B=(5,4), C=(3,−2). Find the squared distance from its centroid to the line AB.",
+      "options": [
+        "32/5",
+        "128/45",
+        "32/45",
+        "64/45"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The centroid is G=(7/3,4/3). Line AB is x−3y+7=0. Its distance from G is |7/3−4+7|/√10=(16/3)/√10, whose square is 128/45.\n\nShort trick: A centroid is one-third of the altitude away from its opposite side.",
+      "id": "jee-main-03-q14"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Let f(x)=(2x−3)/(x+1). If x is real, all iterates are defined and f(f(x))=x, find the number of such x.",
+      "options": [
+        "0",
+        "5",
+        "1",
+        "−1"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Simplifying f(f(x)) gives (x−9)/(3x−2). Equating it to x gives 3x²−3x+9=0, or x²−x+3=0. The discriminant is 1−12=−11, so there are no real solutions. The number of real solutions is 0.\n\nShort trick: A Möbius map can have real fixed points of its second iterate only if the resulting quadratic has real roots; check the discriminant.",
+      "id": "jee-main-03-q15"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "A curve has y′=3x²−12x+9. What is the difference between its local maximum value and local minimum value?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The stationary points satisfy 3(x−1)(x−3)=0. The derivative changes + to − at 1 and − to + at 3. Integrating gives y=x³−6x²+9x+C. At 1, y=4+C; at 3, y=C. The difference is 4.\n\nShort trick: The vertical difference equals the negative integral of y′ between the maximum and minimum; the integration constant cancels.",
+      "id": "jee-main-03-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the area in the first quadrant enclosed by x=y², x=2y+3 and the x-axis.",
+      "options": [
+        "12",
+        "9",
+        "18",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The curves intersect at y²=2y+3, giving y=3 or −1; the relevant intersection is y=3. On 0≤y≤3, the line is to the right of the parabola. Area=∫₀³(2y+3−y²)dy=[y²+3y−y³/3]₀³=9.\n\nShort trick: Integrate horizontally for relations written as x in terms of y.",
+      "id": "jee-main-03-q17"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "For which k do the lines r=(2,1,0)+t(1,2,1) and r=(1,5,k)+s(2,−1,3) intersect?",
+      "options": [
+        "−7/5",
+        "−11/5",
+        "11/5",
+        "7/5"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Equate x and y: 2+t=1+2s and 1+2t=5−s. Hence t−2s=−1 and 2t+s=4. Solving gives s=6/5 and t=7/5. Equating z gives t=k+3s, so k=7/5−18/5=−11/5.\n\nShort trick: Use two coordinate equations to determine the parameters, then the remaining coordinate to impose intersection.",
+      "id": "jee-main-03-q18"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "On the parabola y²=12x, the tangent at parameter t has equation ty=x+3t². If this tangent passes through (−3,6), find the sum of the x-coordinates of the two contact points.",
+      "options": [
+        "12",
+        "18",
+        "30",
+        "24"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The tangent condition is 6t=−3+3t², giving t²−2t−1=0. Its roots have sum 2 and product −1. The contact x-coordinates are 3t₁² and 3t₂². Their sum is 3[(2)²−2(−1)]=18.\n\nShort trick: A tangent from a fixed point produces a quadratic in the parabola parameter; apply Vieta instead of finding individual tangents.",
+      "id": "jee-main-03-q19"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Among integers 1 to 90 inclusive, how many are divisible by exactly two of 2,3,7?",
+      "options": [
+        "16",
+        "19",
+        "23",
+        "21"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: The multiples of lcm(2,3)=6, lcm(2,7)=14 and lcm(3,7)=21 number 15,6,4. The multiples of 42 number 2 and are counted in all three pair counts. Exactly two gives 15+6+4−3·2=19.\n\nShort trick: Exactly two of three sets = sum of pair intersections minus three times the triple intersection.",
+      "id": "jee-main-03-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many 3-element subsets of {1,2,…,16} contain no two consecutive integers and have an even element sum?",
+      "type": "integer",
+      "correct_value": 182,
+      "explanation": "Solution: Write the ordered elements a₁<a₂<a₃. The gaps are at least two. Set b₁=a₁, b₂=a₂−1, b₃=a₃−2. This gives a bijection to ordinary triples from 1 to 14. Since Σaᵢ=Σbᵢ+3, the b-sum must be odd. There are 7 odd and 7 even possibilities; an odd sum requires either one odd and two evens or three odds. Count=7·C(7,2)+C(7,3)=182.\n\nShort trick: Compress successive gaps by subtracting 0,1,2. Then parity is an ordinary combination count.",
+      "id": "jee-main-03-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "The curves y=x³−12x²+35x and y=0 enclose two bounded regions. If S is the sum of their areas, find 12S.",
+      "type": "integer",
+      "correct_value": 1221,
+      "explanation": "Solution: Factor the cubic as x(x−5)(x−7); its roots are 0,5,7. It is positive on (0,5) and negative on (5,7). A scaled antiderivative is H(x)=3x⁴−48x³+210x², so H′=12y. Therefore 12S=H(5)−H(0)−[H(7)−H(5)]=2·(1125)−(1029)=1221.\n\nShort trick: Find all intersections before integrating; subtract the negative lobe rather than letting signed areas cancel.",
+      "id": "jee-main-03-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "All distinct normals to y²=8x passing through (46,40) touch it at three points. Find the sum of the x-coordinates of these contact points.",
+      "type": "integer",
+      "correct_value": 84,
+      "explanation": "Solution: The normal at (2t²,4t) is y=−tx+4t+2t³. Substituting (46,40) gives t³−21t−20=0. Its factorization is (t+4)(t+1)(t−5), with three distinct real roots. Vieta gives Σt=0, Σtᵢtⱼ=−21, hence Σt²=2·21. Sum of x-coordinates=2Σt²=84.\n\nShort trick: Use the normal-parameter cubic and Vieta: no need to individually compute the contact coordinates.",
+      "id": "jee-main-03-q23"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let U and W be the closest points on the skew lines r=(4,2,1)+s(1,1,0) and r=(1,4,9)+t(0,1,1). If their midpoint is (a,b,c), find 6(a+b+c).",
+      "type": "integer",
+      "correct_value": -3,
+      "explanation": "Solution: UW is perpendicular to both direction vectors. With U−W=(3+s, -2+s−t, −8−t), the equations are 2s−t=−1 and s−2t=10. Solve: s=-4, t=-7. The midpoint is (U+W)/2; 6(a+b+c)=3[(21)+2s+2t]. Thus 3[21+2(-4)+2(-7)]=-3.\n\nShort trick: Use perpendicularity of the shortest connector to both direction vectors; solve a 2×2 system rather than minimizing in two variables.",
+      "id": "jee-main-03-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Four distinct integers are selected uniformly from 1 to 18. Given exactly two are odd, the probability their sum is divisible by 4 equals p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 121,
+      "explanation": "Solution: The residue counts modulo 4 for 0,1,2,3 are 4,5,5,4. An even pair sums to 0 mod 4 in 16 ways (same residue), to 2 in 20 ways (mixed). An odd pair sums to 0 in 20 ways (mixed), to 2 in 16 ways (same residue). Both pair sums must match modulo 4. Favorable=16·20+20·16=640; conditional total=C(9,2)²=1296. Thus probability=40/81, so p+q=121.\n\nShort trick: Separate the conditioned sample space into even and odd pairs; combine their residues instead of listing all four-element sets.",
+      "id": "jee-main-03-q25"
+    }
+  ]
+}

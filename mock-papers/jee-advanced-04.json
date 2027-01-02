@@ -1,0 +1,330 @@
+{
+  "id": "jee-advanced-04",
+  "title": "JEE Advanced Mock Test 04",
+  "course": "jee",
+  "minutes": 90,
+  "questions": [
+    {
+      "topic": "Algebra",
+      "prompt": "Find the number of functions f:{1,2,3,4,5,6}→{1,2,3,4} which are onto and satisfy f(1)=f(2) and f(3)≠f(4).",
+      "options": [
+        "240",
+        "144",
+        "204",
+        "216"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Merge inputs 1 and 2 into one labeled block. There are five independent labeled input objects. An onto map to four labels must have occupancy pattern 2,1,1,1, so choose the duplicated pair in C(5,2)=10 ways and assign four labels in 4! ways. Exclude the pair {3,4}, since it would violate f(3)≠f(4). Thus (10−1)·24=216.\n\nShort trick: Merge required equalities first; then the occupancy pattern forces a unique repeated pair.",
+      "id": "jee-advanced-04-q01"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Find the minimum value of sin x+cos x+sin 2x over all real x.",
+      "options": [
+        "−√(2)",
+        "−1",
+        "−5/4",
+        "−2"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Let t=sin x+cos x. Then t ranges over [−√2,√2] and sin2x=t²−1. The expression is t²+t−1=(t+1/2)²−5/4. As t=−1/2 is attainable, the minimum is −5/4.\n\nShort trick: Symmetric trigonometric expressions often turn into a quadratic in sin x+cos x; verify the minimizing t belongs to its range.",
+      "id": "jee-advanced-04-q02"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "A rectangle lies in the first quadrant with sides along the axes and opposite vertex (x,y) on x²/9+y²/4=1. When its area is maximal, find x²+y².",
+      "options": [
+        "13/2",
+        "5",
+        "13",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: From the ellipse, y=2√(1−x²/9), 0≤x≤3. Area squared is A²=4x²(1−x²/9). Setting u=x² reduces this to a concave quadratic on [0,9], maximal at u=9/2. Then y²=4(1−1/2)=2. Hence x²+y²=9/2+2=13/2.\n\nShort trick: Optimize area squared to eliminate a radical, and reduce to a quadratic in x².",
+      "id": "jee-advanced-04-q03"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let a=(1,2,2), b=(2,−1,0). A vector p satisfies p×a=b and p·a=4. Find |p|².",
+      "options": [
+        "16/9",
+        "21/4",
+        "5/9",
+        "7/3"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The cross-product constraint is consistent because a·b=0. Use Lagrange’s identity |p×a|²=|p|²|a|²−(p·a)². Here |b|²=5, |a|²=9 and p·a=4, so 5=9|p|²−16. Hence |p|²=21/9=7/3. The dot constraint fixes the component parallel to a, while the cross constraint fixes the perpendicular component.\n\nShort trick: Convert mixed cross- and dot-product conditions directly into a norm equation; solving all components is unnecessary.",
+      "id": "jee-advanced-04-q04"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "The hyperbola x²/16−y²/9=1 has tangents from (0,3). Find the squared difference between their slopes.",
+      "options": [
+        "9/8",
+        "9/4",
+        "3/2",
+        "9/2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The line y=mx+3 is tangent to this hyperbola when 3²=16m²−9, giving m²=18/16=9/8. Thus the distinct slopes are ±3/(2√2). Their difference squared is 4·9/8=9/2. The vertical line x=0 does not meet the hyperbola and is not tangent.\n\nShort trick: For a hyperbola the slope-form tangent condition is intercept²=a²m²−b², with the sign opposite to the ellipse condition.",
+      "id": "jee-advanced-04-q05"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "How many integers k make x³−6x²+9x+k=0 have three distinct roots in the open interval (0,4)?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Set u=x−2∈(−2,2). The equation becomes u³−3u+k+2=0. Critical points u=−1,1 partition the interval into strictly monotone branches. The values at −2,−1,1,2 are k,k+4,k,k+4. Three distinct interior roots require k<0 and k+4>0, exactly −4<k<0. Integers are −3,−2,−1.\n\nShort trick: Center the cubic at its inflection point and check the values at both turning points and interval endpoints.",
+      "id": "jee-advanced-04-q06"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Let k vary over ℝ. Find the length of the set of k for which cos²x−sin x=k has exactly four distinct solutions in [0,2π).",
+      "options": [
+        "1/2",
+        "5/4",
+        "1",
+        "1/4"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let t=sin x∈[−1,1]. Then k=1−t²−t=5/4−(t+1/2)². Each t in (−1,1) gives two angles in one full period; t=±1 gives one angle. For exactly four distinct angles we need two distinct t-roots in (−1,1). Since the parabola has maximum 5/4 at −1/2, with endpoint values 1 at −1 and −1 at 1, this happens exactly for 1<k<5/4. Its length is 1/4.\n\nShort trick: Translate the desired angle multiplicity into how many interior roots a horizontal line cuts from a restricted parabola.",
+      "id": "jee-advanced-04-q07"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "For x>0, if arctan x+arctan(2x)+arctan(3x)=π (principal inverse tangents), find x².",
+      "options": [
+        "1",
+        "2",
+        "1/2",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Let A=arctan x, B=arctan2x, C=arctan3x; all lie in (0,π/2). From sin(A+B+C)=0, divide the sine addition formula by cos A cos B cos C, which is positive. This gives tan A+tan B+tan C−tan A tan B tan C=0, hence 6x−6x³=0. Since x>0, x=1. Conversely at x=1 the sum lies in (0,3π/2) and its sine vanishes; the only possible positive multiple of π there is π. Thus x²=1.\n\nShort trick: Use the three-angle sine formula without dividing by a potentially zero cosine of a partial sum; check the branch afterward.",
+      "id": "jee-advanced-04-q08"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Let Q be the reflection of P=(3,−1,2) in the plane x−2y+2z=5. Find |OQ|², where O is the origin.",
+      "options": [
+        "110/9",
+        "34/9",
+        "64/9",
+        "46/9"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The normal n=(1,−2,2) has |n|²=9, and n·P−5=4. Thus Q=P−2[(n·P−5)/|n|²]n=P−(8/9)(1,−2,2)=(19/9,7/9,2/9). Its squared norm is (361+49+4)/81=414/81=46/9. Note the question asks distance from the origin to the reflected point, not the reflection displacement |PQ|.\n\nShort trick: For reflection in n·r=d, subtract twice the normal displacement vector; then compute the norm of the image.",
+      "id": "jee-advanced-04-q09"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "One of three coins with head probabilities 1/3,2/3,3/4 is selected with probabilities 1/2,1/3,1/6 respectively. The selected coin produces exactly two heads in its first three independent tosses. Find the probability its fourth toss is a head.",
+      "options": [
+        "2/3",
+        "3/5",
+        "5/8",
+        "7819/13668"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: For a coin of head probability p the likelihood of the observed event is 3p²(1−p). The weighted likelihoods for the three coins are 1/9, 4/27 and 9/128 respectively. The probability of a head next, given the observation, is their weighted average of 1/3,2/3,3/4: [(1/9)(1/3)+(4/27)(2/3)+(9/128)(3/4)]/[1/9+4/27+9/128]. Simplifying gives 7819/13668.\n\nShort trick: For predictive Bayes, multiply each prior by its likelihood, then average the future success probability using the posterior weights.",
+      "id": "jee-advanced-04-q10"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "Five cards are drawn uniformly without replacement from a standard deck of 52 cards. Given exactly three red cards are drawn, find the probability that all five ranks are different.",
+      "options": [
+        "792/1625",
+        "891/1625",
+        "756/1625",
+        "396/1625"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The conditioned number of hands is C(26,3)C(26,2). To have five different ranks, first choose the three red ranks in C(13,3) ways, and choose the two black-card ranks from the remaining ten in C(10,2) ways. Each chosen rank has two available suits of its required color, giving 2⁵ suit choices. Therefore the probability is C(13,3)C(10,2)2⁵/[C(26,3)C(26,2)]=792/1625.\n\nShort trick: Choose the ranks before choosing suits; conditioning on card colors makes the denominator a product of two combinations.",
+      "id": "jee-advanced-04-q11"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "How many distinct real x satisfy |x−1|+|x−3|+|x−5|=x²−6x+12?",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write u=x−3 and t=|u|≥0. The left side is |u+2|+|u|+|u−2|=4+t for 0≤t≤2, and 3t for t≥2. The right side is u²+3=t²+3. In the first range t²−t−1=0 gives t=(1+√5)/2∈(0,2). In the second range t²−3t+3=0 has negative discriminant, so there are no further solutions. Since t>0 gives u=±t, exactly two x satisfy the equation.\n\nShort trick: Symmetric absolute values about a midpoint reduce the equation to a nonnegative distance variable.",
+      "id": "jee-advanced-04-q12"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "A focal chord of y²=8x has endpoints P,Q. If the sum of their y-coordinates is 8, find |PQ|.",
+      "options": [
+        "12",
+        "8",
+        "20",
+        "16"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The endpoint parameters t₁,t₂ satisfy t₁t₂=−1 because the chord passes through the focus (2,0). Their ordinates are 4t₁ and 4t₂, giving t₁+t₂=2. Thus (t₁−t₂)²=4+4=8. The x-difference is 2(t₁−t₂)(t₁+t₂)=4(t₁−t₂), and the y-difference is 4(t₁−t₂). Hence length=√(32·8)=16.\n\nShort trick: For a focal chord, the parameter product is −1; given the parameter sum, the length follows without individually solving the roots.",
+      "id": "jee-advanced-04-q13"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Evaluate ∫ from 0 to 1 of ln(1+x)/(1+x²) dx.",
+      "options": [
+        "π²/16",
+        "ln(2)/2",
+        "π·ln(2)/4",
+        "π·ln(2)/8"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Set x=tan θ, so I=∫₀^(π/4) ln(1+tan θ)dθ. Reflect θ→π/4−θ. Since tan(π/4−θ)=(1−tan θ)/(1+tan θ), the reflected logarithm equals ln[2/(1+tan θ)]. Adding the two integrals gives 2I=∫₀^(π/4)ln2 dθ=(π/4)ln2. Therefore I=π ln2/8.\n\nShort trick: The substitution x=tan θ converts fractional-linear symmetry x→(1−x)/(1+x) into a midpoint reflection.",
+      "id": "jee-advanced-04-q14"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "The roots α,β,γ of a monic cubic satisfy α+β+γ=2, αβ+βγ+γα=−1 and αβγ=1. Find α⁶+β⁶+γ⁶.",
+      "options": [
+        "231",
+        "263",
+        "273",
+        "285"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The cubic is x³−2x²−x−1. Let Sₙ=αⁿ+βⁿ+γⁿ. Vieta gives S₀=3,S₁=2,S₂=S₁²−2(−1)=6. Each root obeys r³=2r²+r+1, so Sₙ=2Sₙ₋₁+Sₙ₋₂+Sₙ₋₃ for n≥3. Hence S₃=17,S₄=42,S₅=107,S₆=273.\n\nShort trick: Use Vieta to find the initial power sums, then apply the cubic relation as a recurrence; it also works for non-real roots.",
+      "id": "jee-advanced-04-q15"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "A complex number z satisfies |z−5|=2|z+5|. Which statements about its locus are correct?",
+      "type": "multiple",
+      "options": [
+        "The minimum of |z| is 10/3.",
+        "The minimum of Re(z²) is -175/18.",
+        "The maximum of |z| is 15.",
+        "Its center is (-25/3,0) and radius is 23/3."
+      ],
+      "correct_indices": [
+        1,
+        2
+      ],
+      "explanation": "Solution: Squaring gives 3(x²+y²)+50x+75=0; the center is (-25/3,0), radius 20/3. The radial range is |center|±radius=[5/3,15]. Parameterize x=c+r cosθ,y=r sinθ. Then Re(z²)=c²−r²+2cru+2r²u² with u=cosθ∈[−1,1]. Minimum occurs at u=−c/(2r)=5/8 and equals c²/2−r²=-175/18. The minimum-modulus statement is false.\n\nShort trick: Square the modulus equation, then parameterize the circle to turn Re(z²) into a one-variable quadratic.",
+      "id": "jee-advanced-04-q16"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Let f(x)=|x²−36|(x−6) for all real x. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "x=−2 is a strict local minimum point.",
+        "f is not differentiable at x=−6.",
+        "f is differentiable at x=6, with f′(6)=0.",
+        "x=6 is a strict local maximum point."
+      ],
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Solution: Put g(x)=(x−6)²(x+6); f=g outside [−6,6] and f=−g inside it. Since g′=(x−6)(3x+6), left and right derivatives at 6 are zero; at −6 they are 144 and −144, so no derivative. Inside, f′=−(x−6)(3x+6), negative before −2 and positive afterward: strict local minimum. At 6, f crosses from negative to positive, with a horizontal tangent, so it is not a local maximum.\n\nShort trick: Replace |x²−a²| piecewise before differentiating. A repeated zero can smooth a cusp but does not imply an extremum.",
+      "id": "jee-advanced-04-q17"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "From T=(18,0), tangents are drawn to x²/81+y²/36=1 with contact points P,Q. Let F₁,F₂ be the ellipse's foci. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "The chord of contact has equation x=3.",
+        "The area of triangle TPQ is 81/2√3.",
+        "PQ=6√3.",
+        "PF₁·PF₂=117/2."
+      ],
+      "correct_indices": [
+        1,
+        2
+      ],
+      "explanation": "Solution: The chord of contact is 2x/9=1, so x=9/2, y=±3√3. PQ=6√3. The perpendicular distance from T to PQ is 27/2; hence area=81/2√3. With eccentricity e=√(a²−b²)/a, focal distances are a±ex, so their product is a²−(a²−b²)/4=279/4, not 117/2.\n\nShort trick: Use the polar equation to obtain both contact points at once. Focal distances on an ellipse are a±ex.",
+      "id": "jee-advanced-04-q18"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "Let x range over [0,2π). Consider cos(2x)+(1/3)sin x=1/3. Which statements about all its distinct solutions are correct?",
+      "type": "multiple",
+      "options": [
+        "The product of sin x over those solutions is -1/3.",
+        "The sum of cos²x over those solutions is 47/18.",
+        "The sum of all the solutions is 4π.",
+        "There are exactly 4 distinct solutions."
+      ],
+      "correct_indices": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Solution: With u=sin x, use cos2x=1−2u². The equation becomes (u−(-1/2))(u−(2/3))=0. Both roots are strictly between −1 and 1, one positive and one negative, each giving two solutions. The positive-sine pair sums to π, the negative-sine pair to 3π: all sum to 4π. Sum cos²x=2(1−(-1/2)²)+2(1−(2/3)²)=47/18. Product sin x=(-1/2)²(2/3)²=1/9, not -1/3.\n\nShort trick: Solve the quadratic in sin x; exploit the symmetry of each pair on one full period.",
+      "id": "jee-advanced-04-q19"
+    },
+    {
+      "topic": "Vector & 3D Geometry",
+      "prompt": "Vectors a=(5,1,0), b=(0,1,1), p=(1,5,2) are given. Let M be the minimum of |p−sa−tb|² over real s,t. Select all correct statements.",
+      "type": "multiple",
+      "options": [
+        "a·(b×p)=-14.",
+        "At the minimum the residual p−sa−tb is parallel to (1,−5,5).",
+        "M=247/51.",
+        "The squared area of the parallelogram spanned by a,b is 52."
+      ],
+      "correct_indices": [
+        0,
+        1
+      ],
+      "explanation": "Solution: a×b=(1,−5,5), squared norm=51. The scalar triple product p·(a×b)=-14; by cyclicity this equals a·(b×p). Orthogonal projection onto span(a,b) makes the residual perpendicular to both vectors, i.e. parallel to a×b. Its squared length is (p·(a×b))²/|a×b|²=196/51. The squared parallelogram area is 51, not 52.\n\nShort trick: The shortest residual lies in the one-dimensional perpendicular complement; use the scalar triple product rather than solving for s,t.",
+      "id": "jee-advanced-04-q20"
+    },
+    {
+      "topic": "Algebra",
+      "prompt": "Find the number of onto functions f:{1,2,…,9}→{1,2,3,4} such that f(1)=f(2) and exactly two domain elements map to 1.",
+      "type": "integer",
+      "correct_value": 13146,
+      "explanation": "Solution: Let T(j)=3ʲ−3·2ʲ+3 count onto functions from j distinct objects to three labels (inclusion–exclusion). If f(1)=f(2)=1, the remaining 7 elements must cover 2,3,4: T(7)=1806 ways. Otherwise choose two of the remaining 7 elements for image 1. Treat {1,2} as one object; there are 6 remaining objects, which must cover 2,3,4. This gives C(7,2)T(6)=11340 ways. Total=13146.\n\nShort trick: Compress forced equal images into one object, but count the preimage size before compression.",
+      "id": "jee-advanced-04-q21"
+    },
+    {
+      "topic": "Calculus",
+      "prompt": "Define F(x)=∫ from x to 2x of (t−6)² dt for real x. Let α,β be the distinct real stationary abscissas of F. Find 49(α²+β²).",
+      "type": "integer",
+      "correct_value": 792,
+      "explanation": "Solution: Leibniz's rule gives F′(x)=2(2x−6)²−(x−6)²=7x²−36x+36. Its discriminant is 8·36>0. Vieta: α+β=36/7, αβ=36/7. Therefore 49(α²+β²)=49[(α+β)²−2αβ]=36·36−14·36=792.\n\nShort trick: For moving limits, differentiate the endpoints before expanding the integral; use Vieta to avoid radical roots.",
+      "id": "jee-advanced-04-q22"
+    },
+    {
+      "topic": "Coordinate Geometry",
+      "prompt": "Two tangents to the parabola y²=24x meet at T=(−6,60). If their contact points are P,Q and the area of triangle TPQ is S, find S².",
+      "type": "integer",
+      "correct_value": 364455936,
+      "explanation": "Solution: The tangent ty=x+6t² passes through T iff t²−10t−1=0. Its roots u,v satisfy uv=−1, u+v=10; (u−v)²=4(5²+1). The tangent intersection is (6uv,6(u+v)), and contact points are (6u²,12u), (6v²,12v). Subtract T from each: P−T=6(u−v)(u,1), Q−T=−6(u−v)(v,1). The determinant magnitude is 36|u−v|³, so S²=1296(u−v)⁶/4=16·1296·(26)³=364455936.\n\nShort trick: Area from a tangent intersection is a²|u−v|³/2; use the tangent-parameter discriminant directly.",
+      "id": "jee-advanced-04-q23"
+    },
+    {
+      "topic": "Trigonometry",
+      "prompt": "How many distinct real x in [0,2π) satisfy cos(14x)+cos(2x)=0?",
+      "type": "integer",
+      "correct_value": 28,
+      "explanation": "Solution: Product-to-sum gives 2cos(8x)cos(6x)=0. On [0,2π), the two factors have 16 and 12 zeros. Shared zeros satisfy (2i+1)/(2·8)=(2j+1)/(2·6), so compare odd numerators after reducing. The shared x/π values are none (0 shared zeros). Inclusion–exclusion gives 16+12−0=28.\n\nShort trick: Count zeros of the two cosine factors separately, then subtract their common zeros; parity after gcd reduction quickly gives the overlap.",
+      "id": "jee-advanced-04-q24"
+    },
+    {
+      "topic": "Probability & Statistics",
+      "prompt": "A permutation of 1,…,8 is chosen uniformly. Given that 1 and 2 are adjacent, the probability that either 2 and 3 are adjacent or 3 and 4 are adjacent (or both) is p/q in lowest terms. Find p+q.",
+      "type": "integer",
+      "correct_value": 59,
+      "explanation": "Solution: Let A,B,C denote adjacency of (1,2),(2,3),(3,4). |A|=2(7)!. For A∩B, the three labels form 123 or 321, giving 2(6)!. For A∩C, use two independently reversible blocks: 4(6)!. For A∩B∩C, the block 1234 or 4321 gives 2(5)!. Thus P(B∪C|A)=[6(6)!−2(5)!]/[2(7)!]=17/42. Sum=59.\n\nShort trick: Overlapping adjacencies form a single chain block, whereas disjoint pairs give independently reversible blocks. Apply inclusion–exclusion.",
+      "id": "jee-advanced-04-q25"
+    }
+  ]
+}
