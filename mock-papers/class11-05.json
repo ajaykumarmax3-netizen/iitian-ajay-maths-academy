@@ -1,0 +1,398 @@
+{
+  "id": "class11-05",
+  "title": "Class 11 Mock Test 05",
+  "course": "class11",
+  "minutes": 60,
+  "questions": [
+    {
+      "topic": "Straight Lines",
+      "prompt": "A line passes through (6,7) and cuts the positive y-axis at twice its positive x-intercept. Find the area enclosed by it and the coordinate axes.",
+      "options": [
+        "361/8",
+        "361",
+        "361/2",
+        "361/4"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let x-intercept p and y-intercept 2p. Intercept form: x/p+y/(2p)=1. Substituting (6,7) gives 26+7=2p=19. Thus p=19/2, 2p=19. Area=½·p·2p=p²=361/4.\n\nShort trick: Use the intercept ratio before applying the triangle-area formula.",
+      "id": "c11-mock-05-q01"
+    },
+    {
+      "topic": "Binomial Theorem",
+      "prompt": "Find the coefficient of x^2 in (1+x)^11(1−x).",
+      "options": [
+        "44",
+        "55",
+        "66",
+        "45"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Only two contributions: x^2 from (1+x)^11 multiplied by 1, and x^1 multiplied by −x. Therefore C(11,2)−C(11,1)=44.\n\nShort trick: When multiplying by a low-degree factor, only adjacent coefficients contribute.",
+      "id": "c11-mock-05-q02"
+    },
+    {
+      "topic": "Linear Inequalities",
+      "prompt": "How many integers x satisfy |2x−7|<21, 3x≥6, and 2x≤14?",
+      "options": [
+        "5",
+        "21",
+        "6",
+        "7"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The absolute condition implies −7<x<14. Intersect with x≥2 and x≤7. Since upper/lower bound endpoints may be strict or closed, test those endpoints. The integers are 2, 3, 4, 5, 6, 7; count 6.\n\nShort trick: Convert every condition to a bound and track openness before counting integers.",
+      "id": "c11-mock-05-q03"
+    },
+    {
+      "topic": "Linear Inequalities",
+      "prompt": "How many ordered pairs of nonnegative integers (x,y) satisfy x+2y≤13 and y≥3?",
+      "options": [
+        "11",
+        "16",
+        "20",
+        "105"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Fix y from 3 to ⌊13/2⌋=6. Then x may be 0 through 13−2y, giving 13−2y+1 choices. Sum over y to get 20.\n\nShort trick: Slice the lattice region into horizontal integer rows.",
+      "id": "c11-mock-05-q04"
+    },
+    {
+      "topic": "Trigonometric Functions",
+      "prompt": "How many solutions θ∈[0,2π) satisfy 2cos²(6θ)−3cos(6θ)+1=0?",
+      "options": [
+        "12",
+        "6",
+        "24",
+        "18"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Factor (2cos(6θ)−1)(cos(6θ)−1)=0. Over each full period of 6θ, cos=1/2 gives two distinct roots and cos=1 gives one. The interval contains 6 full periods, so total 18.\n\nShort trick: A cosine root strictly between −1 and 1 gives two solutions per period; ±1 gives one.",
+      "id": "c11-mock-05-q05"
+    },
+    {
+      "topic": "Introduction to 3D Geometry",
+      "prompt": "The triangle has vertices A=(6, 0, 0), B=(0, 7, 0), C=(0, 0, 8). If G is its centroid and M is midpoint of BC, calculate AG²−GM².",
+      "options": [
+        "257/12",
+        "1285/36",
+        "257/36",
+        "257/9"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The centroid lies on median AM and AG:GM=2:1, so GM²=AG²/4. Coordinates G=(2, 7/3, 8/3). Then AG²=(144+49+64)/9=257/9. Subtract one quarter to obtain AG²−GM²=3AG²/4=257/12.\n\nShort trick: Use the centroid’s 2:1 median ratio before computing only one squared distance.",
+      "id": "c11-mock-05-q06"
+    },
+    {
+      "topic": "Sequences & Series",
+      "prompt": "For an AP, S_9=279 and S_18=1044. Find the sum a₂+a₄+⋯+a_18.",
+      "options": [
+        "765",
+        "522",
+        "279",
+        "549"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Using Sₙ/n=a+(n−1)d/2, subtract S_9/9 from S_18/18: the difference equals 9d/2. Thus d=6, a=7. The even-index sum is an AP with first term 13, difference 12, length 9; sum=549.\n\nShort trick: Normalize each partial sum by its number of terms to obtain a linear equation for d.",
+      "id": "c11-mock-05-q07"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Three fair six-sided dice are rolled. Find the probability that all three show distinct numbers whose sum is 11.",
+      "options": [
+        "1/72",
+        "1/12",
+        "1/2",
+        "1/8"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: List increasing triples of distinct faces summing to 11: (1, 4, 6), (2, 3, 6), (2, 4, 5). Each has 3!=6 ordered outcomes, so favourable count=18. Divide by 6³=216: 1/12.\n\nShort trick: Count unordered distinct-face triples, then multiply by 6 for the dice order.",
+      "id": "c11-mock-05-q08"
+    },
+    {
+      "topic": "Complex Numbers & Quadratic Equations",
+      "prompt": "If z=x+iy satisfies |z−6|=2|z+8|, what is the smallest possible real part x?",
+      "options": [
+        "−38/3",
+        "−22",
+        "−14",
+        "−10/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Square both sides and rearrange: (x+38/3)²+y²=(28/3)². This circle has centre (−38/3,0) and radius 28/3. Its leftmost x is centre−radius=−22.\n\nShort trick: Complete the square after squaring the modulus ratio; take the left endpoint of the circle.",
+      "id": "c11-mock-05-q09"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "For f(x)=|x−7|+|x−9| on [1,16], let the range be [L,U]. Find U−L.",
+      "options": [
+        "15",
+        "16",
+        "2",
+        "14"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: For x between 7 and 9, f(x)=2, its minimum. To the left, f=16−2x decreases; to the right, f=2x−16 increases. At endpoints, f(1)=14 and f(16)=16. Largest minus smallest = 14.\n\nShort trick: A sum of distances to two real points is constant between them and grows outside.",
+      "id": "c11-mock-05-q10"
+    },
+    {
+      "topic": "Straight Lines",
+      "prompt": "The line L passes through the intersection of x+y=13 and 2x−y=5, and is perpendicular to 6x+y=0. Find the square of the perpendicular distance from O to L.",
+      "options": [
+        "1849/37",
+        "1296/37",
+        "36",
+        "1296"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Adding the two given equations yields intersection (6,7). The slope of 6x+y=0 is −6; hence perpendicular slope is 1/6. The required line is x−6y=-36. Distance squared from origin is (-36)²/(1+6²)=1296/37.\n\nShort trick: For perpendicular lines, swap normal coefficients with one sign change; pass through the intersection.",
+      "id": "c11-mock-05-q11"
+    },
+    {
+      "topic": "Conic Sections",
+      "prompt": "For y²=24x, a line through its focus and P=(216, 72) meets the parabola again at Q. Find PQ.",
+      "options": [
+        "72",
+        "1225/6",
+        "222",
+        "1369/6"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Parametrize P=(at²,2at) with t=6. If Q has parameter u, slope/chord equation (t+u)y=2x+2atu passes through focus (a,0), implying tu=−1 and u=−1/6. Focal chord length is PF+FQ because the focus lies between endpoints. Each focal distance is x+a. Thus length=a(t²+u²+2)=a(t+1/t)²=1369/6.\n\nShort trick: A focal chord has endpoint parameters whose product is −1.",
+      "id": "c11-mock-05-q12"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "An urn has 8 red, 9 blue and 2 white balls. Three are selected uniformly without replacement. Find P(exactly two of one colour and one of the other, with no white ball).",
+      "options": [
+        "40/57",
+        "27/34",
+        "180/323",
+        "84/323"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Favourable cases: 2 red, 1 blue gives C(8,2)9; 2 blue, 1 red gives C(9,2)8. These cases are disjoint and exclude white balls. Divide their sum by total C(19,3), giving 180/323.\n\nShort trick: Count favourable unordered combinations and divide by all 3-ball selections.",
+      "id": "c11-mock-05-q13"
+    },
+    {
+      "topic": "Conic Sections",
+      "prompt": "Circle (x−6)²+(y−7)²=81 is cut by the line 3x+4y=71. Find the chord length.",
+      "options": [
+        "18",
+        "2·√(14)",
+        "2·√(106)",
+        "4·√(14)"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Distance from centre (6,7) to the chord line is |3·6+4·7−71|/5=5. Since this is less than radius 9, the perpendicular bisects the chord. Pythagoras gives full length 2√(81−25)=4·√(14).\n\nShort trick: A circle-chord problem reduces to point-to-line distance then a right triangle.",
+      "id": "c11-mock-05-q14"
+    },
+    {
+      "topic": "Sequences & Series",
+      "prompt": "Evaluate Σ from k=6 to 13 of k(k+1).",
+      "options": [
+        "76",
+        "840",
+        "764",
+        "688"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Use k(k+1)=[k(k+1)(k+2)−(k−1)k(k+1)]/3. The sum telescopes to [(13)(14)(15)−(5)(6)(7)]/3=840.\n\nShort trick: Use differences of consecutive triple products to telescope quadratic sums.",
+      "id": "c11-mock-05-q15"
+    },
+    {
+      "topic": "Binomial Theorem",
+      "prompt": "Find the coefficient of x³ in (1+x)^10(1+x²)³.",
+      "options": [
+        "123",
+        "150",
+        "286",
+        "120"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: For exponent 3, take x³ from the first factor and constant from second, or x from first and x² from second. Coefficient=C(10,3)+3·C(10,1)=150.\n\nShort trick: List exponent pairs whose sum is the desired power.",
+      "id": "c11-mock-05-q16"
+    },
+    {
+      "topic": "Trigonometric Functions",
+      "prompt": "If sin θ+cos θ=6/11, find sin⁵θ+cos⁵θ.",
+      "options": [
+        "981/1331",
+        "53676/161051",
+        "7776/161051",
+        "215727/322102"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Put s=sinθ+cosθ=6/11, p=sinθcosθ=(s²−1)/2=−85/242. For u=sinθ,v₁=cosθ the identity u⁵+v₁⁵=s⁵−5ps³+5p²s follows by expansion. Substitute to obtain 215727/322102.\n\nShort trick: Use the recurrence Pₙ=sPₙ₋₁−pPₙ₋₂ for sums of powers of two numbers.",
+      "id": "c11-mock-05-q17"
+    },
+    {
+      "topic": "Sets",
+      "prompt": "A set U has 14 elements. Disjoint subsets A and B have 3 and 3 elements. How many subsets X of U meet BOTH A and B but may include any remaining elements?",
+      "options": [
+        "12544",
+        "256",
+        "16128",
+        "12288"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Choose a nonempty subset of A in 2^3−1 ways and of B in 2^3−1 ways. The 8 outside elements may each be included or excluded. Product = (2^3−1)(2^3−1)2^8=12544.\n\nShort trick: Split U into disjoint blocks; nonempty selection contributes 2^r−1.",
+      "id": "c11-mock-05-q18"
+    },
+    {
+      "topic": "Sets",
+      "prompt": "For finite sets A,B,C, |A|=31, |B|=38, |C|=30, |A∩B|=13, |A∩C|=12, |A∩B∩C|=6, and |A∪B∪C|=66. How many elements belong to exactly one of A,B,C?",
+      "options": [
+        "60",
+        "49",
+        "39",
+        "47"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Inclusion–exclusion gives |B∩C|=31+38+30−13−12+6−66=14. Exactly-two count = 13+12+14−3·6=21. Hence exactly one = union − exactly two − all three = 66−21−6=39.\n\nShort trick: Infer the missing pair intersection, then subtract non-singleton Venn regions from the union.",
+      "id": "c11-mock-05-q19"
+    },
+    {
+      "topic": "Sequences & Series",
+      "prompt": "A GP with positive first term and ratio has sum of first 8 terms 1530, and sum of terms a₂ through a_9 equal to 3060. Find S_10.",
+      "options": [
+        "6120",
+        "4590",
+        "6138",
+        "3072"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Shifting a GP window one place multiplies its sum by r, so r=3060/1530=2. Using S_8=a(r^8−1)/(r−1) gives a=6. Then S_10=a(r^10−1)/(r−1)=6138.\n\nShort trick: A shifted finite geometric sum reveals the common ratio immediately.",
+      "id": "c11-mock-05-q20"
+    },
+    {
+      "topic": "Limits & Derivatives",
+      "prompt": "Evaluate lim(x→6) (x^3−216)/(x^5−7776).",
+      "options": [
+        "60",
+        "1/36",
+        "1/60",
+        "3/5"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Divide numerator and denominator by x−6. Their limits are 3·6^2 and 5·6^4, obtained from the factorization of differences of powers. Denominator limit is nonzero, so ratio=1/60.\n\nShort trick: Cancel the same linear factor in both power differences, then use the derivative identity.",
+      "id": "c11-mock-05-q21"
+    },
+    {
+      "topic": "Limits & Derivatives",
+      "prompt": "Evaluate lim(x→0) [√(49+9x)−7−√(36+7x)+6]/x.",
+      "options": [
+        "5/84",
+        "1",
+        "103/84",
+        "1/13"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Split into two difference quotients: [√(49+9x)−7]/x minus [√(36+7x)−6]/x. Rationalization makes their limits 9/14 and 7/12. Subtract for 5/84.\n\nShort trick: Rationalize each radical difference separately rather than multiplying a long conjugate.",
+      "id": "c11-mock-05-q22"
+    },
+    {
+      "topic": "Statistics",
+      "prompt": "12 observations have mean 16 and population variance 13. A value 12 was recorded wrongly and should be 18. Find the corrected population variance.",
+      "options": [
+        "47/4",
+        "28",
+        "13",
+        "284"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Original sum=192, sum of squares=3228. Corrected sum=198, corrected squared sum=3408. The new mean is 33/2. Variance=corrected squared sum/12 − new mean² = 47/4.\n\nShort trick: Correct both the first and second raw moments; do not reuse the original mean.",
+      "id": "c11-mock-05-q23"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "How many integers are in the real domain of f(x)=√[(x−6)(16−x)] + √(x−8)/(x−15)?",
+      "options": [
+        "8",
+        "7",
+        "10",
+        "9"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: First radical imposes 6≤x≤16; second radical imposes x≥8. Intersect to get [8,16]. Remove x=15, since a denominator cannot vanish even if a radical is defined. There are 9 integers before exclusion, hence 8.\n\nShort trick: Intersect all radicand restrictions, then separately remove denominator zeros.",
+      "id": "c11-mock-05-q24"
+    },
+    {
+      "topic": "Permutations & Combinations",
+      "prompt": "A committee of 4 is formed from 9 boys and 8 girls. It must have 2 or 3 boys, but two specified boys cannot both be members. How many committees are possible?",
+      "options": [
+        "1596",
+        "1008",
+        "1680",
+        "2275"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Without the incompatibility: C(9,2)C(8,2)+C(9,3)8. Forbidden groups contain both specified boys: either choose two girls, or one additional boy and one girl, giving C(8,2)+(9-2)8. Subtract, giving 1596.\n\nShort trick: Count the unrestricted category conditions, then remove precisely the forbidden intersection.",
+      "id": "c11-mock-05-q25"
+    },
+    {
+      "topic": "Complex Numbers & Quadratic Equations",
+      "prompt": "Find Re[(((6+7i)/(1−2i))²)].",
+      "options": [
+        "−8/5",
+        "17",
+        "−297/25",
+        "−304/25"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Rationalize using 1+2i: z/w = [-8+(19)i]/5 = −8/5+(19/5)i. For U+iV, real part of its square is U²−V². Hence −297/25.\n\nShort trick: Rationalize first, then compute the real part via a²−b² rather than expanding complex powers.",
+      "id": "c11-mock-05-q26"
+    },
+    {
+      "topic": "Statistics",
+      "prompt": "Two groups have 10 and 8 observations, means 14 and 19, and population variances 8 and 13, respectively. Find their pooled population variance.",
+      "options": [
+        "2516/9",
+        "21/2",
+        "1328/81",
+        "92/9"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Combined mean = 146/9. Group square sums are 10(8+14²) and 8(13+19²). Add them, divide by 18, then subtract the combined mean squared. Result=1328/81. The different group means contribute extra variance.\n\nShort trick: Pooled variance = weighted within-group variances plus weighted squared deviations of group means.",
+      "id": "c11-mock-05-q27"
+    },
+    {
+      "topic": "Permutations & Combinations",
+      "prompt": "How many 4-digit even positive integers can be formed from digits 0 to 9, without repetition?",
+      "options": [
+        "5040",
+        "2296",
+        "1792",
+        "2305"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Last digit zero: first digit 9 choices, remaining two positions P(8,2); count 504. Last digit nonzero even: 4 choices, first digit 8 choices (no 0 or last digit), two middle positions P(8,2); count 1792. Sum=2296.\n\nShort trick: Split the units digit into zero and nonzero even cases because the leading-digit counts differ.",
+      "id": "c11-mock-05-q28"
+    },
+    {
+      "topic": "Introduction to 3D Geometry",
+      "prompt": "P=(6, 8, −5), Q=(9, 6, 0). R divides PQ internally in ratio 2:3. Find OR².",
+      "options": [
+        "117",
+        "2817/25",
+        "2777/25",
+        "125"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: By section formula R=(nP+mQ)/(m+n)=(36/5, 36/5, −3). Squaring distance from O gives 2817/25.\n\nShort trick: The coordinates of P carry the opposite weight n, not m.",
+      "id": "c11-mock-05-q29"
+    },
+    {
+      "topic": "Binomial Theorem",
+      "prompt": "Find the coefficient of x^7 in (x−2/x)^10(x+1/x).",
+      "options": [
+        "200",
+        "160",
+        "−20",
+        "180"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: From the multiplier x, the base binomial exponent must be 6, corresponding to index 2. From 1/x, the base exponent must be 8, corresponding to index 1. Add the two coefficients C(10,2)(−2)^2+C(10,1)(−2)^1=160.\n\nShort trick: Match the desired exponent separately against each term of the extra factor.",
+      "id": "c11-mock-05-q30"
+    }
+  ]
+}

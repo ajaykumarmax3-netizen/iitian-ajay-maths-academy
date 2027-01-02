@@ -1,6 +1,18 @@
 "use strict";
 (() => {
   const MAX=100, MINUTES=2, BATCH=50;
+  const FIXED=Object.freeze(Array.from({length:10},(_,i)=>Object.freeze({id:"class11-"+String(i+1).padStart(2,"0"),title:"Class 11 Mock Test "+String(i+1).padStart(2,"0"),course:"class11",minutes:60,count:30})));
+  const fixedSpec=(id,course)=>FIXED.find(p=>p.id===id&&p.course===course)||null;
+  function validatePaper(raw,spec,topics){
+    if(!spec||!raw||raw.id!==spec.id||raw.title!==spec.title||raw.course!==spec.course||raw.minutes!==spec.minutes||!Array.isArray(raw.questions)||raw.questions.length!==spec.count||topics.length!==14)throw Error("Invalid fixed test paper.");
+    const seen=new Set(),prompts=new Set(),coverage=new Map();
+    for(const q of raw.questions){
+      if(!q||typeof q.id!=="string"||!q.id.startsWith("c11-mock-"+spec.id.slice(-2)+"-q")||seen.has(q.id)||typeof q.prompt!=="string"||!q.prompt.trim()||prompts.has(q.prompt.trim())||!topics.includes(q.topic)||!Array.isArray(q.options)||q.options.length!==4||q.options.some(v=>typeof v!=="string"||!v.trim())||new Set(q.options).size!==4||!Number.isInteger(q.correct_index)||q.correct_index<0||q.correct_index>3||typeof q.explanation!=="string"||!q.explanation.includes("Solution:")||!q.explanation.includes("Short trick:"))throw Error("Invalid question in fixed test paper.");
+      seen.add(q.id);prompts.add(q.prompt.trim());coverage.set(q.topic,(coverage.get(q.topic)||0)+1);
+    }
+    if(topics.some(t=>(coverage.get(t)||0)<2))throw Error("Incomplete fixed paper coverage.");
+    return raw;
+  }
   const shuffle=(values,random=Math.random)=>{
     const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
   };
@@ -38,8 +50,8 @@
   }
   const remaining=(deadline,now=Date.now())=>Math.max(0,Math.ceil((deadline-now)/1000));
   const format=seconds=>[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,"0")).join(":");
-  if(typeof module==="object"&&module.exports){module.exports={shuffle,sizes,choose,mix,score,remaining,format};return;}
-  const A=window.AcademyStudent,api=A?.api,R=window.AcademyRevision;
+  if(typeof module==="object"&&module.exports){module.exports={shuffle,sizes,choose,mix,score,remaining,format,FIXED,fixedSpec,validatePaper};return;}
+  const A=window.AcademyStudent,api=A?.api,R=window.AcademyRevision,courseNames=A?.courseNames||{class11:"Class 11 Mathematics",class12:"Class 12 Mathematics",jee:"JEE Mathematics"};
   const $=id=>document.getElementById(id);
   const setup=$("mock-setup"),session=$("mock-session"),result=$("mock-result"),course=$("mock-course"),count=$("mock-count"),marking=$("mock-marking"),start=$("mock-start"),retry=$("mock-retry");
   if(!setup)return;
@@ -48,21 +60,49 @@
   const link=(text,href,cls="btn outline")=>{const a=node("a",text,cls);a.href=href;return a;};
   const coverage=$("mock-coverage"),missing=$("mock-missing"),time=$("mock-time"),account=$("mock-account");
   let groups=[],generation=0,s=null,starting=false;
-  let loadedCourse=null;
+  const paperSelect=$("mock-paper"),paperField=$("mock-paper-field"),paperNote=$("mock-paper-note"),modeNote=$("mock-mode-note");
+  let loadedCourse=null,loadedPaper=null;
+  const selectedFixed=()=>fixedSpec(paperSelect?.value,course.value);
+  function syncPaperOptions(preferred=""){
+    if(!paperSelect)return;
+    const choices=FIXED.filter(p=>p.course===course.value);
+    paperSelect.replaceChildren(...[{id:"",title:"Random full-syllabus mock"},...choices].map(p=>{const o=node("option",p.title);o.value=p.id;return o;}));
+    paperSelect.value=choices.some(p=>p.id===preferred)?preferred:"";
+    paperSelect.disabled=!choices.length;
+    paperField.hidden=!choices.length;paperNote.hidden=!choices.length;
+    if(selectedFixed())marking.value="negative";
+  }
+  const ready=()=>!!loadedCourse&&loadedCourse===course.value&&(selectedFixed()?loadedPaper?.id===selectedFixed().id&&Number(count.value)===selectedFixed().count:!loadedPaper&&sizes(groups).includes(Number(count.value)));
   function resetConfig(message){
-    groups=[];loadedCourse=null;count.replaceChildren();count.disabled=true;time.textContent="—";start.disabled=true;retry.hidden=true;missing.hidden=true;coverage.textContent=message;
+    groups=[];loadedCourse=null;loadedPaper=null;count.replaceChildren();count.disabled=true;time.textContent="—";start.disabled=true;retry.hidden=true;missing.hidden=true;coverage.textContent=message;
   }
   function updateConfig(){
-    const n=Number(count.value),active=groups.filter(g=>g.ids.length).length;
-    time.textContent=n?n*MINUTES+" minutes":"—";
-    start.disabled=starting||!loadedCourse||!sizes(groups).includes(n);
-    start.textContent=active&&active===groups.length?"Start full-syllabus mock":"Start available-chapter mock";
+    const n=Number(count.value),active=groups.filter(g=>g.ids.length).length,spec=selectedFixed();
+    time.textContent=n?(spec?spec.minutes:n*MINUTES)+" minutes":"—";
+    start.disabled=starting||!ready();
+    start.textContent=spec?"Start "+spec.title:active&&active===groups.length?"Start full-syllabus mock":"Start available-chapter mock";
   }
   async function loadBank(){
     const key=++generation,c=course.value;
-    resetConfig("Checking published question bank…");
-    if(!api){coverage.textContent="Question bank unavailable. Check your connection, then retry.";retry.hidden=false;return;}
+    const spec=selectedFixed();
+    resetConfig(spec?"Loading "+spec.title+"…":"Checking published question bank…");
+    if(modeNote)modeNote.textContent=spec?"Fixed paper: all 14 Class 11 chapters, at least two questions per chapter, detailed solutions and short tricks after submission. This is an academy self-test, not an official exam. Don't refresh or close the page during the test.":"Questions are drawn across all available chapters without repeats. This is a mathematics self-test, not an official exam. Don't refresh or close the page during your test.";
+    accountNote();
     const topics=[...new Set((window.ACADEMY_CHAPTERS?.[c]||[]).map(x=>x[0]))];
+    if(spec){
+      try{
+        const response=await fetch("mock-papers/"+spec.id+".json?v=1");
+        if(!response.ok)throw Error("Paper unavailable.");
+        const raw=validatePaper(await response.json(),spec,topics);
+        if(key!==generation)return;
+        loadedPaper=raw;loadedCourse=c;
+        const option=node("option",String(spec.count));option.value=String(spec.count);count.replaceChildren(option);count.disabled=true;
+        coverage.textContent="All 14 chapters covered · "+spec.count+" questions · "+spec.minutes+" minutes.";
+        updateConfig();
+      }catch(e){if(key===generation){resetConfig("Could not load the fixed paper. Check your connection and retry.");retry.hidden=false;}}
+      return;
+    }
+    if(!api){coverage.textContent="Question bank unavailable. Check your connection, then retry.";retry.hidden=false;return;}
     if(!topics.length){coverage.textContent="Course chapters are unavailable.";retry.hidden=false;return;}
     const next=[];
     try{
@@ -87,38 +127,47 @@
     }catch(e){if(key===generation){resetConfig("Could not load the question bank. Please retry.");retry.hidden=false;}}
   }
   async function accountNote(){
-    try{const user=await A?.verifiedUser();account.textContent=user?"Signed in: completed test accuracy and incorrect questions can be saved to your own account.":"Guest mode: take tests freely; sign in before starting to save your results.";}catch{account.textContent="Account could not be verified. Guest tests are available.";}
+    const key=generation;
+    try{const user=await A?.verifiedUser();if(key!==generation)return;account.textContent=user?(selectedFixed()?"Signed in: completed test accuracy can be saved to your own account. Review incorrect questions on the result page.":"Signed in: completed test accuracy and incorrect questions can be saved to your own account."):"Guest mode: take tests freely; sign in before starting to save your results.";}catch{if(key===generation)account.textContent="Account could not be verified. Guest tests are available.";}
   }
-  course.addEventListener("change",loadBank);count.addEventListener("change",updateConfig);retry.addEventListener("click",loadBank);
+  course.addEventListener("change",()=>{syncPaperOptions();loadBank();});
+  paperSelect?.addEventListener("change",()=>{if(selectedFixed())marking.value="negative";loadBank();});
+  count.addEventListener("change",updateConfig);retry.addEventListener("click",loadBank);
   // Auth changes never give a different account ownership of an active test.
   api?.auth.onAuthStateChange((event,authSession)=>{
     if(s&&!s.done&&s.owner&&authSession?.user?.id!==s.owner)s.ownerInvalid=true;
     if(!s&&!starting)setTimeout(accountNote,0);
   });
   setup.addEventListener("submit",async e=>{
-    e.preventDefault();if(starting||!loadedCourse||loadedCourse!==course.value||!sizes(groups).includes(Number(count.value)))return;
-    starting=true;start.disabled=true;course.disabled=true;count.disabled=true;marking.disabled=true;
-    const c=course.value,n=Number(count.value),negative=marking.value==="negative",full=groups.every(g=>g.ids.length>0),ids=choose(groups,n),questionMap=new Map();
+    e.preventDefault();if(starting||!ready())return;
+    starting=true;start.disabled=true;course.disabled=true;count.disabled=true;marking.disabled=true;if(paperSelect)paperSelect.disabled=true;
+    const c=course.value,n=Number(count.value),negative=marking.value==="negative",paper=loadedPaper,full=!!paper||groups.every(g=>g.ids.length>0),minutes=paper?paper.minutes:n*MINUTES;
     start.textContent="Preparing questions…";
     try{
-      for(let i=0;i<ids.length;i+=BATCH){
-        const {data,error}=await api.from("academy_questions").select("id,topic,prompt,options,correct_index,explanation").eq("course",c).eq("published",true).in("id",ids.slice(i,i+BATCH));
-        if(error)throw error;for(const q of data||[])questionMap.set(q.id,q);
+      let questions;
+      if(paper){questions=paper.questions.map(q=>mix(q));}
+      else{
+        const ids=choose(groups,n),questionMap=new Map();
+        for(let i=0;i<ids.length;i+=BATCH){
+          const {data,error}=await api.from("academy_questions").select("id,topic,prompt,options,correct_index,explanation").eq("course",c).eq("published",true).in("id",ids.slice(i,i+BATCH));
+          if(error)throw error;for(const q of data||[])questionMap.set(q.id,q);
+        }
+        if(questionMap.size!==ids.length)throw Error("Question bank changed. Please reload it.");
+        questions=ids.map(id=>mix(questionMap.get(id)));
       }
-      if(questionMap.size!==ids.length)throw Error("Question bank changed. Please reload it.");
-      const questions=ids.map(id=>mix(questionMap.get(id)));
-      const owner=(await A.verifiedUser())?.id||null;
+      let owner=null;
+      try{owner=(await A?.verifiedUser())?.id||null;}catch(e){if(!paper)throw e;}
       const begun=Date.now();
-      s={course:c,questions,answers:Array(n).fill(null),marked:new Set(),index:0,negative,full,owner,ownerInvalid:false,begun,deadline:begun+n*MINUTES*60000,done:false,interval:null};
+      s={course:c,paper:paper?{id:paper.id,title:paper.title}:null,questions,answers:Array(n).fill(null),marked:new Set(),index:0,negative,full,owner,ownerInvalid:false,begun,deadline:begun+minutes*60000,done:false,interval:null};
       setup.hidden=true;session.hidden=false;result.hidden=true;buildSession();s.interval=setInterval(tick,250);tick();session.scrollIntoView({block:"start"});
     }catch(e){coverage.textContent="Unable to start: the question bank or account may have changed. Retry loading and try again.";retry.hidden=false;}
-    finally{starting=false;course.disabled=false;count.disabled=!sizes(groups).length;marking.disabled=false;updateConfig();}
+    finally{starting=false;course.disabled=false;count.disabled=!!selectedFixed()||!sizes(groups).length;marking.disabled=false;if(paperSelect)paperSelect.disabled=course.value!=="class11";updateConfig();}
   });
   let ui={};
   function buildSession(){
     session.replaceChildren();
     const heading=node("div",undefined,"mock-test-heading");
-    const title=node("div");title.append(node("h2",s.full?"Full syllabus mock":"Available-chapter mock"),node("p",A.courseNames[s.course]+" · "+s.questions.length+" questions","ct-muted"));
+    const title=node("div");title.append(node("h2",s.paper?s.paper.title:s.full?"Full syllabus mock":"Available-chapter mock"),node("p",courseNames[s.course]+" · "+s.questions.length+" questions","ct-muted"));
     ui.timer=node("div",format(remaining(s.deadline)),"mock-timer");ui.timer.setAttribute("aria-label","Time remaining");heading.append(title,ui.timer);
     const layout=node("div",undefined,"mock-layout"),main=node("div",undefined,"mock-panel"),side=node("aside",undefined,"mock-panel");
     ui.meta=node("p",undefined,"ct-muted");ui.prompt=node("div",undefined,"mock-question");ui.options=node("div");
@@ -164,13 +213,13 @@
     if(s.done)return;
     auto=auto||Date.now()>=s.deadline;
     s.done=true;clearInterval(s.interval);
-    const done=s,elapsed=Math.min(done.questions.length*MINUTES*60,Math.max(0,Math.round((Date.now()-done.begun)/1000)));
+    const done=s,elapsed=Math.min((done.deadline-done.begun)/1000,Math.max(0,Math.round((Date.now()-done.begun)/1000)));
     const stats=score(done.questions,done.answers,done.negative);
     renderResult(done,stats,elapsed,auto);save(done,stats,elapsed);
   }
   function renderResult(done,stats,elapsed,auto){
     session.hidden=true;result.hidden=false;result.replaceChildren();
-    result.append(node("h2",auto?"Time's up — test submitted":"Mock test result"),node("p",A.courseNames[done.course]+" · "+(done.full?"Full syllabus":"Available chapters")+" · "+format(elapsed)+" elapsed","ct-muted"));
+    result.append(node("h2",auto?"Time's up — test submitted":"Mock test result"),node("p",courseNames[done.course]+" · "+(done.paper?done.paper.title:done.full?"Full syllabus":"Available chapters")+" · "+format(elapsed)+" elapsed","ct-muted"));
     const statsGrid=node("div",undefined,"mock-stats");
     for(const [name,val] of [["Marks",stats.marks+" / "+stats.max],["Correct",stats.correct],["Incorrect",stats.incorrect],["Unanswered",stats.unanswered]]){
       const card=node("div",undefined,"mock-stat");card.append(node("span",name),node("strong",String(val)));statsGrid.append(card);
@@ -188,7 +237,7 @@
       const a=done.answers[i],state=a===null?"Unanswered":a===q.correct_index?"Correct":"Incorrect";
       const details=node("details",undefined,"mock-review");
       details.append(node("summary",(i+1)+". "+q.prompt+" — "+state),node("p","Chapter: "+q.topic,"ct-muted"),node("p","Your answer: "+(a===null?"Not answered":q.options[a]),a===q.correct_index?"mock-correct":a===null?"mock-unanswered":"mock-wrong"),node("p","Correct answer: "+q.options[q.correct_index],"mock-correct"),node("p",q.explanation||"No explanation provided."));
-      if(window.AcademyReport)details.append(window.AcademyReport.link(q,"mock"));
+      if(!done.paper&&window.AcademyReport)details.append(window.AcademyReport.link(q,"mock"));
       result.append(details);
     });result.scrollIntoView({block:"start"});
   }
@@ -197,11 +246,12 @@
     if(done.ownerInvalid){done.saveBox.textContent="Account changed during the test. Result not saved.";return;}
     try{
       if((await A.verifiedUser())?.id!==done.owner)throw Error("Account changed.");
-      const {error}=await api.from("student_quiz_attempts").insert({user_id:done.owner,course:done.course,score:stats.correct,total:done.questions.length,topic:done.full?"Full syllabus mock":"Available-chapter mock",attempt_mode:"test",duration_seconds:elapsed});
+      const {error}=await api.from("student_quiz_attempts").insert({user_id:done.owner,course:done.course,score:stats.correct,total:done.questions.length,topic:done.paper?done.paper.title:done.full?"Full syllabus mock":"Available-chapter mock",attempt_mode:"test",duration_seconds:elapsed});
       if(error)throw error;
       done.saveBox.textContent="Test accuracy saved to your student history.";
     }catch{done.saveBox.textContent="Result could not be saved to your student history.";}
     if(!stats.wrong.length)return;
+    if(done.paper){done.saveBox.textContent+=" Fixed-paper incorrect questions are available in the answer review on this page.";return;}
     try{
       if(!R)throw Error("Revision unavailable.");
       await R.missed(done.owner,stats.wrong);
@@ -209,7 +259,10 @@
     }catch{done.saveBox.textContent+=" Incorrect questions could not be saved for revision.";}
   }
   (async()=>{
-    try{const user=await A?.verifiedUser();if(user)course.value=A.courseOf(user);}catch{}
-    accountNote();loadBank();
+    const params=new URLSearchParams(location.search),requested=params.get("course");
+    if(Object.hasOwn(courseNames,requested))course.value=requested;
+    else {try{const user=await A?.verifiedUser();if(user)course.value=A.courseOf(user);}catch{}}
+    syncPaperOptions(params.get("paper")||"");
+    loadBank();
   })();
 })();

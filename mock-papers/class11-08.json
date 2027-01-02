@@ -1,0 +1,398 @@
+{
+  "id": "class11-08",
+  "title": "Class 11 Mock Test 08",
+  "course": "class11",
+  "minutes": 60,
+  "questions": [
+    {
+      "topic": "Complex Numbers & Quadratic Equations",
+      "prompt": "For how many integers m does x²−mx+16=0 have two distinct roots strictly in (0,9)?",
+      "options": [
+        "1",
+        "3",
+        "11",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Two distinct positive roots require m>2√(16)=8. Also q(9)=97−9m must be positive. Since product 16<9², both roots cannot lie above 9; q(9)>0 therefore forces both below it. Thus 8<m<97/9, giving 2 eligible integers.\n\nShort trick: Use Vieta, discriminant, and the sign of the polynomial at the boundary.",
+      "id": "c11-mock-08-q01"
+    },
+    {
+      "topic": "Limits & Derivatives",
+      "prompt": "Evaluate lim(x→0) [cos(4x)−cos(5x)]/[1−cos(7x)] in radians.",
+      "options": [
+        "1/7",
+        "9/49",
+        "41/49",
+        "−9/49"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Rewrite numerator as (1−cos(5x))−(1−cos(4x)). Use lim(1−cos kx)/x²=k²/2, derived from 1−cos u=2sin²(u/2). After dividing all terms by x², the ratio is (5²−4²)/7²=9/49.\n\nShort trick: Convert each cosine difference into second-order limits; the factor 1/2 cancels.",
+      "id": "c11-mock-08-q02"
+    },
+    {
+      "topic": "Sets",
+      "prompt": "U has 41 elements, |A|=22 and |B|=28. What is the largest possible size of (A∖B)∪(B∖A)?",
+      "options": [
+        "35",
+        "6",
+        "50",
+        "32"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Write t=|A∩B|. Since |A∪B|≤41, t≥9; this lower bound is attainable by covering U. The symmetric difference has size 22+28−2t, largest at t=9, giving 32.\n\nShort trick: Maximize the symmetric difference by minimizing overlap.",
+      "id": "c11-mock-08-q03"
+    },
+    {
+      "topic": "Sets",
+      "prompt": "An 10-element set U has ordered pairs of disjoint subsets (A,B) with |A|=2 and |B|≥3. How many such pairs exist?",
+      "options": [
+        "2520",
+        "15360",
+        "11520",
+        "9855"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: First select A in C(10,2) ways. Then choose B from the remaining 8 elements, excluding sizes 0 through 2. Thus C(10,2)[2^8−Σ C(8,k), k=0,…,2]=9855.\n\nShort trick: Choose the fixed-size set first, then subtract forbidden sizes from a power set.",
+      "id": "c11-mock-08-q04"
+    },
+    {
+      "topic": "Introduction to 3D Geometry",
+      "prompt": "R divides P=(4, 5, 6) and Q=(6, 4, 9) externally in the ratio 3:1. M divides the same segment internally in ratio 1:4. Find RM².",
+      "options": [
+        "1233/50",
+        "1183/50",
+        "56",
+        "14"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: R=P+3(Q−P)/2. M=P+(Q−P)/(5). Thus RM²=[3/2−1/5]²·PQ². Since PQ²=2²+(−1)²+3²=14, result=1183/50.\n\nShort trick: Express both section points using scalar displacements along the same segment.",
+      "id": "c11-mock-08-q05"
+    },
+    {
+      "topic": "Statistics",
+      "prompt": "A sample of 7 values has mean 12 and population variance 6. After adding a value 17, compute the new population variance.",
+      "options": [
+        "67/8",
+        "21/4",
+        "511/64",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Old sum=84; old squared sum=1050. After adding 17, mean becomes 101/8. New variance=[1050+289]/8−(101/8)²=511/64.\n\nShort trick: Convert variance to raw sum of squares; update totals and recompute.",
+      "id": "c11-mock-08-q06"
+    },
+    {
+      "topic": "Permutations & Combinations",
+      "prompt": "From 9 people choose 3. A and B cannot both be selected; also A and C cannot both be selected. How many valid selections?",
+      "options": [
+        "71",
+        "70",
+        "84",
+        "77"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: If A is absent, choose 3 from other 8: C(8,3). If A is present, B and C are absent, so choose 2 from 6: C(6,2). These are disjoint cases, giving 71.\n\nShort trick: Split on the person involved in both restrictions, avoiding double-subtraction.",
+      "id": "c11-mock-08-q07"
+    },
+    {
+      "topic": "Statistics",
+      "prompt": "Values 4,6,9 have frequencies 4,k,6 respectively. Their mean is 20/3. Find their population variance.",
+      "options": [
+        "38/9",
+        "146/3",
+        "47/9",
+        "38/3"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Use mean equation (16+6k+54)/(10+k)=20/3. Solving gives k=5. Total frequency=15; sum of squares=730. Population variance=(730)/15−(20/3)²=38/9.\n\nShort trick: Recover the missing frequency from the first moment, then use the second moment.",
+      "id": "c11-mock-08-q08"
+    },
+    {
+      "topic": "Trigonometric Functions",
+      "prompt": "Given tan θ=4/7, evaluate cos 4θ without determining θ.",
+      "options": [
+        "33/65",
+        "1089/4225",
+        "−2047/4225",
+        "2047/4225"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: First cos2θ=(1−tan²θ)/(1+tan²θ)=33/65. Next cos4θ=2cos²2θ−1, yielding −2047/4225.\n\nShort trick: Apply the double-angle formula twice; leave everything in tan θ.",
+      "id": "c11-mock-08-q09"
+    },
+    {
+      "topic": "Binomial Theorem",
+      "prompt": "Find the sum of coefficients of even powers of x in (1+2x)^7.",
+      "options": [
+        "64",
+        "1094",
+        "1093",
+        "2187"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Let P(x)=(1+2x)^7. P(1)+P(−1) doubles the even-index coefficients and cancels the odd ones. Hence even coefficient sum = [3^7+(−1)^7]/2=1093.\n\nShort trick: Average P(1) and P(−1) to extract even terms.",
+      "id": "c11-mock-08-q10"
+    },
+    {
+      "topic": "Introduction to 3D Geometry",
+      "prompt": "A point R lies on the x-axis and is equidistant from P=(4, 5, 6) and Q=(8, 8, 4). Find its x-coordinate.",
+      "options": [
+        "6",
+        "67/16",
+        "67/8",
+        "−67/8"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Write R=(t,0,0), set RP²=RQ², and cancel t². Then 2(8−4)t=|Q|²−|P|²=67. Solving gives t=67/8.\n\nShort trick: Equate squared distances, which reduces to a linear equation.",
+      "id": "c11-mock-08-q11"
+    },
+    {
+      "topic": "Permutations & Combinations",
+      "prompt": "How many ways can 3 seats be selected from 8 consecutive numbered seats if no two selected seats are adjacent?",
+      "options": [
+        "56",
+        "336",
+        "10",
+        "20"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Let selected indices be i₁<⋯<i_3, with gaps at least 2. Define jᵣ=iᵣ−(r−1); then 1≤j₁<⋯<j_3≤6. Thus the number is C(6,3)=20.\n\nShort trick: Compress each mandatory one-seat gap: nonadjacent selection becomes ordinary combination.",
+      "id": "c11-mock-08-q12"
+    },
+    {
+      "topic": "Introduction to 3D Geometry",
+      "prompt": "P=(4, 5, 0), Q=(5, −4, 7), M midpoint of PQ. Evaluate OM²+PQ²/4.",
+      "options": [
+        "131/2",
+        "41/2",
+        "131",
+        "131/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: By the median identity OM²=(OP²+OQ²)/2−PQ²/4. Thus the given sum equals (OP²+OQ²)/2 = (41+90)/2=131/2. This follows also by expanding midpoint coordinates.\n\nShort trick: Use Apollonius’s median identity; no need to compute M or PQ separately.",
+      "id": "c11-mock-08-q13"
+    },
+    {
+      "topic": "Conic Sections",
+      "prompt": "An ellipse with major axis along x has its foci at (±5,0) and the sum of distances from any point of the ellipse to both foci equals 14. Find its latus rectum length.",
+      "options": [
+        "14",
+        "10",
+        "48/7",
+        "24/7"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: The defining focal-distance sum is 2a=14, so a=7. With focus coordinate c=5, b²=a²−c²=24. Intersect the ellipse with x=5: the two y coordinates are ±b²/a. Latus rectum length = 2b²/a=48/7.\n\nShort trick: Recover a from focal sum, then b² from c²=a²−b².",
+      "id": "c11-mock-08-q14"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "Choose an integer uniformly from 1 through 70. What is the probability it is divisible by exactly one of 2, 3 and 5?",
+      "options": [
+        "17/35",
+        "26/35",
+        "36/35",
+        "2/5"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Single-event sum S=72; pair-intersection sum P=22 (multiples of 6,10,15); triple overlap T=2 (multiples of 30). Exactly-one count S−2P+3T=34, since double members contribute 2−2=0 and triple members 3−6+3=0. Divide by 70: 17/35.\n\nShort trick: Use the exactly-one form of three-event inclusion–exclusion: S−2P+3T.",
+      "id": "c11-mock-08-q15"
+    },
+    {
+      "topic": "Sequences & Series",
+      "prompt": "Evaluate 1+2·2+3·2²+⋯+7·2^6.",
+      "options": [
+        "448",
+        "769",
+        "127",
+        "895"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Let S=Σ k·2^(k−1), k=1,…,7. Subtract S from 2S: 2S−S=7·2^7−(1+2+⋯+2^6). The geometric sum is 2^7−1. Thus S=(7−1)2^7+1=769.\n\nShort trick: Multiply the arithmetic-geometric sum by its common ratio, align, then subtract.",
+      "id": "c11-mock-08-q16"
+    },
+    {
+      "topic": "Conic Sections",
+      "prompt": "A hyperbola has vertices (±5,0) and foci (±√(61),0). Find the length of the chord through a focus perpendicular to the transverse axis.",
+      "options": [
+        "72/5",
+        "10",
+        "122/5",
+        "36/5"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: The hyperbola is x²/a²−y²/b²=1, with a=5, c²=61. Thus b²=c²−a²=36. At the focus x=√(61), solve y²/b²=c²/a²−1=b²/a², so y=±b²/a. Chord length=72/5.\n\nShort trick: The focal chord perpendicular to the transverse axis has length 2b²/a; recover b² using c²−a².",
+      "id": "c11-mock-08-q17"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "A has 7 distinct elements, including p,q,r; B has 3 elements. How many functions A→B satisfy f(p), f(q), f(r) pairwise distinct?",
+      "options": [
+        "1458",
+        "486",
+        "81",
+        "2187"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Choose f(p), f(q), f(r) in 3, 2, 1 ways respectively. The other 4 domain elements have 3 independent choices each. Product=486.\n\nShort trick: Distinguished inputs with distinct images are ordered selections, not combinations.",
+      "id": "c11-mock-08-q18"
+    },
+    {
+      "topic": "Probability",
+      "prompt": "A fair coin is tossed 7 times. Find P(exactly 2 heads and no two heads consecutive).",
+      "options": [
+        "21/128",
+        "15/128",
+        "5/64",
+        "1/64"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Arrange 5 tails first, giving 6 gaps (including both ends). Select 2 distinct gaps for heads, ensuring non-adjacency. Favourable strings C(6,2)=15 among 2^7 equal strings. Probability 15/128.\n\nShort trick: Insert each head in a different gap among tails.",
+      "id": "c11-mock-08-q19"
+    },
+    {
+      "topic": "Straight Lines",
+      "prompt": "P=(4, 7) lies on a line parallel to 5x+6y=70. Find the squared distance between these two parallel lines.",
+      "options": [
+        "17424/61",
+        "64/121",
+        "64",
+        "64/61"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: Parallel line through P has equation 5x+6y=62. The constants differ by 8. Perpendicular distance is |70−62|/√(61), so its square is 64/61.\n\nShort trick: Use identical normal coefficients before subtracting constants.",
+      "id": "c11-mock-08-q20"
+    },
+    {
+      "topic": "Binomial Theorem",
+      "prompt": "In (1+ax)^10, a>0. The coefficient of x^4 is twice that of x^3. Find a.",
+      "options": [
+        "2/7",
+        "8/7",
+        "4/7",
+        "7/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Adjacent coefficients are C(10,4)a^4 and C(10,3)a^3. Their ratio is a(10−3)/(3+1). Equate to 2; since a>0 cancellation is valid. a=8/7.\n\nShort trick: The adjacent coefficient ratio turns a high-power equation into a linear one.",
+      "id": "c11-mock-08-q21"
+    },
+    {
+      "topic": "Sequences & Series",
+      "prompt": "Evaluate Σ from k=4 to 10 of 1/[k(k+1)(k+2)].",
+      "options": [
+        "1/20",
+        "7/330",
+        "7/660",
+        "7/165"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: Decompose 1/[k(k+1)(k+2)] = ½[1/(k(k+1))−1/((k+1)(k+2))]. Consecutive terms cancel, leaving ½[1/(4·5)−1/(11·12)]=7/330.\n\nShort trick: For three consecutive factors, difference two reciprocal products and divide by 2.",
+      "id": "c11-mock-08-q22"
+    },
+    {
+      "topic": "Straight Lines",
+      "prompt": "P=(7, −4) is reflected in the line 4x+5y=6, producing P′. Find PP′².",
+      "options": [
+        "4/41",
+        "16",
+        "8/41",
+        "16/41"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: The original and reflected points are equally far from the line along a perpendicular. Distance from P to line is |4·7+5·(-4)−6|/√(41). Reflection separation is twice that distance. Squaring gives 16/41.\n\nShort trick: Reflection distance is twice perpendicular distance; square only at the end.",
+      "id": "c11-mock-08-q23"
+    },
+    {
+      "topic": "Trigonometric Functions",
+      "prompt": "Count solutions θ∈(−π/2,π/2] of tan(5θ+π/6)=tan(π/3).",
+      "options": [
+        "10",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Equality of tangents means 5θ+π/6=π/3+kπ, or θ=(π/6+kπ)/5. The half-open interval for 5θ has length 5π, containing exactly 5 members of this arithmetic progression. Tangent is defined at all candidates.\n\nShort trick: Period π: any half-open interval of length nπ contains exactly n roots of tan u=tan α.",
+      "id": "c11-mock-08-q24"
+    },
+    {
+      "topic": "Limits & Derivatives",
+      "prompt": "If f(x)=(x²+4x+5)/(x+3), find f′(1).",
+      "options": [
+        "17/8",
+        "5/8",
+        "7/8",
+        "3/2"
+      ],
+      "correct_index": 2,
+      "explanation": "Solution: Quotient rule gives f′(x)=[(2x+4)(x+3)−(x²+4x+5)]/(x+3)². Substituting x=1 gives [(6)(4)−(10)]/16=7/8.\n\nShort trick: Differentiate the numerator and denominator separately, then apply the quotient rule with its minus sign.",
+      "id": "c11-mock-08-q25"
+    },
+    {
+      "topic": "Permutations & Combinations",
+      "prompt": "A word has 7 letters, exactly 2 of them A and all other letters distinct (including B,C). How many distinct arrangements have B and C adjacent?",
+      "options": [
+        "720",
+        "360",
+        "2520",
+        "1440"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Treat B,C as one block, whose order has 2 possibilities. We now have 6 objects, of which 2 A’s are identical. The count is 2·(6)!/2!=720.\n\nShort trick: An adjacency requirement creates a block; identical objects still require division by their factorial.",
+      "id": "c11-mock-08-q26"
+    },
+    {
+      "topic": "Complex Numbers & Quadratic Equations",
+      "prompt": "If α,β are roots of x²−13x+36=0, evaluate 1/α³+1/β³.",
+      "options": [
+        "793/46656",
+        "793/1296",
+        "2197/46656",
+        "97/1296"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: By Vieta, α+β=13, αβ=36≠0. Then α³+β³=13³−3·36·13=793. Divide by (αβ)³=46656, yielding 793/46656.\n\nShort trick: Compute the numerator by symmetric sums and the denominator via the product of roots.",
+      "id": "c11-mock-08-q27"
+    },
+    {
+      "topic": "Linear Inequalities",
+      "prompt": "How many integers k make the system x≥4, x≤k, and 5x<60 compatible for some x but NOT for every x∈[4,11]?",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "Solution: For existence choose x=4; it meets the strict bound because 4<12. Thus k≥4. Every x in [4,11] satisfies the first and third inequalities, so the only way not all satisfy the system is k<11. Therefore k ranges from 4 to 10, a count of 7.\n\nShort trick: Distinguish a condition for at least one feasible x from a condition for all x.",
+      "id": "c11-mock-08-q28"
+    },
+    {
+      "topic": "Relations & Functions",
+      "prompt": "A contains 6 elements and B contains 3 elements. A particular element a∈A must appear as the first coordinate of at least one ordered pair of a relation R⊆A×B. How many such relations exist?",
+      "options": [
+        "262144",
+        "258048",
+        "32768",
+        "229376"
+      ],
+      "correct_index": 3,
+      "explanation": "Solution: All relations: 2^(6·3). Forbidden relations omit all 3 ordered pairs with first coordinate a, leaving (6−1)·3 optional pairs. Subtract 2^15 from 2^18, giving 229376.\n\nShort trick: Treat each row of A×B as a block, and subtract the relations with the specified empty row.",
+      "id": "c11-mock-08-q29"
+    },
+    {
+      "topic": "Linear Inequalities",
+      "prompt": "How many nonnegative integer pairs (x,y) satisfy x+y≤16, x≥4, y≥6, and x≥y?",
+      "options": [
+        "9",
+        "8",
+        "28",
+        "12"
+      ],
+      "correct_index": 0,
+      "explanation": "Solution: Because y≥6>4, x≥y already implies x≥4. For each y from 6 up to ⌊16/2⌋=8, x ranges from y to 16−y inclusive, giving 16−2y+1 points. Summing these counts produces 9.\n\nShort trick: Remove redundant inequalities first, then count using the smaller coordinate.",
+      "id": "c11-mock-08-q30"
+    }
+  ]
+}
